@@ -729,5 +729,6 @@ const cio=new IntersectionObserver(entries=>{
 },{threshold:.3});
 document.querySelectorAll('.stats-grid').forEach(el=>cio.observe(el));
 </script>
+<script>navigator.sendBeacon('/api/health?action=track');</script>
 </body>
 </html>
