@@ -729,6 +729,14 @@ const cio=new IntersectionObserver(entries=>{
 },{threshold:.3});
 document.querySelectorAll('.stats-grid').forEach(el=>cio.observe(el));
 </script>
-<script>navigator.sendBeacon('/api/health?action=track');</script>
+<script>
+(function(){
+  var KEY='s4_vid';
+  var m=document.cookie.split(';').map(function(c){return c.trim()}).find(function(c){return c.startsWith(KEY+'=')});
+  var vid=m?m.split('=')[1]:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));
+  if(!m)document.cookie=KEY+'='+vid+';max-age='+365*86400+';path=/;SameSite=Lax';
+  navigator.sendBeacon('/api/health?action=track&vid='+encodeURIComponent(vid));
+})();
+</script>
 </body>
 </html>

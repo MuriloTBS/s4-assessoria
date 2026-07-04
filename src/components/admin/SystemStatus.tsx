@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
-import { CheckCircle, XCircle, AlertCircle, RefreshCw, Eye } from 'lucide-react'
+import { CheckCircle, XCircle, AlertCircle, RefreshCw } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import Card from '@/components/ui/Card'
 
@@ -20,14 +20,6 @@ function StatusDot({ ok, checking }: { ok: boolean | null; checking: boolean }) 
 export default function SystemStatus() {
   const { user } = useAuth()
   const [status, setStatus] = useState<Status>({ ords: { ok: false, latency: null }, checkedAt: null, checking: false })
-  const [pageViews, setPageViews] = useState<number | null>(null)
-
-  useEffect(() => {
-    fetch('/api/health?action=count')
-      .then(r => r.json())
-      .then(d => setPageViews(typeof d.count === 'number' ? d.count : null))
-      .catch(() => {})
-  }, [])
 
   const check = useCallback(async () => {
     setStatus(s => ({ ...s, checking: true }))
@@ -97,15 +89,6 @@ export default function SystemStatus() {
           <span className="text-xs text-green-400">Operacional</span>
         </div>
 
-        <div className="flex items-center justify-between px-3 py-2.5 rounded-xl border border-[#2a3f5f]">
-          <div className="flex items-center gap-2">
-            <Eye size={14} className="text-blue-400" />
-            <span className="text-xs text-[#e2e8f0]">Acessos à landing page</span>
-          </div>
-          <span className="text-xs font-mono text-[#8a9bb0]">
-            {pageViews === null ? '—' : pageViews.toLocaleString('pt-BR')}
-          </span>
-        </div>
       </div>
 
       {checkedAt && (

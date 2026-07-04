@@ -6,6 +6,7 @@ import { useAdminUsers } from '@/hooks/useAdminUsers'
 import Card from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
 import SystemStatus from '@/components/admin/SystemStatus'
+import LandingStats from '@/components/admin/LandingStats'
 
 function DeleteAllModal({ onConfirm, onCancel, working }: {
   onConfirm: () => void
@@ -80,6 +81,7 @@ export default function AdminPanel() {
 
       <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
         <SystemStatus />
+        <LandingStats />
 
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
