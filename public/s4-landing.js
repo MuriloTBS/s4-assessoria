@@ -11,26 +11,6 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileNav = window.matchMedia('(max-width: 850px)');
 document.documentElement.classList.add('has-nav');
 
-const mouseCursor = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
-const root = document.documentElement;
-function updateMetalCursor(event) {
-  if (!mouseCursor.matches || event.pointerType !== 'mouse') {
-    if (root.hasAttribute('data-metal-cursor')) delete root.dataset.metalCursor;
-    return;
-  }
-  const x = event.clientX / window.innerWidth;
-  let light = 'centro';
-  if (!reducedMotion.matches && x < 0.35) light = 'oeste';
-  if (!reducedMotion.matches && x > 0.65) light = 'leste';
-  if (root.dataset.metalCursor !== light) root.dataset.metalCursor = light;
-}
-window.addEventListener('pointermove', updateMetalCursor, { passive: true });
-window.addEventListener('pointerdown', updateMetalCursor, { passive: true });
-mouseCursor.addEventListener('change', () => { delete root.dataset.metalCursor; });
-reducedMotion.addEventListener('change', () => {
-  if (root.hasAttribute('data-metal-cursor')) root.dataset.metalCursor = 'centro';
-});
-
 if ('ResizeObserver' in window) {
   const sheets = document.querySelectorAll('.slide-stage > section');
   const sizeObserver = new window.ResizeObserver((entries) => {

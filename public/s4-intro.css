@@ -22,7 +22,7 @@ html.s4-intro-leaving .s4-intro {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .s4-intro-active:not(.s4-intro-leaving) :is(.metal, .hero-expertise a) {
+  .s4-intro-active:not(.s4-intro-leaving) :is(.metal img, .hero-expertise a) {
     animation-play-state: paused;
   }
 }

@@ -323,16 +323,6 @@ button {
   height: auto;
   position: relative;
 }
-.metallic-face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none;
-}
-.metal.metal-ready .metallic-face { opacity: .66; }
-.metal.metal-ready::after { display: none; }
 .metal-upper {
   top: 0;
 }
@@ -348,10 +338,10 @@ button {
   background: radial-gradient(ellipse, rgba(0, 3, 10, 0.72), transparent 67%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .metal-upper {
+  .metal-upper img {
     animation: assemble-top 0.88s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .metal-lower {
+  .metal-lower img {
     animation: assemble-base 0.88s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   @keyframes assemble-top {
@@ -804,27 +794,5 @@ button {
 @media (max-width: 850px) and (max-height: 730px) {
   .hero-art {
     max-width: min(55vw, 26svh);
-  }
-}
-
-@media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
-  html[data-metal-cursor] {
-    --s4-arrow: url('/s4-cursor/seta-centro.svg') 3 2;
-    --s4-hand: url('/s4-cursor/mao-centro.svg') 14 3;
-    cursor: var(--s4-arrow), auto;
-  }
-  html[data-metal-cursor="oeste"] {
-    --s4-arrow: url('/s4-cursor/seta-oeste.svg') 3 2;
-    --s4-hand: url('/s4-cursor/mao-oeste.svg') 14 3;
-  }
-  html[data-metal-cursor="leste"] {
-    --s4-arrow: url('/s4-cursor/seta-leste.svg') 3 2;
-    --s4-hand: url('/s4-cursor/mao-leste.svg') 14 3;
-  }
-  html[data-metal-cursor] :is(a[href], button:enabled, summary, [role="button"]) {
-    cursor: var(--s4-hand), pointer;
-  }
-  html[data-metal-cursor] :is(textarea, [contenteditable="true"], input:is([type="text"], [type="email"], [type="search"])) {
-    cursor: text;
   }
 }
