@@ -120,6 +120,74 @@
   outline-offset: 5px;
 }
 @keyframes s4-circuit-flow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Each service explains a different relationship: cycle, flow and layers. */
+.service-groups .service-content--visual {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding: 4px 0 42px;
+}
+.service-groups .service-visual {
+  margin: 0;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid #a9bdcf;
+  background: #eaf1f7;
+  color: #142b46;
+  font: 400 12px/1.5 var(--sans, sans-serif);
+}
+.service-groups .service-visual strong { font-weight: 600; }
+.service-groups .service-visual small { font-size: 11px; color: #425e79; }
+.service-groups .service-deliverables { display: grid; gap: 26px; }
+.service-groups .service-deliverables h4 { margin-bottom: 6px; font-size: 15px; }
+.service-groups .service-deliverables p { line-height: 1.7; max-width: 42ch; }
+.management-cycle { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; }
+.management-cycle > div { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.management-cycle strong { padding-top: 12px; border-top: 3px solid #426f9b; font-size: 16px; }
+.management-cycle b { color: #416b98; font-size: 21px; font-weight: 400; }
+.management-return { margin-top: 22px; padding: 10px 12px 0; border-top: 1px solid #7d9cba; border-left: 1px solid #7d9cba; color: #3c5b7d; text-align: center; font-size: 11px; }
+.management-foundation { margin-top: 24px; padding: 14px 8px; border-block: 1px solid #bccbd9; text-align: center; }
+.management-foundation strong, .management-foundation small { display: block; }
+.management-foundation small { margin-top: 3px; }
+.automation-input, .automation-output { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; text-align: center; }
+.automation-input > span { padding-bottom: 8px; border-bottom: 1px solid #8da9c4; }
+.automation-connection { display: flex; flex-direction: column; align-items: center; height: 35px; }
+.automation-connection > span { width: 55%; height: 15px; border: 1px solid #8da9c4; border-top: 0; }
+.automation-connection b { line-height: 18px; font-size: 21px; color: #3c6590; font-weight: 400; }
+.automation-engine { max-width: 320px; margin: auto; padding: 16px 20px; border: 1px solid #4d759d; background: #142b46; color: #edf5ff; text-align: center; }
+.automation-engine > small { color: #b2c9df !important; }
+.automation-engine > strong { display: block; margin-top: 3px; font-size: 17px; }
+.automation-engine > div { display: flex; justify-content: center; gap: 16px; margin-top: 13px; padding-top: 10px; border-top: 1px solid #42617f; }
+.automation-engine i { font-style: normal; color: #8fb8df; }
+.automation-connection--out > span { border-top: 1px solid #8da9c4; border-bottom: 0; }
+.automation-output > span { font-weight: 500; }
+.technology-perimeter { border: 1px dashed #557da4; padding: 18px; }
+.technology-perimeter__heading { display: block; margin-bottom: 19px; text-align: center; font-size: 12px; }
+.technology-perimeter__heading::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #477aaa; }
+.technology-layer { display: flex; flex-direction: column; align-items: center; padding: 12px 8px; border: 1px solid #9ab0c5; text-align: center; }
+.technology-layer + .technology-layer { border-top: 0; }
+.technology-layer--data { margin-inline: 28px; background: #f6f9fc; }
+.technology-layer--systems { margin-inline: 14px; background: #d9e6f1; }
+.technology-layer--cloud { background: #142b46; color: #edf5ff; }
+.service-groups .technology-layer--cloud small { color: #b2c9df; }
+@media (max-width: 800px) {
+  .service-groups .service-content--visual { grid-template-columns: 1fr; gap: 24px; }
+  .service-groups .service-deliverables { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .service-groups .service-deliverables p { max-width: none; }
+}
+@media (max-width: 480px) {
+  .service-groups .service-visual { padding: 20px 14px; }
+  .service-groups .service-deliverables { grid-template-columns: 1fr; gap: 20px; }
+  .management-cycle { gap: 4px; }
+  .management-cycle strong { font-size: 13px; }
+  .management-cycle b { font-size: 15px; }
+  .service-groups .management-cycle small { font-size: 10px; }
+  .automation-input, .automation-output { gap: 12px; font-size: 11px; }
+  .technology-perimeter { padding: 14px 10px; }
+  .technology-layer--data { margin-inline: 16px; }
+  .technology-layer--systems { margin-inline: 8px; }
+}
 @media (max-width: 600px) {
   .service-circuit { height: 240px; margin-block: 32px 36px; }
   .service-circuit__hub { width: 72px; height: 66px; }

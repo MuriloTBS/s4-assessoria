@@ -191,6 +191,17 @@ function restoreServiceAnchor() {
   if (target && !reducedMotion.matches) showSheetTarget(target);
 }
 document.addEventListener('click', (event) => {
+  const summary = event.target.closest('details[open] > summary');
+  const sheet = summary?.closest('.slide-stage > section');
+  if (sheet && !reducedMotion.matches && document.documentElement.classList.contains('has-slides')) {
+    // Recolher o painel encurta o capítulo e pode trazer o próximo por cima do controle.
+    window.requestAnimationFrame(() => {
+      if (summary.parentElement.open) return;
+      const start = sheet.parentElement.getBoundingClientRect().top + window.scrollY;
+      const lastScroll = start + Math.max(0, sheet.offsetHeight - window.innerHeight);
+      if (window.scrollY > lastScroll) window.scrollTo({ top: lastScroll, behavior: 'instant' });
+    });
+  }
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const target = openLinkedService(link.hash);

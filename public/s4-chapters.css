@@ -766,6 +766,115 @@
 .case-impact strong {
   transform: translateY(calc((0.5 - var(--passage, 0.5)) * 32px));
 }
+
+.workflow-figure {
+  --wire: #7098c7;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 118px;
+  padding: 22px clamp(12px, 2vw, 32px);
+  margin: 18px 0;
+  border-block: 1px solid #38506c;
+  background: radial-gradient(circle, #435b723d 1px, transparent 1.5px) 4px 4px / 12px 12px, #101f34;
+  color: #eff5ff;
+  font: 500 clamp(12px, 1vw, 15px)/1.3 var(--sans);
+}
+.work-node {
+  position: relative;
+  text-align: center;
+  padding: 11px 13px;
+  border: 1px solid #617d9c;
+  background: #192e47;
+}
+.paper-stack { box-shadow: -3px 3px #1b324c, -4px 4px #527598, -7px 7px #182c42, -8px 8px #48627e; }
+.wait-node {
+  border: 1px dashed #8ab7e8;
+  color: #c4e2ff;
+  border-radius: 22px;
+  background: #1c3652;
+}
+.flow-arrow {
+  position: relative;
+  flex: 1 1 12%;
+  max-width: 78px;
+  min-width: 14px;
+  height: 1px;
+  background: var(--wire);
+}
+.flow-arrow::after, .return-path::after {
+  content: '';
+  position: absolute;
+  right: 1px; top: -3px;
+  width: 6px; height: 6px;
+  border: solid var(--wire);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+.workflow-fork .work-node { margin-right: 24px; }
+.workflow-fork .work-node::after {
+  content: ''; position: absolute; top: 50%; left: 100%; width: 24px; border-top: 1px solid var(--wire);
+}
+.fork-outputs { display: grid; gap: 12px; position: relative; }
+.fork-outputs::before {
+  content: ''; position: absolute; left: 0; top: 24%; bottom: 24%; border-left: 1px solid var(--wire);
+}
+.fork-outputs span { position: relative; padding-left: 18px; }
+.fork-outputs span::before { content: ''; position: absolute; left: 0; top: 50%; width: 12px; border-top: 1px solid var(--wire); }
+.fork-outputs b { display: block; color: #a3c3e9; font-size: .84em; font-weight: 450; }
+.workflow-cycle { padding-bottom: 42px; }
+.return-path {
+  position: absolute;
+  left: 27%; right: 27%; top: calc(50% + 11px); height: 14px;
+  border: solid var(--wire); border-width: 0 1px 1px; border-radius: 0 0 5px 5px;
+}
+.return-path::after { right: auto; left: -4px; top: 0; transform: rotate(-45deg); }
+.s4-method .method-step { min-height: 0; padding-bottom: clamp(48px, 5vw, 78px); }
+.s4-method .method-step:last-child { padding-bottom: 0; }
+.case-impact .case-eyebrow { margin-bottom: 20px; }
+.case-impact h3 { margin: 14px 0 0; }
+.case-impact h3 em { color: #a9cdff; }
+.cost-comparison { margin: 0; align-self: center; }
+.cost-comparison figcaption { font: 500 16px/1.4 var(--sans); margin-bottom: 24px; }
+.cost-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 7px;
+  margin-bottom: 17px;
+  color: #d6e5fa; font: 500 14px/1.4 var(--sans);
+}
+.cost-row b { font-variant-numeric: tabular-nums; }
+.cost-row i {
+  grid-column: 1 / -1; display: block; height: 16px;
+  background: repeating-linear-gradient(110deg, #637990 0 2px, #36495f 2px 6px);
+}
+.cost-row.after i { background: linear-gradient(to right, #75b1ff 62%, #26374c 62%); }
+.cost-comparison p, .case-detail p { margin: 22px 0 0; font: 400 15px/1.65 var(--sans); color: var(--muted); max-width: 48ch; }
+.case-compact .case-outcome { display: block; margin: 0; padding: 0; border: 0; }
+.case-compact .case-outcome strong { font-size: clamp(52px, 5.3vw, 85px); line-height: 1; }
+.case-compact .case-outcome h3 { margin: 10px 0 20px; }
+.case-detail { border-top: 1px solid #38506a; }
+.case-detail summary { cursor: pointer; padding: 14px 0; font: 500 14px/1.4 var(--sans); color: #a9cdff; }
+.case-detail p { margin: 0; }
+.s4-contact .contact-layout {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .62fr) minmax(0, .88fr);
+  gap: clamp(20px, 3vw, 56px);
+  align-items: center;
+}
+.contact-steps { width: 100%; height: auto; }
+@media (max-width: 950px) {
+  .s4-contact .contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, .46fr); }
+  .contact-actions { grid-column: 1 / -1; max-width: 28rem; width: 100%; }
+}
+@media (max-width: 540px) {
+  .s4-contact .contact-layout { grid-template-columns: 1fr; gap: 22px; }
+  .contact-steps { width: min(47%, 180px); }
+}
+@media (max-width: 400px) {
+  .workflow-figure { padding-inline: 9px; }
+  .work-node { padding: 9px 7px; }
+  .workflow-fork .work-node { margin-right: 12px; }
+  .workflow-fork .work-node::after { width: 12px; }
+}
 .case-metal {
   width: min(70%, 320px);
   height: auto;
