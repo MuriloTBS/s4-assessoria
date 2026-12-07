@@ -1,0 +1,128 @@
+.method-closing {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 32rem);
+  gap: clamp(24px, 5vw, 84px);
+  align-items: center;
+  padding-block: clamp(40px, 6vw, 92px);
+}
+.method-closing .method-scene { margin: 0; }
+.method-closing .method-note {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  max-width: 46ch;
+  font-size: 15px;
+}
+.method-film-on #diferenciais { margin-bottom: 0; }
+.method-film-on #diferenciais::after { display: none; }
+.method-film-on #diferenciais > .s4-method {
+  position: relative;
+  top: auto;
+  padding: 0;
+  background: #0b1829;
+}
+.method-film-on .method-reel { height: calc(100svh + 3 * clamp(480px, 110svh, 1050px)); }
+.method-film-on .s4-method .method-layout {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, .77fr) minmax(0, 1.58fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 54px);
+  padding-block: clamp(78px, 12svh, 112px) 20px;
+  overflow: clip;
+  background: radial-gradient(ellipse at 75% 54%, #203b56 0%, #13283e 32%, #0b1829 68%);
+}
+.method-film-on .s4-method .method-intro {
+  display: block;
+  position: static;
+  padding: 0;
+}
+.method-film-on .method-intro .chapter-kicker { margin: 0 0 22px; }
+.method-film-on .method-intro .chapter-title { font-size: clamp(38px, 4.2vw, 72px); }
+.method-film-on .method-intro .chapter-copy { max-width: 28ch; margin: 22px 0 0; }
+.method-film-on .method-verb { color: #8297ad; }
+.method-film-on .method-verb.is-current { color: #f1f5fa; }
+.method-film-on .method-verb.is-current::after {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: .42em;
+  height: 2px;
+  margin-left: .16em;
+  background: #84baff;
+}
+.method-film-on .method-track {
+  display: grid;
+  align-items: center;
+  padding: 0;
+  min-width: 0;
+}
+.method-film-on .method-track::before,
+.method-film-on .method-track::after,
+.method-film-on .method-step::before { display: none; }
+.method-film-on .s4-method .method-step {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  visibility: hidden;
+  opacity: calc(var(--enter, 0) * (1 - var(--leave, 0)));
+  transform: translateY(calc((1 - var(--enter, 0)) * 46px - var(--leave, 0) * 64px));
+}
+.method-film-on .method-step.on-stage { visibility: visible; }
+.method-film-on .method-step > .step-number { opacity: var(--copy); }
+.method-film-on .s4-method .method-step h3 {
+  --title-arrival: clamp(0, calc(var(--beat) * 3.2), 1);
+  font-size: clamp(34px, 4.4vw, 72px);
+  line-height: 1.04;
+  margin: 8px 0 0;
+  translate: calc((1 - var(--title-arrival)) * 32px) calc((1 - var(--title-arrival)) * 26px);
+  clip-path: inset(0 0 calc((1 - var(--title-arrival)) * 65%) 0);
+  opacity: calc(var(--copy) * (.4 + .6 * var(--title-arrival)));
+}
+.method-film-on .s4-method .method-step > p {
+  --caption: clamp(0, calc((var(--beat) - .34) * 3), 1);
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.45;
+  max-width: 50ch;
+  margin-top: 8px;
+  opacity: calc(var(--copy) * var(--caption));
+  transform: translateY(calc((1 - var(--caption)) * 19px));
+}
+.method-film-on .method-closing { border-top: 1px solid #253950; }
+@media (min-width: 761px) {
+  .method-film-on .method-track .workflow-art { max-height: 51svh; }
+}
+@media (max-width: 760px) {
+  .method-film-on .s4-method .method-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: clamp(20px, 5.5svh, 50px);
+    padding-block: clamp(78px, 12svh, 112px) 30px;
+    background: radial-gradient(ellipse at 55% 58%, #203b56, #13283e 40%, #0b1829 83%);
+  }
+  .method-film-on .method-intro .chapter-kicker { margin-bottom: 12px; }
+  .method-film-on .method-intro .chapter-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: clamp(19px, 5.5vw, 38px);
+  }
+  .method-film-on .method-verb.is-current::after { display: none; }
+  .method-film-on .method-verb.is-current { border-bottom: 2px solid #84baff; }
+  .method-film-on .method-intro .chapter-copy { max-width: 44ch; margin: 12px 0 0; font-size: 14px; }
+  .method-film-on .s4-method .method-step h3 { font-size: clamp(35px, 9vw, 54px); }
+  .method-film-on .method-track { align-self: center; }
+  .method-closing { grid-template-columns: 1fr; }
+}
+@media (max-height: 650px) and (max-width: 760px) {
+  .method-film-on .method-intro .chapter-kicker { margin-bottom: 6px; }
+  .method-film-on .method-intro .chapter-copy { margin-top: 8px; }
+  .method-film-on .method-track .workflow-art { max-height: 29svh; }
+}

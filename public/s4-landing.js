@@ -84,40 +84,56 @@ navigation.addEventListener('click', (event) => {
 });
 masthead.querySelector('.brand').addEventListener('click', () => setMenu(false));
 
-const methodTrack = document.querySelector('.method-track');
-const methodSection = methodTrack.closest('section');
-const methodSteps = [...methodTrack.querySelectorAll('.method-step')];
-const methodFigures = methodSteps.map((step) => step.querySelector('.workflow-figure'));
-const methodVerbs = [...document.querySelectorAll('#method-title .method-verb')];
+const methodReel = document.querySelector('.method-reel');
+const methodStage = methodReel.querySelector('.method-layout');
+const methodSteps = [...methodStage.querySelectorAll('.method-step')];
+const methodVerbs = [...methodStage.querySelectorAll('.method-verb')];
+const filmViewport = window.matchMedia('screen and (min-width: 320px) and (min-height: 550px) and (prefers-reduced-motion: no-preference)');
+let lastFilmPosition;
 const sceneHeadings = [...document.querySelectorAll('.services-heading, .cases-heading, .contact-layout')];
 
+function syncMethodMode() {
+  lastFilmPosition = undefined;
+  document.documentElement.classList.toggle('method-film-on', filmViewport.matches);
+  if (!filmViewport.matches) {
+    methodSteps.forEach(step => step.removeAttribute('aria-hidden'));
+    methodVerbs.forEach(verb => verb.classList.remove('is-current'));
+  }
+  scheduleDraw();
+}
+
+function easeWindow(value) {
+  const t = clamp(value);
+  return t * t * (3 - 2 * t);
+}
+
 function drawMethod() {
-  const height = window.innerHeight;
-  const markers = methodSteps.map((step) => step.getBoundingClientRect().top + 30);
-  // Use layout coordinates so the animated entrance never changes its own progress.
-  const centers = methodFigures.map((figure, index) =>
-    markers[index] - 30 + figure.offsetTop + figure.offsetHeight / 2);
-  const lastMarker = markers[markers.length - 1];
-  const sheetBottom = methodSection.getBoundingClientRect().bottom;
-  const cursor = Math.max(height * 0.55, height - (sheetBottom - lastMarker));
-  const length = lastMarker - markers[0];
-  const progress = clamp((cursor - markers[0]) / Math.max(1, length));
-  methodTrack.style.setProperty('--method-length', length + 'px');
-  methodTrack.style.setProperty('--method-progress', reducedMotion.matches ? '1' : progress.toFixed(4));
+  if (!filmViewport.matches) return;
+
+  const reel = methodReel.getBoundingClientRect();
+  const frame = methodStage.offsetHeight;
+  const lead = Math.min(180, frame * .24);
+  const progress = clamp((lead - reel.top) / Math.max(1, reel.height - frame + lead));
+  const position = progress * methodSteps.length;
+  if (position === lastFilmPosition) return;
+  lastFilmPosition = position;
+  const current = Math.min(methodSteps.length - 1, Math.floor(position + .08));
+
   methodSteps.forEach((step, index) => {
-    step.classList.toggle('is-active', reducedMotion.matches || markers[index] <= cursor);
-    const start = height * 1.04;
-    const readingHeight = height * 0.35;
-    // Complete the last diagram before Results starts to cover the pinned sheet.
-    const end = index === methodSteps.length - 1
-      ? Math.max(readingHeight, height - (sheetBottom - centers[index]))
-      : readingHeight;
-    const t = clamp((start - centers[index]) / (start - end));
-    step.style.setProperty('--phase', reducedMotion.matches ? '1' : (t * t * (3 - 2 * t)).toFixed(4));
-  });
-  const current = Math.max(0, markers.filter((position) => position <= cursor).length - 1);
-  methodVerbs.forEach((verb, index) => {
-    verb.classList.toggle('is-current', index === current);
+    const local = position - index;
+    const entrance = index === 0 ? 1 : easeWindow((local + .18) / .18);
+    const exit = index === methodSteps.length - 1 ? 0 : easeWindow((local - .82) / .18);
+    const titleIn = index === 0 ? 1 : easeWindow((local + .08) / .08);
+    const titleOut = index === methodSteps.length - 1 ? 0 : easeWindow((local - .82) / .10);
+    // The next assembly starts during the cut. Hold its final pose before leaving.
+    const beat = index === 0 ? clamp(.14 + local) : clamp((local + .16) / 1.02);
+    step.style.setProperty('--enter', entrance.toFixed(4));
+    step.style.setProperty('--leave', exit.toFixed(4));
+    step.style.setProperty('--beat', beat.toFixed(4));
+    step.style.setProperty('--copy', (titleIn * (1 - titleOut)).toFixed(4));
+    step.classList.toggle('on-stage', entrance > 0 && exit < 1);
+    step.setAttribute('aria-hidden', String(index !== current));
+    methodVerbs[index].classList.toggle('is-current', index === current);
   });
 }
 
@@ -169,6 +185,8 @@ window.addEventListener('pageshow', scheduleDraw);
 document.addEventListener('toggle', scheduleDraw, true);
 reducedMotion.addEventListener('change', scheduleDraw);
 document.fonts.ready.then(scheduleDraw);
+filmViewport.addEventListener('change', syncMethodMode);
+syncMethodMode();
 draw();
 
 // Mantém a contagem de visitas usada no painel administrativo.
