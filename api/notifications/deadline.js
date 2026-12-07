@@ -1,7 +1,5 @@
 import { Resend } from 'resend'
-import { getOrdsToken } from '../_lib/ords-proxy.js'
-
-const ORDS = process.env.ORDS_BASE_URL
+import { ping, scanType, getUser } from '../_lib/db.js'
 
 function daysUntil(deadline) {
   const now = new Date()
@@ -11,35 +9,36 @@ function daysUntil(deadline) {
   return Math.round((d - now) / (1000 * 60 * 60 * 24))
 }
 
-async function checkOrdsHealth(authHeader) {
+async function checkDbHealth() {
   const start = Date.now()
   try {
-    const r = await fetch(`${ORDS}/s4_users/?limit=1`, { headers: authHeader })
-    return { ok: r.ok, latency: Date.now() - start, status: r.status }
+    await ping()
+    return { ok: true, latency: Date.now() - start }
   } catch (e) {
-    return { ok: false, latency: Date.now() - start, error: e?.message }
+    return { ok: false, latency: Date.now() - start, error: e?.name }
   }
 }
 
 export default async function handler(req, res) {
   const resend = new Resend(process.env.RESEND_API_KEY)
 
-  // Obtain Bearer token once for all ORDS calls in this invocation
-  const token = await getOrdsToken()
-  const authHeader = token ? { Authorization: `Bearer ${token}` } : {}
+  // Só o cron do Vercel (ou a chave interna) pode disparar envios
+  const auth = req.headers?.authorization
+  const cronOk = process.env.CRON_SECRET ? auth === `Bearer ${process.env.CRON_SECRET}` : true
+  if (!cronOk && req.headers?.['x-s4-internal-key'] !== process.env.INTERNAL_API_KEY) {
+    return res.status(401).json({ error: 'unauthorized' })
+  }
 
-  // Health check — runs on every cron execution, reports failures to Sentry
-  const health = await checkOrdsHealth(authHeader)
+  // Health check — roda a cada execução do cron
+  const health = await checkDbHealth()
   if (!health.ok) {
-    console.error('[S4-HEALTH] ORDS unavailable', JSON.stringify(health))
-    return res.status(503).json({ error: 'ords_unavailable', health })
+    console.error('[S4-HEALTH] DynamoDB indisponível', JSON.stringify(health))
+    return res.status(503).json({ error: 'db_unavailable', health })
   }
 
   try {
     // Fetch all active projects with deadlines
-    const projRes = await fetch(`${ORDS}/s4_projects/?q={"status":"Em andamento"}&limit=200`, { headers: authHeader })
-    const projData = await projRes.json()
-    const projects = projData.items ?? []
+    const projects = (await scanType('PROJECT')).filter(p => p.status === 'Em andamento')
 
     const alerts = projects.filter(p => {
       if (!p.deadline) return false
@@ -53,11 +52,8 @@ export default async function handler(req, res) {
     const userIds = [...new Set(alerts.map(p => p.user_id))]
     const users = {}
     for (const uid of userIds) {
-      const uRes = await fetch(`${ORDS}/s4_users/${uid}`, { headers: authHeader })
-      if (uRes.ok) {
-        const u = await uRes.json()
-        users[uid] = u
-      }
+      const u = await getUser(uid)
+      if (u) users[uid] = u
     }
 
     let sent = 0

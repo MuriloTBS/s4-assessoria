@@ -1,4 +1,4 @@
-// Oracle ORDS REST API — proxied via Vercel to avoid CORS
+// API REST do S4 (funções serverless em /api → Postgres Neon)
 const BASE = '/api'
 const ts = () => new Date().toISOString()
 

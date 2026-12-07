@@ -1,7 +1,8 @@
 import { createHmac } from 'node:crypto'
 import { Resend } from 'resend'
 
-const ORDS = process.env.ORDS_BASE_URL
+import { findUserByEmail } from '../_lib/db.js'
+
 const RESET_SECRET = process.env.RESET_SECRET
 const APP_URL = 'https://s4assessoria.com.br'
 
@@ -18,14 +19,14 @@ export default async function handler(req, res) {
   if (!email) return res.status(400).json({ error: 'invalid' })
 
   // Always return 200 — never reveal if email exists
-  const q = encodeURIComponent(JSON.stringify({ email: email.toLowerCase().trim() }))
-  const ordsRes = await fetch(`${ORDS}/s4_users/?q=${q}&limit=1`).catch(() => null)
-  if (!ordsRes?.ok) return res.status(200).json({ ok: true })
-
-  const data = await ordsRes.json()
-  if (!data.items?.length) return res.status(200).json({ ok: true })
-
-  const user = data.items[0]
+  let user
+  try {
+    user = await findUserByEmail(email)
+  } catch (err) {
+    console.error('[S4-AUTH] forgot-password: banco indisponível', err?.message)
+    return res.status(200).json({ ok: true })
+  }
+  if (!user) return res.status(200).json({ ok: true })
   const timestamp = Date.now()
   const token = generateToken(email.toLowerCase().trim(), timestamp)
   const resetUrl = `${APP_URL}/reset-password?email=${encodeURIComponent(email)}&t=${timestamp}&token=${token}`

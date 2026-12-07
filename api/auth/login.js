@@ -1,11 +1,8 @@
-import { hash as argon2Hash, verify as argon2Verify } from '@node-rs/argon2'
-import { createHash } from 'node:crypto'
-import { createHmac } from 'node:crypto'
-import { getOrdsToken } from '../_lib/ords-proxy.js'
+import { verify as argon2Verify } from '@node-rs/argon2'
+import { findUserByEmail } from '../_lib/db.js'
+import { createSessionToken } from '../_lib/session.js'
 
-const ORDS = process.env.ORDS_BASE_URL
 const PEPPER = process.env.AUTH_PEPPER
-const SESSION_SECRET = process.env.SESSION_SECRET
 const WINDOW_SECS = 15 * 60
 const MAX_ATTEMPTS = 10
 
@@ -33,20 +30,6 @@ async function isRateLimited(ip, email) {
   }
 }
 
-function sha256Legacy(password) {
-  return createHash('sha256').update(password + 's4assessoria_salt').digest('hex')
-}
-
-function isArgon2Hash(h) {
-  return h && h.startsWith('$argon2')
-}
-
-function createSessionToken(id, email, name) {
-  const payload = Buffer.from(JSON.stringify({ id, email, name, iat: Date.now() })).toString('base64url')
-  const sig = createHmac('sha256', SESSION_SECRET ?? 'dev-secret').update(payload).digest('base64url')
-  return `${payload}.${sig}`
-}
-
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
@@ -59,50 +42,20 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'too_many_attempts' })
   }
 
+  let user
   try {
-    const ordsToken = await getOrdsToken()
-    const authHeader = ordsToken ? { Authorization: `Bearer ${ordsToken}` } : {}
-    const q = encodeURIComponent(JSON.stringify({ email: email.toLowerCase().trim() }))
-    const ordsRes = await fetch(`${ORDS}/s4_users/?q=${q}&limit=1`, { headers: authHeader })
-    // ORDS fora do ar (ex.: ADB parado) não pode virar "senha incorreta"
-    if (!ordsRes.ok) {
-      console.error(`[S4-HEALTH] login: ORDS respondeu ${ordsRes.status}`)
-      return res.status(503).json({ error: 'service_unavailable' })
-    }
-    const data = await ordsRes.json()
-    if (!Array.isArray(data.items)) return res.status(503).json({ error: 'service_unavailable' })
+    user = await findUserByEmail(email)
+  } catch (err) {
+    console.error('[S4-HEALTH] login: banco indisponível', err?.name, err?.message)
+    return res.status(503).json({ error: 'service_unavailable' })
+  }
+  if (!user) return res.status(401).json({ error: 'invalid' })
 
-    if (!data.items.length) return res.status(401).json({ error: 'invalid' })
+  try {
+    if (user.account_status === 'PENDING') return res.status(403).json({ error: 'PENDING' })
+    if (user.account_status === 'suspended') return res.status(403).json({ error: 'suspended' })
 
-    const user = data.items[0]
-
-    const isPending = (user.account_status ?? (user.logo_url === 'PENDING' ? 'PENDING' : 'active')) === 'PENDING'
-    if (isPending) return res.status(403).json({ error: 'PENDING' })
-
-    const storedHash = user.password_hash
-    let valid = false
-
-    if (isArgon2Hash(storedHash)) {
-      valid = await argon2Verify(storedHash, password + PEPPER)
-    } else {
-      // Legacy SHA-256 — verifica e migra para Argon2
-      valid = storedHash === sha256Legacy(password)
-      if (valid) {
-        const newHash = await argon2Hash(password + PEPPER)
-        await fetch(`${ORDS}/s4_users/${user.id}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json', ...authHeader },
-          body: JSON.stringify({
-            email: user.email,
-            name: user.name,
-            password_hash: newHash,
-            logo_url: user.logo_url ?? null,
-            created_at: user.created_at,
-          }),
-        })
-      }
-    }
-
+    const valid = await argon2Verify(user.password_hash, password + PEPPER)
     if (!valid) return res.status(401).json({ error: 'invalid' })
 
     const token = createSessionToken(user.id, user.email, user.name)
@@ -117,7 +70,8 @@ export default async function handler(req, res) {
 
     res.setHeader('Set-Cookie', cookieOptions)
     return res.status(200).json({ id: user.id, email: user.email, name: user.name })
-  } catch {
+  } catch (err) {
+    console.error('[S4-AUTH] login falhou:', err?.message)
     return res.status(500).json({ error: 'server_error' })
   }
 }

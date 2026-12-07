@@ -1,6 +1,14 @@
-import { ordsProxy } from '../_lib/ords-proxy.js'
+import * as db from '../_lib/db.js'
+import { createResourceHandler, HttpError } from '../_lib/resource.js'
 
-export default function handler(req, res) {
-  const ordsPath = req.url.replace(/^\/api\/clients/, '/s4_clients')
-  return ordsProxy(req, ordsPath, res)
-}
+export default createResourceHandler({
+  basePath: '/api/clients',
+  type: 'CLIENT',
+  fields: ['name', 'email', 'phone', 'company', 'notes'],
+  required: ['name'],
+  // Não deixa excluir cliente que ainda tem projetos
+  beforeDelete: async (uid, id) => {
+    const projects = await db.listOwned(uid, 'PROJECT')
+    if (projects.some(p => p.client_id === id)) throw new HttpError(409, 'client_has_projects')
+  },
+})
