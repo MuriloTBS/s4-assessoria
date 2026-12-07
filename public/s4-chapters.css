@@ -96,6 +96,30 @@
   max-width: 36ch;
   margin: 0;
 }
+.s4-services {
+  --ink: #112237;
+  --muted: #405267;
+  --blue: #145ac7;
+  color: var(--ink);
+  background: #dfe8f1;
+}
+.s4-services .chapter-title em {
+  color: #224b82;
+}
+.s4-services .service-group,
+.s4-services .service-group:last-child {
+  border-color: rgb(27 55 88 / 28%);
+}
+.s4-services .service-toggle {
+  border-color: rgb(27 55 88 / 38%);
+}
+.s4-services .service-group[open] .service-toggle {
+  color: white;
+  border-color: var(--blue);
+}
+.s4-services :is(a, summary):focus-visible {
+  outline-color: #2160b2;
+}
 .service-group {
   border-top: 1px solid rgba(244, 241, 233, 0.25);
 }
@@ -174,6 +198,10 @@
 }
 .method-intro .chapter-copy {
   margin: 30px 0;
+}
+.method-verb {
+  display: block;
+  width: fit-content;
 }
 .method-note {
   font: 400 12px/1.8 var(--sans);
@@ -728,7 +756,6 @@
   height: auto;
   aspect-ratio: 1.08;
   object-fit: cover;
-  transform: scale(1.1) translateY(calc((var(--passage, 0.5) - 0.5) * -8%));
 }
 .story-image figcaption {
   margin: 10px 0 0;
@@ -750,5 +777,116 @@
   .case-metal,
   .case-impact strong {
     transform: none;
+  }
+}
+
+/* A cropped editorial photograph opens into the background as the reader scrolls. */
+@media (prefers-reduced-motion: no-preference) {
+  .has-nav .s4-story {
+    --story-open: 0;
+    padding: 0;
+    background: #101e32;
+  }
+  .has-nav .story-layout {
+    isolation: isolate;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: center;
+    min-height: 100svh;
+    max-width: none;
+    padding: calc(var(--header-height) + 48px) max(var(--gutter), calc((100% - 1440px) / 2)) 72px;
+  }
+  .has-nav .story-text {
+    max-width: min(43vw, 620px);
+    translate: 0 calc((1 - var(--story-open)) * 22px);
+  }
+  .has-nav .story-image {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+  .has-nav .photo-window {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(calc((1 - var(--story-open)) * 15%) calc((1 - var(--story-open)) * 5%)
+      calc((1 - var(--story-open)) * 12%) calc((1 - var(--story-open)) * 51%));
+  }
+  .has-nav .photo-window img {
+    height: 100%;
+    object-position: 50% 54%;
+    filter: saturate(.65);
+    transform: scale(calc(1.15 - var(--story-open) * .15));
+    transform-origin: 72% 54%;
+  }
+  .has-nav .photo-window::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #071324 3%, rgb(7 19 36 / 91%) 28%, rgb(7 19 36 / 74%) 43%, rgb(7 19 36 / 10%) 72%),
+      linear-gradient(0deg, rgb(5 13 25 / 62%), transparent 26%);
+  }
+  .has-nav .story-text .chapter-copy {
+    color: #d3deeb;
+  }
+  .has-nav .story-image figcaption {
+    position: absolute;
+    right: calc(16px + (1 - var(--story-open)) * 5%);
+    bottom: calc(14px + (1 - var(--story-open)) * 12%);
+    color: #fff;
+    text-shadow: 0 1px 4px #081322;
+  }
+  .has-nav :is(.services-heading, .cases-heading, .contact-layout) h2 {
+    translate: 0 calc((1 - var(--entry, 1)) * 45px);
+  }
+  .has-nav :is(.services-heading, .cases-heading, .contact-layout) h2 em {
+    display: inline-block;
+    translate: calc((1 - var(--entry, 1)) * 0.26em) 0;
+  }
+  .has-nav .method-verb {
+    color: #94a5bf;
+    transition: color 240ms, translate 300ms;
+  }
+  .has-nav .method-verb.is-current {
+    color: #d7e8ff;
+    translate: .065em 0;
+  }
+  .has-nav em.method-verb.is-current {
+    color: #8bb9ff;
+  }
+}
+@media (min-width: 851px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .has-nav .s4-story {
+    min-height: 155svh;
+  }
+  .has-nav .story-layout {
+    position: sticky;
+    top: 0;
+  }
+}
+@media (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .has-nav .story-layout {
+    align-content: end;
+    min-height: max(720px, 100svh);
+    padding: clamp(230px, 37svh, 390px) var(--gutter) 56px;
+  }
+  .has-nav .story-text {
+    max-width: 38rem;
+    translate: none;
+  }
+  .has-nav .photo-window {
+    clip-path: inset(calc((1 - var(--story-open)) * 7%) calc((1 - var(--story-open)) * 6%) 0);
+  }
+  .has-nav .photo-window img {
+    object-position: 62% 32%;
+  }
+  .has-nav .photo-window::after {
+    background: linear-gradient(0deg, #091627 3%, rgb(9 22 39 / 96%) 25%, rgb(9 22 39 / 80%) 53%, rgb(9 22 39 / 15%) 82%);
+  }
+  .has-nav .story-image figcaption {
+    bottom: 12px;
+    right: var(--gutter);
   }
 }

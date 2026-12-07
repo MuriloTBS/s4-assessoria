@@ -147,6 +147,33 @@ button {
   border-left: 1px solid #46576a;
   padding-left: clamp(20px, 2.4vw, 40px);
 }
+.site-nav a[aria-current] {
+  color: #a6cbff;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: #639eff;
+}
+@media (min-width: 1001px) {
+  .masthead-inner {
+    transition: max-width 320ms ease, min-height 320ms ease, translate 320ms ease;
+  }
+  .masthead.is-scrolled {
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+  }
+  .masthead.is-scrolled .masthead-inner {
+    width: calc(100% - 48px);
+    max-width: 1020px;
+    min-height: 56px;
+    padding-inline: 28px;
+    translate: 0 12px;
+    border-radius: 40px;
+    background: rgb(7 16 30 / 96%);
+    box-shadow: inset 0 0 0 1px rgb(158 194 235 / 22%), 0 6px 24px rgb(4 10 19 / 15%);
+    pointer-events: auto;
+  }
+}
 .client-link span {
   margin-left: 6px;
   color: #b0c9e8;
@@ -201,6 +228,14 @@ button {
   inset: 0;
   opacity: 0.028;
   background-image: url('/s4-grain.webp');
+  pointer-events: none;
+}
+.hero-atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: -34% -4% 45% 39%;
+  background: radial-gradient(ellipse 54% 8% at 65% 50%, rgb(54 134 240 / 16%), transparent 96%);
+  transform: rotate(-32deg);
   pointer-events: none;
 }
 .antigravity__canvas {
@@ -319,12 +354,18 @@ button {
 }
 @media (min-width: 851px) and (min-height: 651px) and (prefers-reduced-motion: no-preference) {
   .has-nav .hero-stage {
-    height: 134svh;
+    height: 146svh;
   }
   .has-nav .hero-pin {
     position: sticky;
     top: 0;
     height: 100svh;
+  }
+  .has-nav .hero-copy {
+    transform: translateY(calc(var(--hero-p, 0) * -5svh));
+  }
+  .has-nav .hero-art {
+    transform: translateX(calc(var(--hero-p, 0) * 3vw)) scale(calc(1 + var(--hero-p, 0) * .16));
   }
 }
 @media (prefers-reduced-motion: no-preference) {

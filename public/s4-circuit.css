@@ -1,0 +1,134 @@
+.service-circuit {
+  --circuit-progress: 1;
+  position: relative;
+  isolation: isolate;
+  height: clamp(240px, 24vw, 310px);
+  margin-block: 44px 52px;
+  overflow: hidden;
+  border: 1px solid #314c72;
+  border-radius: 3px;
+  background: #101e36;
+  box-shadow: inset 0 1px 0 #ffffff08;
+}
+.service-circuit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, transparent 29%, #477eb808 42%, #71b2f10b 48%, transparent 61%), radial-gradient(ellipse at 50% 25%, #2c5fa02b, transparent 58%);
+}
+.service-circuit__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.service-circuit__lines path {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.service-circuit__tracks {
+  stroke: #385170;
+  stroke-width: 1;
+}
+.service-circuit__draw {
+  stroke: #74b1ff;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--circuit-progress));
+}
+.service-circuit__pulses {
+  stroke: #deefff;
+  stroke-width: 2;
+  stroke-dasharray: .035 .965;
+  opacity: var(--circuit-progress);
+  filter: drop-shadow(0 0 4px #6fb6ff);
+}
+.service-circuit__pulses path {
+  animation: s4-circuit-flow 4.8s linear infinite;
+  animation-play-state: paused;
+}
+.service-circuit.in-view .service-circuit__pulses path { animation-play-state: running; }
+.service-circuit__pulses path:nth-child(2) { animation-delay: -1.6s; }
+.service-circuit__pulses path:nth-child(3) { animation-delay: -3.2s; }
+.service-circuit__hub {
+  position: absolute;
+  left: 50%;
+  top: 27.14%;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 76px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #6e99cc;
+  background: radial-gradient(ellipse at 50% 80%, #35669b, #142b4b 67%);
+  box-shadow: 0 0 32px #2d79d74d, inset 0 0 18px #3f7bc022;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+.service-circuit__hub::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #75a6de4d;
+  pointer-events: none;
+}
+.service-circuit__hub img {
+  width: 49px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+.service-circuit__node {
+  position: absolute;
+  top: 71.78%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 48px;
+  padding: 8px 20px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #4d6c93;
+  background: #172a46;
+  color: #e7f0ff;
+  font: 500 14px/1.3 var(--sans, sans-serif);
+  text-decoration: none;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.service-circuit__node--management { left: 15%; }
+.service-circuit__node--automation { left: 50%; }
+.service-circuit__node--technology { left: 85%; }
+.service-circuit__port {
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 2px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9acaff;
+  box-shadow: 0 0 9px #68afff;
+}
+.service-circuit__arrow { color: #8fbaf1; font-size: 15px; }
+.service-circuit__node:hover {
+  background: #203b5e;
+  border-color: #a1ceff;
+  box-shadow: 0 0 22px #5197ed26;
+}
+.service-circuit__node:focus-visible {
+  outline: 2px solid #e5f2ff;
+  outline-offset: 5px;
+}
+@keyframes s4-circuit-flow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 600px) {
+  .service-circuit { height: 240px; margin-block: 32px 36px; }
+  .service-circuit__hub { width: 72px; height: 66px; }
+  .service-circuit__hub img { width: 41px; }
+  .service-circuit__node { min-height: 44px; padding: 8px 7px; gap: 5px; font-size: 11px; }
+  .service-circuit__arrow { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-circuit__draw { stroke-dashoffset: 0; }
+  .service-circuit__pulses { display: none; }
+  .service-circuit__node { transition: none; }
+}

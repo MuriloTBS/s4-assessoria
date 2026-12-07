@@ -14,14 +14,41 @@
       content="Sua empresa cresceu. A gestão acompanhou? Conheça a assessoria em gestão e tecnologia para pequenas e médias empresas."
     />
     <title>S4 Assessoria | Gestão e Tecnologia</title>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const navigation = performance.getEntriesByType('navigation')[0];
+        if (location.hash || navigation?.type === 'back_forward' ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          const replay = new URLSearchParams(location.search).get('intro') === '1';
+          if (!replay && sessionStorage.getItem('s4-intro-seen')) return;
+          sessionStorage.setItem('s4-intro-seen', '1');
+        } catch { /* A private session still receives a bounded entrance. */ }
+        root.classList.add('s4-intro-active');
+        window.s4IntroSafetyTimer = setTimeout(() => {
+          root.classList.remove('s4-intro-active', 's4-intro-leaving');
+        }, 2400);
+      })();
+    </script>
     <link rel="icon" type="image/webp" href="/s4-mark.webp" />
     <link rel="preload" href="/s4-fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/s4-landing.css" />
     <link rel="stylesheet" href="/s4-chapters.css" />
+    <link rel="stylesheet" href="/s4-circuit.css" />
+    <link rel="stylesheet" href="/s4-intro.css" />
+    <script src="/s4-intro.js" defer></script>
     <script src="/s4-landing.js" defer></script>
     <script type="module" src="/s4-antigravity.js"></script>
   </head>
   <body>
+    <div class="s4-intro" aria-hidden="true" hidden>
+      <div class="s4-intro__orbit"></div>
+      <div class="s4-intro__identity">
+        <img class="s4-intro__mark" src="/s4-mark.webp" alt="" width="128" height="113" />
+        <span class="s4-intro__name">S4 Assessoria</span>
+      </div>
+    </div>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="masthead">
       <div class="shell masthead-inner">
@@ -158,6 +185,29 @@
               Da estratégia à execução, conectamos as soluções que a sua empresa precisa para avançar.
             </p>
           </div>
+          <nav class="service-circuit" aria-label="Explore nossas áreas de atuação">
+            <svg class="service-circuit__lines" viewBox="0 0 1000 280" preserveAspectRatio="none" aria-hidden="true">
+              <g class="service-circuit__tracks" fill="none">
+                <path d="M500 76 V92 L474 118 H204 L150 172 V201" />
+                <path d="M500 76 V201" />
+                <path d="M500 76 V92 L526 118 H796 L850 172 V201" />
+              </g>
+              <g class="service-circuit__draw" fill="none">
+                <path pathLength="1" d="M500 76 V92 L474 118 H204 L150 172 V201" />
+                <path pathLength="1" d="M500 76 V201" />
+                <path pathLength="1" d="M500 76 V92 L526 118 H796 L850 172 V201" />
+              </g>
+              <g class="service-circuit__pulses" fill="none">
+                <path pathLength="1" d="M500 76 V92 L474 118 H204 L150 172 V201" />
+                <path pathLength="1" d="M500 76 V201" />
+                <path pathLength="1" d="M500 76 V92 L526 118 H796 L850 172 V201" />
+              </g>
+            </svg>
+            <span class="service-circuit__hub" aria-hidden="true"><img src="/s4-mark.webp" width="52" height="47" alt="" /></span>
+            <a class="service-circuit__node service-circuit__node--management" href="#gestao-governanca"><span class="service-circuit__port" aria-hidden="true"></span>Gestão<span class="service-circuit__arrow" aria-hidden="true">↗</span></a>
+            <a class="service-circuit__node service-circuit__node--automation" href="#transformacao-automacao"><span class="service-circuit__port" aria-hidden="true"></span>Automação<span class="service-circuit__arrow" aria-hidden="true">↗</span></a>
+            <a class="service-circuit__node service-circuit__node--technology" href="#tecnologia-seguranca"><span class="service-circuit__port" aria-hidden="true"></span>Tecnologia<span class="service-circuit__arrow" aria-hidden="true">↗</span></a>
+          </nav>
           <div class="service-groups">
             <details class="service-group" open>
               <summary id="gestao-governanca">
@@ -233,7 +283,9 @@
           <div class="method-intro">
             <p class="chapter-kicker">Nosso método</p>
             <h2 class="chapter-title" id="method-title">
-              Entender.<br />Construir.<br /><em>Evoluir.</em>
+              <span class="method-verb">Entender.</span>
+              <span class="method-verb">Construir.</span>
+              <em class="method-verb">Evoluir.</em>
             </h2>
             <p class="chapter-copy">
               Atendimento consultivo, soluções para o seu contexto e uma equipe especializada em gestão e

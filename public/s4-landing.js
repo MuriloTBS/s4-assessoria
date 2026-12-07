@@ -2,8 +2,13 @@
 const masthead = document.querySelector('.masthead');
 const menuButton = masthead.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-nav');
+const navChapters = [...navigation.querySelectorAll('a[href^="#"]')].map((link) => ({
+  link,
+  section: document.querySelector(link.hash),
+}));
 const hero = document.querySelector('.hero-stage');
-const photo = document.querySelector('.photo-window');
+const story = document.querySelector('.s4-story');
+const circuit = document.querySelector('.service-circuit');
 const result = document.querySelector('.case-impact');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileNav = window.matchMedia('(max-width: 850px)');
@@ -72,6 +77,8 @@ masthead.querySelector('.brand').addEventListener('click', () => setMenu(false))
 
 const methodTrack = document.querySelector('.method-track');
 const methodSteps = [...methodTrack.querySelectorAll('.method-step')];
+const methodVerbs = [...document.querySelectorAll('#method-title .method-verb')];
+const sceneHeadings = [...document.querySelectorAll('.services-heading, .cases-heading, .contact-layout')];
 
 function drawMethod() {
   const cursor = window.innerHeight * 0.55;
@@ -83,6 +90,10 @@ function drawMethod() {
   methodSteps.forEach((step, index) => {
     step.classList.toggle('is-active', reducedMotion.matches || markers[index] <= cursor);
   });
+  const current = Math.max(0, markers.filter((position) => position <= cursor).length - 1);
+  methodVerbs.forEach((verb, index) => {
+    verb.classList.toggle('is-current', index === current);
+  });
 }
 
 const clamp = (value) => Math.max(0, Math.min(1, value));
@@ -90,6 +101,13 @@ let scheduled = false;
 function draw() {
   scheduled = false;
   masthead.classList.toggle('is-scrolled', window.scrollY > 25);
+  const readingLine = window.innerHeight * 0.35;
+  for (const { link, section } of navChapters) {
+    const rect = section.getBoundingClientRect();
+    const current = rect.top <= readingLine && rect.bottom > readingLine;
+    if (current && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
+    else if (!current && link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
+  }
   const bounds = hero.getBoundingClientRect();
   if (bounds.bottom >= 0 || reducedMotion.matches) {
     const distance = Math.max(bounds.height - window.innerHeight, window.innerHeight * 0.48);
@@ -98,11 +116,31 @@ function draw() {
       reducedMotion.matches ? '0' : clamp(-bounds.top / distance).toFixed(4),
     );
   }
-  for (const element of [photo, result]) {
-    const rect = element.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
-    const progress = clamp((window.innerHeight - rect.top) / (rect.height + window.innerHeight));
-    element.style.setProperty('--passage', reducedMotion.matches ? '.5' : progress.toFixed(4));
+  if (!reducedMotion.matches) {
+    const vh = window.innerHeight;
+    const storyRect = story.getBoundingClientRect();
+    if (storyRect.bottom >= 0 && storyRect.top <= vh) {
+      // Open the photograph as it enters, then finish the move during the sticky hold.
+      const travel = Math.max(storyRect.height - vh, vh * 0.25);
+      const linear = clamp((vh * 0.48 - storyRect.top) / (vh * 0.48 + travel));
+      const opened = linear * linear * (3 - 2 * linear);
+      story.style.setProperty('--story-open', opened.toFixed(4));
+    }
+    for (const heading of sceneHeadings) {
+      const top = heading.getBoundingClientRect().top;
+      const entry = clamp((vh - top) / (vh * 0.38));
+      heading.style.setProperty('--entry', entry.toFixed(4));
+    }
+    if (circuit) {
+      const board = circuit.getBoundingClientRect();
+      const progress = clamp((vh - board.top) / (vh * 0.44 + board.height * 0.28));
+      circuit.style.setProperty('--circuit-progress', progress.toFixed(4));
+      circuit.classList.toggle('in-view', board.bottom > 0 && board.top < vh);
+    }
+    const rect = result.getBoundingClientRect();
+    if (rect.bottom >= 0 && rect.top <= vh) {
+      result.style.setProperty('--passage', clamp((vh - rect.top) / (rect.height + vh)).toFixed(4));
+    }
   }
   drawMethod();
 }
