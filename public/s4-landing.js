@@ -85,19 +85,35 @@ navigation.addEventListener('click', (event) => {
 masthead.querySelector('.brand').addEventListener('click', () => setMenu(false));
 
 const methodTrack = document.querySelector('.method-track');
+const methodSection = methodTrack.closest('section');
 const methodSteps = [...methodTrack.querySelectorAll('.method-step')];
+const methodFigures = methodSteps.map((step) => step.querySelector('.workflow-figure'));
 const methodVerbs = [...document.querySelectorAll('#method-title .method-verb')];
 const sceneHeadings = [...document.querySelectorAll('.services-heading, .cases-heading, .contact-layout')];
 
 function drawMethod() {
-  const cursor = window.innerHeight * 0.55;
+  const height = window.innerHeight;
   const markers = methodSteps.map((step) => step.getBoundingClientRect().top + 30);
-  const length = markers[markers.length - 1] - markers[0];
+  // Use layout coordinates so the animated entrance never changes its own progress.
+  const centers = methodFigures.map((figure, index) =>
+    markers[index] - 30 + figure.offsetTop + figure.offsetHeight / 2);
+  const lastMarker = markers[markers.length - 1];
+  const sheetBottom = methodSection.getBoundingClientRect().bottom;
+  const cursor = Math.max(height * 0.55, height - (sheetBottom - lastMarker));
+  const length = lastMarker - markers[0];
   const progress = clamp((cursor - markers[0]) / Math.max(1, length));
   methodTrack.style.setProperty('--method-length', length + 'px');
   methodTrack.style.setProperty('--method-progress', reducedMotion.matches ? '1' : progress.toFixed(4));
   methodSteps.forEach((step, index) => {
     step.classList.toggle('is-active', reducedMotion.matches || markers[index] <= cursor);
+    const start = height * 1.04;
+    const readingHeight = height * 0.35;
+    // Complete the last diagram before Results starts to cover the pinned sheet.
+    const end = index === methodSteps.length - 1
+      ? Math.max(readingHeight, height - (sheetBottom - centers[index]))
+      : readingHeight;
+    const t = clamp((start - centers[index]) / (start - end));
+    step.style.setProperty('--phase', reducedMotion.matches ? '1' : (t * t * (3 - 2 * t)).toFixed(4));
   });
   const current = Math.max(0, markers.filter((position) => position <= cursor).length - 1);
   methodVerbs.forEach((verb, index) => {
