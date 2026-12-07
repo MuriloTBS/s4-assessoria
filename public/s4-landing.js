@@ -7,7 +7,6 @@ const navChapters = [masthead.querySelector('.brand'), ...navigation.querySelect
   section: document.querySelector(link.hash),
 }));
 const circuit = document.querySelector('.service-circuit');
-const result = document.querySelector('.case-impact');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileNav = window.matchMedia('(max-width: 850px)');
 document.documentElement.classList.add('has-nav');
@@ -88,13 +87,24 @@ const methodReel = document.querySelector('.method-reel');
 const methodStage = methodReel.querySelector('.method-layout');
 const methodSteps = [...methodStage.querySelectorAll('.method-step')];
 const methodVerbs = [...methodStage.querySelectorAll('.method-verb')];
+const resultsReel = document.querySelector('.results-reel');
+const resultsFrame = resultsReel.querySelector('.results-frame');
+const costBefore = resultsFrame.querySelector('.cost-row .cost-number');
+const costAfter = resultsFrame.querySelector('.after .cost-number');
+const savingLabel = resultsFrame.querySelector('.cost-saved .cost-number');
+const savingImpact = resultsFrame.querySelector('.case-impact .cost-number');
+const initialCost = Number(costBefore.textContent);
+const finalCost = Number(costAfter.textContent);
 const filmViewport = window.matchMedia('screen and (min-width: 320px) and (min-height: 550px) and (prefers-reduced-motion: no-preference)');
 let lastFilmPosition;
+let lastResultsProgress;
 const sceneHeadings = [...document.querySelectorAll('.services-heading, .cases-heading, .contact-layout')];
 
-function syncMethodMode() {
+function syncFilmMode() {
   lastFilmPosition = undefined;
+  lastResultsProgress = undefined;
   document.documentElement.classList.toggle('method-film-on', filmViewport.matches);
+  document.documentElement.classList.toggle('results-film-on', filmViewport.matches);
   if (!filmViewport.matches) {
     methodSteps.forEach(step => step.removeAttribute('aria-hidden'));
     methodVerbs.forEach(verb => verb.classList.remove('is-current'));
@@ -107,14 +117,16 @@ function easeWindow(value) {
   return t * t * (3 - 2 * t);
 }
 
+function reelProgress(container, stage) {
+  const reel = container.getBoundingClientRect();
+  const frame = stage.offsetHeight;
+  const lead = Math.min(180, frame * .24);
+  return clamp((lead - reel.top) / Math.max(1, reel.height - frame + lead));
+}
+
 function drawMethod() {
   if (!filmViewport.matches) return;
-
-  const reel = methodReel.getBoundingClientRect();
-  const frame = methodStage.offsetHeight;
-  const lead = Math.min(180, frame * .24);
-  const progress = clamp((lead - reel.top) / Math.max(1, reel.height - frame + lead));
-  const position = progress * methodSteps.length;
+  const position = reelProgress(methodReel, methodStage) * methodSteps.length;
   if (position === lastFilmPosition) return;
   lastFilmPosition = position;
   const current = Math.min(methodSteps.length - 1, Math.floor(position + .08));
@@ -135,6 +147,24 @@ function drawMethod() {
     step.setAttribute('aria-hidden', String(index !== current));
     methodVerbs[index].classList.toggle('is-current', index === current);
   });
+}
+
+function drawResults() {
+  const progress = filmViewport.matches ? reelProgress(resultsReel, resultsFrame) : 1;
+  if (progress === lastResultsProgress) return;
+  lastResultsProgress = progress;
+
+  // First establish the baseline, then reveal the remaining cost and its difference.
+  const baseline = easeWindow(progress / .35);
+  const after = easeWindow((progress - .35) / .32);
+  const saving = easeWindow((progress - .67) / .20);
+  const reduction = Math.round((initialCost - finalCost) * saving);
+  resultsFrame.style.setProperty('--baseline', baseline.toFixed(4));
+  resultsFrame.style.setProperty('--after', after.toFixed(4));
+  resultsFrame.style.setProperty('--saving', saving.toFixed(4));
+  costBefore.textContent = String(Math.round(initialCost * baseline));
+  costAfter.textContent = String(Math.round(finalCost * after));
+  savingLabel.textContent = savingImpact.textContent = String(reduction);
 }
 
 const clamp = (value) => Math.max(0, Math.min(1, value));
@@ -167,12 +197,9 @@ function draw() {
       circuit.style.setProperty('--circuit-progress', progress.toFixed(4));
       circuit.classList.toggle('in-view', board.bottom > 0 && board.top < vh);
     }
-    const rect = result.getBoundingClientRect();
-    if (rect.bottom >= 0 && rect.top <= vh) {
-      result.style.setProperty('--passage', clamp((vh - rect.top) / (rect.height + vh)).toFixed(4));
-    }
   }
   drawMethod();
+  drawResults();
 }
 function scheduleDraw() {
   if (scheduled) return;
@@ -185,8 +212,8 @@ window.addEventListener('pageshow', scheduleDraw);
 document.addEventListener('toggle', scheduleDraw, true);
 reducedMotion.addEventListener('change', scheduleDraw);
 document.fonts.ready.then(scheduleDraw);
-filmViewport.addEventListener('change', syncMethodMode);
-syncMethodMode();
+filmViewport.addEventListener('change', syncFilmMode);
+syncFilmMode();
 draw();
 
 // Mantém a contagem de visitas usada no painel administrativo.
