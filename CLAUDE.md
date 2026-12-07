@@ -75,6 +75,13 @@ Frontend (React) → /api/projects/ → api/services/projects.js (Node.js server
 
 ---
 
+## Landing page (repositório separado)
+
+A landing pública (`/`) vive em **MuriloTBS/s4-landing** (projeto Vercel `s4-landing`,
+ligado ao Git — merge em `main` publica). Este projeto só repassa `/`, `/landing` e
+`/lp/*` para `https://s4-landing.vercel.app` via `vercel.json`. Colaboradores externos da
+landing têm acesso apenas àquele repositório.
+
 ## Tabelas
 
 | Tabela | Endpoint API |

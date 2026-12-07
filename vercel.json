@@ -25,14 +25,9 @@
     { "src": "/api/users(.*)",                 "dest": "/api/services/users.js" },
     { "src": "/api/parameters(.*)",            "dest": "/api/services/parameters.js" },
     { "src": "/api/steps(.*)",                 "dest": "/api/services/steps.js" },
-    {
-      "src": "/",
-      "dest": "/landing.html"
-    },
-    {
-      "src": "/landing",
-      "dest": "/landing.html"
-    },
+    { "src": "/",          "dest": "https://s4-landing.vercel.app/" },
+    { "src": "/landing",   "dest": "https://s4-landing.vercel.app/" },
+    { "src": "/lp/(.*)",   "dest": "https://s4-landing.vercel.app/lp/$1" },
     {
       "handle": "filesystem"
     },
