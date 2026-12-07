@@ -1,0 +1,41 @@
+.target-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  pointer-events: none;
+  color: white;
+  mix-blend-mode: difference;
+}
+
+.target-cursor__dot,
+.target-cursor__corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.target-cursor__corner {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: solid currentColor;
+  border-width: 3px 0 0 3px;
+  border-top-left-radius: var(--target-radius, 2px);
+  transform-origin: 0 0;
+}
+
+.target-cursor__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html.target-cursor-active,
+  html.target-cursor-active * {
+    cursor: none !important;
+  }
+}
