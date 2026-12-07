@@ -22,7 +22,7 @@
 .queue-middle { --part-x: -190px; --part-y: -150px; --part-r: 18deg; }
 .queue-top { --part-x: 80px; --part-y: -210px; --part-r: -26deg; }
 .queue-clock-body { --part-x: 280px; --part-y: 90px; --part-r: 36deg; }
-.queue-clock-face { --part-x: 170px; --part-y: -150px; --part-r: 95deg; transform-origin: 387px 102px; }
+.queue-clock-face { --part-x: 170px; --part-y: -150px; --part-r: 95deg; transform-origin: 391px 96px; }
 .queue-route { --part-x: 0px; --part-y: 45px; --part-r: 0deg; }
 .rule-foundation { --part-x: -240px; --part-y: 120px; --part-r: -28deg; }
 .rule-layer { --part-x: 0px; --part-y: -180px; --part-r: 25deg; }
@@ -32,9 +32,9 @@
 .rule-routes { --part-x: 100px; --part-y: 0px; --part-r: 0deg; }
 .cycle-base { --part-x: -210px; --part-y: 140px; --part-r: -15deg; }
 .cycle-housing { --part-x: -160px; --part-y: -140px; --part-r: -45deg; }
-.cycle-needle { --part-x: 0px; --part-y: 0px; --part-r: -145deg; transform-origin: 152px 96px; }
+.cycle-needle { --part-x: 0px; --part-y: 0px; --part-r: -145deg; transform-origin: 155px 86px; }
 .cycle-control { --part-x: 250px; --part-y: -80px; --part-r: 30deg; }
-.cycle-knob { --part-x: 190px; --part-y: 90px; --part-r: 120deg; transform-origin: 421px 121px; }
+.cycle-knob { --part-x: 190px; --part-y: 90px; --part-r: 120deg; transform-origin: 396px 120px; }
 .cycle-routes { --part-x: 0px; --part-y: 45px; --part-r: 0deg; }
 @media (prefers-reduced-motion: no-preference) {
   .method-film-on .s4-assembly .assembly-piece,

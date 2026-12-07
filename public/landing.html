@@ -328,65 +328,30 @@
                   <div class="workflow-figure s4-assembly s4-assembly-queue">
                     <svg class="workflow-art s4-assembly-art" viewBox="0 0 520 230" role="img" aria-label="As camadas de pedidos se encaixam. A etapa de aprovação se forma e revela onde a espera se concentra.">
                       <defs>
-                        <linearGradient id="queue-metal" x1="0" y1="0" x2=".8" y2="1">
-                          <stop stop-color="#d6e5f5"/>
-                          <stop offset=".19" stop-color="#7896b7"/>
-                          <stop offset=".49" stop-color="#355574"/>
-                          <stop offset=".76" stop-color="#142d47"/>
-                          <stop offset="1" stop-color="#7594b3"/>
-                        </linearGradient>
-                        <linearGradient id="queue-edge" x1="0" y1="0" x2="1" y2="1">
-                          <stop stop-color="#607f9f"/>
-                          <stop offset=".5" stop-color="#192f47"/>
-                          <stop offset="1" stop-color="#081727"/>
-                        </linearGradient>
-                        <linearGradient id="queue-paper" x1="0" y1="0" x2=".8" y2="1">
-                          <stop stop-color="#f3f6f7"/>
-                          <stop offset="1" stop-color="#9db5cc"/>
-                        </linearGradient>
-                        <radialGradient id="queue-glass" cx=".35" cy=".15" r=".9">
-                          <stop stop-color="#36516b"/>
-                          <stop offset=".5" stop-color="#122a40"/>
-                          <stop offset="1" stop-color="#071522"/>
-                        </radialGradient>
-                        <filter id="queue-shadow" x="-70%" y="-100%" width="240%" height="300%">
-                          <feDropShadow dx="0" dy="14" stdDeviation="8" flood-color="#020914" flood-opacity=".7"/>
-                        </filter>
+                        <mask id="method-relogio-rim" maskUnits="userSpaceOnUse" x="325" y="32" width="132" height="139">
+                          <rect x="325" y="32" width="132" height="139" fill="white"/>
+                          <circle cx="391" cy="96" r="48"/>
+                        </mask>
+                        <clipPath id="method-relogio-face"><circle cx="391" cy="96" r="48.4"/></clipPath>
                       </defs>
                       <g class="assembly-ground" aria-hidden="true">
                         <path d="M26 178 260 219 495 170M74 158l229 40M131 141l230 40M187 124l230 40M101 191l232-62M190 207l232-62"/>
                         <ellipse cx="263" cy="171" rx="215" ry="25"/>
                       </g>
-                      <g class="assembly-piece assembly-first queue-bottom" filter="url(#queue-shadow)">
-                        <path d="m57 112 98-30 91 53-99 31Z" fill="url(#queue-edge)" stroke="#789ab9"/>
-                        <path d="m57 112 90 52v12l-90-52Z" fill="#203b55"/>
-                        <path d="m147 164 99-29v11l-99 30Z" fill="#0a1d30"/>
-                        <path d="m70 111 84-24 75 44-83 25Z" fill="#6c86a0" opacity=".6"/>
+                      <g class="assembly-piece assembly-first queue-bottom">
+                        <image href="/s4-metodo/bandeja.webp" x="31" y="47" width="211" height="153"/>
                       </g>
-                      <g class="assembly-piece assembly-middle queue-middle" filter="url(#queue-shadow)">
-                        <path d="m57 87 98-30 91 53-99 31Z" fill="url(#queue-paper)" stroke="#c9dbe9"/>
-                        <path d="m57 87 90 52v8l-90-52Z" fill="#6f8aa4"/>
-                        <path d="m147 139 99-29v8l-99 29Z" fill="#395874"/>
+                      <g class="assembly-piece assembly-middle queue-middle">
+                        <image href="/s4-metodo/pilha.webp" x="47" y="38" width="181" height="135"/>
                       </g>
-                      <g class="assembly-piece assembly-late queue-top" filter="url(#queue-shadow)">
-                        <path d="m57 62 98-30 91 53-99 31Z" fill="url(#queue-paper)" stroke="#e9f2f7"/>
-                        <path d="m57 62 90 52v7l-90-52Z" fill="#9ab1c6"/>
-                        <path d="m147 114 99-29v7l-99 29Z" fill="#52718f"/>
-                        <path d="m91 62 60-17m-45 27 60-18m-44 28 40-12" fill="none" stroke="#5e7c98" stroke-width="3"/>
-                        <path d="m181 61 24 14-22 7-24-14Z" fill="#507ea5"/>
+                      <g class="assembly-piece assembly-late queue-top">
+                        <image href="/s4-metodo/pedido.webp" x="52" y="10" width="179" height="128"/>
                       </g>
-                      <g class="assembly-piece assembly-middle queue-clock-body" filter="url(#queue-shadow)">
-                        <path d="M345 143v26h88v-26" fill="url(#queue-edge)" stroke="#597894"/>
-                        <ellipse cx="386" cy="172" rx="54" ry="9" fill="#071624"/>
-                        <circle cx="387" cy="102" r="65" fill="url(#queue-metal)" stroke="#b8cee1"/>
-                        <circle cx="387" cy="102" r="56" fill="url(#queue-glass)" stroke="#0b2033" stroke-width="3"/>
-                        <circle cx="387" cy="102" r="49" fill="none" stroke="#65849f" stroke-width=".8"/>
-                        <path d="M387 59v7m43 36h-7m-36 43v-7m-43-36h7m6-30 5 5m55-5-5 5m5 55-5-5m-55 5 5-5" stroke="#a5bed3" stroke-width="2"/>
+                      <g class="assembly-piece assembly-middle queue-clock-body">
+                        <image href="/s4-metodo/relogio.webp" x="325" y="32" width="132" height="139" mask="url(#method-relogio-rim)"/>
                       </g>
                       <g class="assembly-piece assembly-late queue-clock-face">
-                        <path d="M387 102V76m0 26 22 14" fill="none" stroke="#e1edf5" stroke-width="3" stroke-linecap="round"/>
-                        <circle cx="387" cy="102" r="5" fill="#a8cdef"/>
-                        <circle cx="387" cy="102" r="2" fill="#f1f8fd"/>
+                        <image href="/s4-metodo/relogio.webp" x="325" y="32" width="132" height="139" clip-path="url(#method-relogio-face)"/>
                       </g>
                       <g class="assembly-piece assembly-final queue-route">
                         <path d="m255 133 49-14" fill="none" stroke="#91b9dc" stroke-width="1.5"/>
@@ -410,66 +375,31 @@
                   <h3>Quem precisa aprovar?</h3>
                   <div class="workflow-figure s4-assembly s4-assembly-rule">
                     <svg class="workflow-art s4-assembly-art" viewBox="0 0 520 230" role="img" aria-label="Três camadas formam a regra do pedido. Dois caminhos se conectam: aprovação automática e revisão das exceções.">
-                      <defs>
-                        <linearGradient id="rule-metal" x1="0" y1="0" x2=".8" y2="1">
-                          <stop stop-color="#d6e5f5"/>
-                          <stop offset=".19" stop-color="#7896b7"/>
-                          <stop offset=".49" stop-color="#355574"/>
-                          <stop offset=".76" stop-color="#142d47"/>
-                          <stop offset="1" stop-color="#7594b3"/>
-                        </linearGradient>
-                        <linearGradient id="rule-edge" x1="0" y1="0" x2="1" y2="1">
-                          <stop stop-color="#607f9f"/>
-                          <stop offset=".5" stop-color="#192f47"/>
-                          <stop offset="1" stop-color="#081727"/>
-                        </linearGradient>
-                        <linearGradient id="rule-paper" x1="0" y1="0" x2=".8" y2="1">
-                          <stop stop-color="#f3f6f7"/>
-                          <stop offset="1" stop-color="#9db5cc"/>
-                        </linearGradient>
-                        <radialGradient id="rule-glass" cx=".35" cy=".15" r=".9">
-                          <stop stop-color="#36516b"/>
-                          <stop offset=".5" stop-color="#122a40"/>
-                          <stop offset="1" stop-color="#071522"/>
-                        </radialGradient>
-                        <filter id="rule-shadow" x="-70%" y="-100%" width="240%" height="300%">
-                          <feDropShadow dx="0" dy="14" stdDeviation="8" flood-color="#020914" flood-opacity=".7"/>
-                        </filter>
-                      </defs>
                       <g class="assembly-ground" aria-hidden="true">
                         <path d="M26 178 260 219 495 170M74 158l229 40M131 141l230 40M187 124l230 40M101 191l232-62M190 207l232-62"/>
                         <ellipse cx="263" cy="171" rx="215" ry="25"/>
                       </g>
-                      <g class="assembly-piece assembly-first rule-foundation" filter="url(#rule-shadow)">
-                        <path d="m64 126 91-49 91 49-91 49Z" fill="url(#rule-metal)" stroke="#9ab5cd"/>
-                        <path d="m64 126 91 49v13l-91-49Zm91 49 91-49v13l-91 49Z" fill="url(#rule-edge)" stroke="#4f6d88"/>
-                        <path d="m89 126 66-35 66 35-66 35Z" fill="none" stroke="#b5cedf" stroke-opacity=".35"/>
+                      <g class="assembly-piece assembly-first rule-foundation">
+                        <image href="/s4-metodo/chassi.webp" x="43" y="55" width="194" height="148"/>
                       </g>
-                      <g class="assembly-piece assembly-middle rule-layer" filter="url(#rule-shadow)">
-                        <path d="m64 91 91-49 91 49-91 49Z" fill="url(#rule-metal)" stroke="#aec7db"/>
-                        <path d="m64 91 91 49v9l-91-49Zm91 49 91-49v9l-91 49Z" fill="url(#rule-edge)" stroke="#5a7995"/>
-                        <path d="m106 92 48-25 49 25-48 25Z" fill="#102c44" stroke="#7399b8"/>
+                      <g class="assembly-piece assembly-middle rule-layer">
+                        <image href="/s4-metodo/placa.webp" x="55" y="38" width="179" height="132"/>
                       </g>
-                      <g class="assembly-piece assembly-late rule-crown" filter="url(#rule-shadow)">
-                        <path d="m81 53 74-40 74 40-74 40Z" fill="url(#rule-paper)" stroke="#ebf4fa"/>
-                        <path d="m81 53 74 40v8l-74-40Zm74 40 74-40v8l-74 40Z" fill="url(#rule-edge)"/>
-                        <path d="m125 49 24-13m-12 20 24-13m-12 20 24-13" stroke="#4f6d87" stroke-width="3"/>
-                        <circle cx="182" cy="53" r="4" fill="#2b628c"/>
+                      <g class="assembly-piece assembly-late rule-crown">
+                        <image href="/s4-metodo/tampa.webp" x="61" y="4" width="171" height="135"/>
                       </g>
                       <g class="assembly-piece assembly-final rule-routes" fill="none">
                         <path d="m249 112 34-11V67h49m-49 34v57h49" stroke="#9dbfd9" stroke-width="1.5"/>
                         <path d="m324 63 8 4-8 4m0 83 8 4-8 4" stroke="#c6e1f5"/>
                       </g>
-                      <g class="assembly-piece assembly-late rule-auto" filter="url(#rule-shadow)">
-                        <path d="m343 43 25-13 25 13v36l-25 14-25-14Z" fill="url(#rule-edge)" stroke="#789ab6"/>
-                        <path d="m343 43 25 14 25-14-25-13Z" fill="url(#rule-metal)"/>
-                        <path d="m354 66 10 9 17-20" fill="none" stroke="#c7e8f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <g class="assembly-piece assembly-late rule-auto">
+                        <image href="/s4-metodo/botao.webp" x="339" y="33" width="57" height="58"/>
+                        <path d="m357 62 7 7 14-16" fill="none" stroke="#daefff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                       </g>
-                      <g class="assembly-piece assembly-final rule-review-node" filter="url(#rule-shadow)">
-                        <path d="m343 139 25-13 25 13v36l-25 14-25-14Z" fill="url(#rule-edge)" stroke="#789ab6"/>
-                        <path d="m343 139 25 14 25-14-25-13Z" fill="url(#rule-metal)"/>
-                        <circle cx="368" cy="156" r="6" fill="none" stroke="#bfd5e5" stroke-width="2"/>
-                        <path d="M356 174c1-13 23-13 24 0" fill="none" stroke="#bfd5e5" stroke-width="2"/>
+                      <g class="assembly-piece assembly-final rule-review-node">
+                        <image href="/s4-metodo/botao.webp" x="339" y="129" width="57" height="58"/>
+                        <circle cx="368" cy="152" r="5" fill="none" stroke="#daefff" stroke-width="2"/>
+                        <path d="M357 169c1-12 21-12 22 0" fill="none" stroke="#daefff" stroke-width="2" stroke-linecap="round"/>
                       </g>
                       <g class="assembly-label assembly-label-first">
                         <text x="155" y="214" text-anchor="middle">Regra do pedido</text>
@@ -493,66 +423,30 @@
                   <div class="workflow-figure s4-assembly s4-assembly-cycle">
                     <svg class="workflow-art s4-assembly-art" viewBox="0 0 520 230" role="img" aria-label="O instrumento de medição se monta, o ponteiro encontra sua posição e a regulagem fecha o ciclo de acompanhamento.">
                       <defs>
-                        <linearGradient id="cycle-metal" x1="0" y1="0" x2=".8" y2="1">
-                          <stop stop-color="#d6e5f5"/>
-                          <stop offset=".19" stop-color="#7896b7"/>
-                          <stop offset=".49" stop-color="#355574"/>
-                          <stop offset=".76" stop-color="#142d47"/>
-                          <stop offset="1" stop-color="#7594b3"/>
-                        </linearGradient>
-                        <linearGradient id="cycle-edge" x1="0" y1="0" x2="1" y2="1">
-                          <stop stop-color="#607f9f"/>
-                          <stop offset=".5" stop-color="#192f47"/>
-                          <stop offset="1" stop-color="#081727"/>
-                        </linearGradient>
-                        <linearGradient id="cycle-paper" x1="0" y1="0" x2=".8" y2="1">
-                          <stop stop-color="#f3f6f7"/>
-                          <stop offset="1" stop-color="#9db5cc"/>
-                        </linearGradient>
-                        <radialGradient id="cycle-glass" cx=".35" cy=".15" r=".9">
-                          <stop stop-color="#36516b"/>
-                          <stop offset=".5" stop-color="#122a40"/>
-                          <stop offset="1" stop-color="#071522"/>
-                        </radialGradient>
-                        <filter id="cycle-shadow" x="-70%" y="-100%" width="240%" height="300%">
-                          <feDropShadow dx="0" dy="14" stdDeviation="8" flood-color="#020914" flood-opacity=".7"/>
-                        </filter>
+                        <mask id="method-medidor-rim" maskUnits="userSpaceOnUse" x="91" y="20" width="128" height="132">
+                          <rect x="91" y="20" width="128" height="132" fill="white"/>
+                          <circle cx="155" cy="86" r="48"/>
+                        </mask>
+                        <clipPath id="method-medidor-face"><circle cx="155" cy="86" r="48.4"/></clipPath>
                       </defs>
                       <g class="assembly-ground" aria-hidden="true">
                         <path d="M26 178 260 219 495 170M74 158l229 40M131 141l230 40M187 124l230 40M101 191l232-62M190 207l232-62"/>
                         <ellipse cx="263" cy="171" rx="215" ry="25"/>
                       </g>
-                      <g class="assembly-piece assembly-first cycle-base" filter="url(#cycle-shadow)">
-                        <path d="m71 153 81-26 82 41-81 26Z" fill="url(#cycle-metal)" stroke="#8baac4"/>
-                        <path d="m71 153 82 41v12l-82-41Zm82 41 81-26v12l-81 26Z" fill="url(#cycle-edge)"/>
-                        <path d="M132 138v34l22 11 21-7v-41" fill="url(#cycle-edge)" stroke="#7998b3"/>
+                      <g class="assembly-piece assembly-first cycle-base">
+                        <image href="/s4-metodo/suporte.webp" x="63" y="101" width="172" height="97"/>
                       </g>
-                      <g class="assembly-piece assembly-middle cycle-housing" filter="url(#cycle-shadow)">
-                        <circle cx="152" cy="96" r="67" fill="url(#cycle-metal)" stroke="#b6ccdf"/>
-                        <circle cx="152" cy="96" r="58" fill="url(#cycle-glass)" stroke="#102d43" stroke-width="3"/>
-                        <circle cx="152" cy="96" r="51" fill="none" stroke="#7697b1" stroke-width=".8"/>
-                        <path d="M112 118a45 45 0 1 1 80 0" stroke="#395c79" stroke-width="5" fill="none"/>
-                        <path d="M112 118a45 45 0 0 1 48-66" stroke="#b9d8ed" stroke-width="5" fill="none"/>
-                        <path d="m118 113-6 3m-1-30-6-2m21-21-3-6m29 3v-7m26 12 4-5m9 27 7-1m-8 27 6 3" stroke="#c3d8e8" stroke-width="2"/>
-                        <text x="152" y="131" text-anchor="middle" class="assembly-dial-word">TEMPO DE ESPERA</text>
+                      <g class="assembly-piece assembly-middle cycle-housing">
+                        <image href="/s4-metodo/medidor.webp" x="91" y="20" width="128" height="132" mask="url(#method-medidor-rim)"/>
                       </g>
                       <g class="assembly-piece assembly-late cycle-needle">
-                        <path d="m152 96 25-30-19 35Z" fill="#daeaf5"/>
-                        <path d="m152 96-8 11" stroke="#6d8ea9" stroke-width="3"/>
-                        <circle cx="152" cy="96" r="7" fill="url(#cycle-metal)" stroke="#d2e5f2"/>
-                        <circle cx="152" cy="96" r="2" fill="#10283e"/>
+                        <image href="/s4-metodo/medidor.webp" x="91" y="20" width="128" height="132" clip-path="url(#method-medidor-face)"/>
                       </g>
-                      <g class="assembly-piece assembly-middle cycle-control" filter="url(#cycle-shadow)">
-                        <path d="m333 62 63-20 57 32v81l-63 21-57-33Z" fill="url(#cycle-edge)" stroke="#799ab7"/>
-                        <path d="m333 62 57 34 63-22-57-32Z" fill="url(#cycle-metal)" stroke="#b1c9dc"/>
-                        <path d="M390 96v80" stroke="#acc8df" stroke-opacity=".3"/>
-                        <path d="M347 85v47m13-39v47m13-39v47" stroke="#577c9a" stroke-width="2"/>
-                        <path d="m344 106 6 3m7 14 6 3m7-10 6 3" stroke="#c4d9e8" stroke-width="4"/>
-                        <ellipse cx="421" cy="122" rx="18" ry="24" fill="#0a1f31" stroke="#789cb9" transform="rotate(22 421 122)"/>
+                      <g class="assembly-piece assembly-middle cycle-control">
+                        <image href="/s4-metodo/controle.webp" x="322" y="62" width="150" height="93"/>
                       </g>
-                      <g class="assembly-piece assembly-final cycle-knob" filter="url(#cycle-shadow)">
-                        <ellipse cx="421" cy="121" rx="14" ry="21" fill="url(#cycle-metal)" stroke="#c9dce9" transform="rotate(22 421 121)"/>
-                        <path d="m421 121 7-12" stroke="#e4f3fc" stroke-width="2" stroke-linecap="round"/>
+                      <g class="assembly-piece assembly-final cycle-knob">
+                        <image href="/s4-metodo/seletor.webp" x="368" y="91" width="56" height="58"/>
                       </g>
                       <g class="assembly-piece assembly-final cycle-routes" fill="none" stroke="#b1d1e8" stroke-width="1.5">
                         <path d="M231 80h66l17 10m-3 47-19 12h-56"/>
