@@ -2,17 +2,25 @@
 const masthead = document.querySelector('.masthead');
 const menuButton = masthead.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-nav');
-const navChapters = [...navigation.querySelectorAll('a[href^="#"]')].map((link) => ({
+const navChapters = [masthead.querySelector('.brand'), ...navigation.querySelectorAll('a[href^="#"]')].map((link) => ({
   link,
   section: document.querySelector(link.hash),
 }));
-const hero = document.querySelector('.hero-stage');
-const story = document.querySelector('.s4-story');
 const circuit = document.querySelector('.service-circuit');
 const result = document.querySelector('.case-impact');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileNav = window.matchMedia('(max-width: 850px)');
 document.documentElement.classList.add('has-nav');
+
+if ('ResizeObserver' in window) {
+  const sheets = document.querySelectorAll('.slide-stage > section');
+  const sizeObserver = new window.ResizeObserver((entries) => {
+    for (const { target } of entries) target.style.setProperty('--sheet-height', target.offsetHeight + 'px');
+    scheduleDraw();
+  });
+  for (const sheet of sheets) sizeObserver.observe(sheet);
+  document.documentElement.classList.add('has-slides');
+}
 
 const strip = document.querySelector('.proof-strip');
 const stripTrack = strip.querySelector('.proof-track');
@@ -46,7 +54,8 @@ visibility.observe(strip);
 function setMenu(open) {
   masthead.classList.toggle('menu-open', open);
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.firstElementChild.textContent = open ? 'Fechar' : 'Menu';
+  menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  updateMenuLabel();
 }
 
 menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
@@ -98,34 +107,23 @@ function drawMethod() {
 
 const clamp = (value) => Math.max(0, Math.min(1, value));
 let scheduled = false;
+let activeLink;
+function updateMenuLabel() {
+  const name = activeLink && activeLink.hash !== '#inicio' ? activeLink.textContent.trim() : 'Menu';
+  menuButton.firstElementChild.textContent = menuButton.getAttribute('aria-expanded') === 'true' ? 'Fechar' : name;
+}
 function draw() {
   scheduled = false;
-  masthead.classList.toggle('is-scrolled', window.scrollY > 25);
   const readingLine = window.innerHeight * 0.35;
-  for (const { link, section } of navChapters) {
-    const rect = section.getBoundingClientRect();
-    const current = rect.top <= readingLine && rect.bottom > readingLine;
-    if (current && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
-    else if (!current && link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
-  }
-  const bounds = hero.getBoundingClientRect();
-  if (bounds.bottom >= 0 || reducedMotion.matches) {
-    const distance = Math.max(bounds.height - window.innerHeight, window.innerHeight * 0.48);
-    hero.style.setProperty(
-      '--hero-p',
-      reducedMotion.matches ? '0' : clamp(-bounds.top / distance).toFixed(4),
-    );
+  const chapter = navChapters.findLast(({ section }) => section.getBoundingClientRect().top <= readingLine);
+  if (chapter?.link !== activeLink) {
+    activeLink?.removeAttribute('aria-current');
+    activeLink = chapter?.link;
+    activeLink?.setAttribute('aria-current', 'location');
+    updateMenuLabel();
   }
   if (!reducedMotion.matches) {
     const vh = window.innerHeight;
-    const storyRect = story.getBoundingClientRect();
-    if (storyRect.bottom >= 0 && storyRect.top <= vh) {
-      // Open the photograph as it enters, then finish the move during the sticky hold.
-      const travel = Math.max(storyRect.height - vh, vh * 0.25);
-      const linear = clamp((vh * 0.48 - storyRect.top) / (vh * 0.48 + travel));
-      const opened = linear * linear * (3 - 2 * linear);
-      story.style.setProperty('--story-open', opened.toFixed(4));
-    }
     for (const heading of sceneHeadings) {
       const top = heading.getBoundingClientRect().top;
       const entry = clamp((vh - top) / (vh * 0.38));
@@ -173,13 +171,38 @@ function recordVisit() {
 }
 function openLinkedService(hash) {
   const target = document.getElementById(hash.slice(1));
-  if (target?.matches('.service-group summary')) target.parentElement.open = true;
+  if (!target?.matches('.service-group summary')) return;
+  target.parentElement.open = true;
+  return target;
 }
 
+function showSheetTarget(target, behavior = 'instant') {
+  const sheet = target.closest('.slide-stage > section');
+  if (!sheet) return;
+  const start = sheet.parentElement.getBoundingClientRect().top + window.scrollY;
+  const within = target.getBoundingClientRect().top - sheet.getBoundingClientRect().top;
+  const clearance = parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const lastViewport = Math.max(0, sheet.offsetHeight - window.innerHeight);
+  window.scrollTo({ top: start + Math.min(lastViewport, Math.max(0, within - clearance)), behavior });
+}
+
+function restoreServiceAnchor() {
+  const target = openLinkedService(window.location.hash);
+  if (target && !reducedMotion.matches) showSheetTarget(target);
+}
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
-  if (link) openLinkedService(link.hash);
+  if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const target = openLinkedService(link.hash);
+  if (!target || reducedMotion.matches) return;
+  event.preventDefault();
+  if (window.location.hash !== link.hash) window.history.pushState(null, '', link.hash);
+  target.focus({ preventScroll: true });
+  showSheetTarget(target, 'smooth');
 });
-window.addEventListener('hashchange', () => openLinkedService(window.location.hash));
-openLinkedService(window.location.hash);
+window.addEventListener('hashchange', restoreServiceAnchor);
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) restoreServiceAnchor();
+});
+restoreServiceAnchor();
 recordVisit();

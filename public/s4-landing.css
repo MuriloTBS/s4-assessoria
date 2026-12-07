@@ -110,11 +110,6 @@ button {
   justify-content: space-between;
   gap: 24px;
 }
-.masthead.is-scrolled,
-.masthead.menu-open {
-  background: rgb(5 11 24 / 96%);
-  box-shadow: 0 1px 0 rgb(161 191 224 / 13%);
-}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -153,26 +148,20 @@ button {
   text-underline-offset: 6px;
   text-decoration-color: #639eff;
 }
-@media (min-width: 1001px) {
-  .masthead-inner {
-    transition: max-width 320ms ease, min-height 320ms ease, translate 320ms ease;
-  }
-  .masthead.is-scrolled {
-    background: transparent;
-    box-shadow: none;
-    pointer-events: none;
-  }
-  .masthead.is-scrolled .masthead-inner {
-    width: calc(100% - 48px);
-    max-width: 1020px;
-    min-height: 56px;
-    padding-inline: 28px;
-    translate: 0 12px;
-    border-radius: 40px;
-    background: rgb(7 16 30 / 96%);
-    box-shadow: inset 0 0 0 1px rgb(158 194 235 / 22%), 0 6px 24px rgb(4 10 19 / 15%);
-    pointer-events: auto;
-  }
+.masthead {
+  pointer-events: none;
+  padding-top: 12px;
+}
+.masthead-inner {
+  position: relative;
+  width: calc(100% - 48px);
+  max-width: 1020px;
+  min-height: 56px;
+  padding-inline: 28px;
+  border-radius: 40px;
+  background: rgb(7 16 30 / 96%);
+  box-shadow: inset 0 0 0 1px rgb(158 194 235 / 22%), 0 6px 24px rgb(4 10 19 / 15%);
+  pointer-events: auto;
 }
 .client-link span {
   margin-left: 6px;
@@ -323,7 +312,6 @@ button {
   position: relative;
   aspect-ratio: 1;
   transform-style: preserve-3d;
-  transform: rotateY(calc(var(--hero-p, 0) * -18deg)) rotateZ(calc(var(--hero-p, 0) * -4deg));
 }
 .metal {
   position: absolute;
@@ -337,11 +325,9 @@ button {
 }
 .metal-upper {
   top: 0;
-  transform: translate3d(calc(var(--hero-p, 0) * 4%), calc(var(--hero-p, 0) * -14%), 0);
 }
 .metal-lower {
   bottom: 0;
-  transform: translate3d(calc(var(--hero-p, 0) * -5%), calc(var(--hero-p, 0) * 18%), 0);
 }
 .sculpture-shadow {
   position: absolute;
@@ -350,23 +336,6 @@ button {
   bottom: -4%;
   height: 13%;
   background: radial-gradient(ellipse, rgba(0, 3, 10, 0.72), transparent 67%);
-  transform: scaleX(calc(1 - var(--hero-p, 0) * 0.28));
-}
-@media (min-width: 851px) and (min-height: 651px) and (prefers-reduced-motion: no-preference) {
-  .has-nav .hero-stage {
-    height: 146svh;
-  }
-  .has-nav .hero-pin {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
-  .has-nav .hero-copy {
-    transform: translateY(calc(var(--hero-p, 0) * -5svh));
-  }
-  .has-nav .hero-art {
-    transform: translateX(calc(var(--hero-p, 0) * 3vw)) scale(calc(1 + var(--hero-p, 0) * .16));
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .metal-upper img {
@@ -392,14 +361,20 @@ button {
   }
   .masthead {
     position: relative;
-    background: var(--navy);
+    padding-top: 8px;
   }
   .masthead-inner {
+    width: min(440px, calc(100% - 32px));
+    min-height: 48px;
+    padding-inline: 18px;
     flex-wrap: wrap;
     gap: 0;
   }
+  .has-nav .masthead-inner {
+    flex-wrap: nowrap;
+  }
   .brand {
-    min-height: var(--header-height);
+    min-height: 48px;
   }
   .brand img {
     width: 28px;
@@ -416,6 +391,12 @@ button {
   }
   .has-nav .masthead.menu-open .site-nav {
     display: flex;
+    position: absolute;
+    inset: calc(100% + 6px) 0 auto;
+    padding: 12px 18px;
+    border-radius: 20px;
+    background: #091426;
+    box-shadow: inset 0 0 0 1px rgb(158 194 235 / 22%);
     align-items: stretch;
     flex-direction: column;
     padding-bottom: 18px;
@@ -476,6 +457,13 @@ button {
   }
 }
 @media (max-width: 480px) {
+  .masthead-inner {
+    padding-inline: 12px;
+  }
+  .brand {
+    gap: 7px;
+    font-size: 17px;
+  }
   .hero-layout {
     gap: 24px;
     padding-bottom: 10px;
@@ -507,7 +495,7 @@ button {
     pointer-events: none;
     background: linear-gradient(107deg, transparent 38%, rgb(224 245 255 / 38%) 49%, transparent 60%);
     background-size: 300% 100%;
-    background-position: calc(110% - var(--hero-p, 0) * 130%) 0;
+    background-position: 110% 0;
     mask: var(--face) center / 100% 100% no-repeat;
   }
   .metal-upper {
