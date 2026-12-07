@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 
-const UPDATED = '22 de junho de 2026'
+const UPDATED = '6 de dezembro de 2026'
 const CONTACT = 'contato@s4assessoria.com.br'
 const COMPANY = 'S4 Assessoria | Gestão e Tecnologia'
 
@@ -67,7 +67,7 @@ export default function PrivacyPolicy() {
             <h2 className="text-base font-semibold text-white mb-2">4. Compartilhamento de dados</h2>
             <p className="text-[#c8d6e5] mb-2">Seus dados são processados pelos seguintes suboperadores:</p>
             <ul className="list-disc pl-5 space-y-1 text-[#c8d6e5]">
-              <li><strong className="text-white">Oracle Cloud (Brasil):</strong> banco de dados onde projetos e clientes são armazenados.</li>
+              <li><strong className="text-white">Neon (Estados Unidos):</strong> banco de dados onde projetos e clientes são armazenados. Por estar fora do Brasil, a transferência internacional segue as salvaguardas contratuais do fornecedor (art. 33 da LGPD).</li>
               <li><strong className="text-white">Vercel:</strong> hospedagem da aplicação e funções de backend.</li>
               <li><strong className="text-white">Resend:</strong> envio de e-mails transacionais (ex.: redefinição de senha).</li>
               <li><strong className="text-white">Sentry:</strong> captura de erros técnicos (dados anonimizados quando possível).</li>
