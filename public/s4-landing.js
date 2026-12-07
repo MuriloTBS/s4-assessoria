@@ -12,7 +12,6 @@ document.documentElement.classList.add('has-nav');
 const strip = document.querySelector('.proof-strip');
 const stripTrack = strip.querySelector('.proof-track');
 const indicators = stripTrack.querySelector('.proof-list');
-const pauseButton = strip.querySelector('.proof-toggle');
 const repeatedIndicators = indicators.cloneNode(true);
 repeatedIndicators.setAttribute('aria-hidden', 'true');
 
@@ -20,17 +19,20 @@ function syncIndicatorMotion() {
   if (reducedMotion.matches) repeatedIndicators.remove();
   else stripTrack.append(repeatedIndicators);
   strip.classList.toggle('is-looping', !reducedMotion.matches);
-  pauseButton.hidden = reducedMotion.matches;
+  strip.tabIndex = reducedMotion.matches ? -1 : 0;
 }
-pauseButton.addEventListener('click', () => {
-  const paused = strip.classList.toggle('is-paused');
-  pauseButton.setAttribute(
-    'aria-label',
-    paused ? 'Retomar faixa de indicadores' : 'Pausar faixa de indicadores',
-  );
-});
 syncIndicatorMotion();
 reducedMotion.addEventListener('change', syncIndicatorMotion);
+
+function pauseWhileTouching(event) {
+  if (event.pointerType === 'touch' && event.isPrimary) {
+    strip.classList.toggle('touch-held', event.type === 'pointerdown');
+  }
+}
+for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'lostpointercapture']) {
+  strip.addEventListener(type, pauseWhileTouching, { passive: true });
+}
+
 const visibility = new window.IntersectionObserver(([entry]) => {
   strip.classList.toggle('offscreen', !entry.isIntersecting);
 });

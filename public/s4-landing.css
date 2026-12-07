@@ -629,32 +629,8 @@ button {
   font: 480 clamp(13px, 1vw, 16px) / 1.35 var(--sans);
   color: #dae7f6;
 }
-.proof-toggle:not([hidden]) {
-  display: grid;
-  place-items: center;
-  flex: 0 0 clamp(44px, 4.8vw, 72px);
-  cursor: pointer;
-  border: 0;
-  border-left: 1px solid var(--proof-line);
-  color: #d7e7fa;
-  background: #10213a;
-}
-.proof-toggle span {
-  width: 9px;
-  height: 13px;
-  border-inline: 3px solid currentColor;
-}
-.proof-toggle:hover {
-  background: #193658;
-}
-.proof-toggle:focus-visible {
-  outline-offset: -5px;
-}
-.proof-strip.is-paused .proof-toggle span {
-  width: 11px;
-  border: 0;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+.proof-strip:focus-visible {
+  outline-offset: -2px;
 }
 .proof-strip.is-looping .proof-window {
   overflow: hidden;
@@ -670,9 +646,15 @@ button {
   flex: none;
   min-width: 100cqw;
 }
-.proof-strip.is-paused .proof-track,
+.proof-strip:focus-visible .proof-track,
+.proof-strip.touch-held .proof-track,
 .proof-strip.offscreen .proof-track {
   animation-play-state: paused;
+}
+@media (hover: hover) {
+  .proof-strip:hover .proof-track {
+    animation-play-state: paused;
+  }
 }
 @keyframes proof-loop {
   to {
