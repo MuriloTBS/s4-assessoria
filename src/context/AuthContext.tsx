@@ -6,7 +6,7 @@ interface AuthContextType {
   user: User | null
   isAdmin: boolean
   loading: boolean
-  login: (email: string, password: string) => Promise<'ok' | 'invalid' | 'pending' | 'too_many_attempts'>
+  login: (email: string, password: string) => Promise<'ok' | 'invalid' | 'pending' | 'too_many_attempts' | 'unavailable'>
   register: (name: string, email: string, password: string, orgName?: string) => Promise<void>
   logout: () => Promise<void>
 }
@@ -26,7 +26,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false))
   }, [])
 
-  async function login(email: string, password: string): Promise<'ok' | 'invalid' | 'pending' | 'too_many_attempts'> {
+  async function login(email: string, password: string): Promise<'ok' | 'invalid' | 'pending' | 'too_many_attempts' | 'unavailable'> {
     try {
       const u = await authApi.login(email, password)
       setUser(u)
@@ -35,6 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (err instanceof Error) {
         if (err.message === 'PENDING') return 'pending'
         if (err.message === 'too_many_attempts') return 'too_many_attempts'
+        if (err.message === 'service_unavailable' || err.message === 'server_error') return 'unavailable'
       }
       return 'invalid'
     }

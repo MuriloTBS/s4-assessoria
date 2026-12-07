@@ -64,9 +64,15 @@ export default async function handler(req, res) {
     const authHeader = ordsToken ? { Authorization: `Bearer ${ordsToken}` } : {}
     const q = encodeURIComponent(JSON.stringify({ email: email.toLowerCase().trim() }))
     const ordsRes = await fetch(`${ORDS}/s4_users/?q=${q}&limit=1`, { headers: authHeader })
+    // ORDS fora do ar (ex.: ADB parado) não pode virar "senha incorreta"
+    if (!ordsRes.ok) {
+      console.error(`[S4-HEALTH] login: ORDS respondeu ${ordsRes.status}`)
+      return res.status(503).json({ error: 'service_unavailable' })
+    }
     const data = await ordsRes.json()
+    if (!Array.isArray(data.items)) return res.status(503).json({ error: 'service_unavailable' })
 
-    if (!data.items?.length) return res.status(401).json({ error: 'invalid' })
+    if (!data.items.length) return res.status(401).json({ error: 'invalid' })
 
     const user = data.items[0]
 

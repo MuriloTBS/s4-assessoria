@@ -48,6 +48,8 @@ export function useLoginForm() {
         const result = await login(email.trim().toLowerCase(), password)
         if (result === 'ok') navigate('/')
         else if (result === 'pending') setMessage({ text: 'Conta aguardando aprovação do administrador.', ok: false })
+        else if (result === 'too_many_attempts') setMessage({ text: 'Muitas tentativas. Aguarde 15 minutos e tente novamente.', ok: false })
+        else if (result === 'unavailable') setMessage({ text: 'Serviço temporariamente indisponível. Tente novamente em alguns minutos.', ok: false })
         else setMessage({ text: 'Email ou senha incorretos.', ok: false })
       } else {
         await register(name.trim(), email.trim().toLowerCase(), password, orgName.trim() || undefined)
