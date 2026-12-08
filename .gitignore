@@ -57,3 +57,7 @@ supabase/.branches/
 .features-gen/
 playwright-report/
 test-results/
+
+# Instruções locais de ferramentas
+CLAUDE.md
+.claude/
