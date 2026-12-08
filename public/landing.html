@@ -1,742 +1,619 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<meta name="description" content="S4 Assessoria – Gestão e Tecnologia. Transformamos gestão em resultados com estratégia, tecnologia e processos para empresas que querem crescer com eficiência e previsibilidade."/>
-<meta property="og:title" content="S4 Assessoria | Gestão e Tecnologia"/>
-<meta property="og:description" content="Tecnologia, processos e estratégia para gerar resultados reais."/>
-<title>S4 Assessoria | Gestão e Tecnologia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --blue:#0066FF;--blue-dark:#0052CC;--blue-glow:rgba(0,102,255,.35);
-  --bg:#050B18;--bg2:#0A1224;--card:#0F172A;
-  --text:#FFFFFF;--text2:#CBD5E1;--text3:rgba(255,255,255,.45);
-  --border:rgba(255,255,255,.08);--border2:rgba(0,102,255,.25);
-  --r:14px;--r2:20px;
-}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,h4{font-family:'Poppins',sans-serif}
-a{text-decoration:none;color:inherit}
-img{display:block;max-width:100%}
-button{font-family:inherit;cursor:pointer}
-
-/* ── HEADER ── */
-#hdr{
-  position:fixed;top:0;left:0;right:0;z-index:300;
-  transition:background .4s,backdrop-filter .4s,box-shadow .4s;
-  padding:0 48px;height:72px;display:flex;align-items:center;justify-content:space-between;
-}
-#hdr.clear{background:transparent}
-#hdr.solid{background:rgba(5,11,24,.92);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo-icon{height:38px;width:38px;flex-shrink:0;object-fit:contain}
-.logo-name{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;line-height:1.15;letter-spacing:-.3px;white-space:nowrap}
-.logo-name small{display:block;font-size:.58rem;font-weight:500;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
-nav{display:flex;align-items:center;gap:4px}
-nav a{color:var(--text2);font-size:.875rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:color .2s,background .2s}
-nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
-.hdr-cta{
-  display:flex;align-items:center;gap:8px;
-  background:var(--blue);color:#fff;font-size:.875rem;font-weight:600;
-  padding:10px 20px;border-radius:10px;font-family:'Poppins',sans-serif;
-  transition:background .2s,transform .15s,box-shadow .2s;
-  box-shadow:0 4px 16px var(--blue-glow);
-}
-.hdr-cta:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 6px 24px var(--blue-glow)}
-.hdr-login{
-  display:flex;align-items:center;gap:6px;color:var(--text3);font-size:.8rem;font-weight:500;
-  padding:9px 14px;border:1px solid var(--border);border-radius:9px;transition:color .2s,border-color .2s;
-}
-.hdr-login:hover{color:#fff;border-color:rgba(255,255,255,.2)}
-.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px;cursor:pointer}
-.ham span{display:block;width:22px;height:2px;background:rgba(255,255,255,.7);border-radius:2px;transition:.3s}
-.mob-menu{display:none;position:fixed;inset:0;top:72px;z-index:299;background:rgba(5,11,24,.98);flex-direction:column;padding:32px 24px;gap:10px}
-.mob-menu.open{display:flex}
-.mob-menu a{font-size:1rem;font-weight:600;color:var(--text2);padding:16px;border:1px solid var(--border);border-radius:var(--r);text-align:center;transition:background .2s}
-.mob-menu a:hover{background:rgba(255,255,255,.05)}
-.mob-menu .mob-cta{background:var(--blue);border-color:var(--blue);color:#fff}
-
-/* ── HERO ── */
-.hero{position:relative;width:100vw;min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
-.hero-img-wrap{position:relative;width:100%;flex:1;min-height:60vh}
-.hero-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-.hero-logo-mask{
-  position:absolute;top:0;left:0;z-index:2;pointer-events:none;
-  width:30%;max-width:420px;height:24%;
-  background:linear-gradient(135deg,#050B18 35%,rgba(5,11,24,.6) 60%,transparent 100%);
-}
-.hero-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to bottom,rgba(5,11,24,.5) 0%,transparent 25%,transparent 60%,rgba(5,11,24,.85) 100%);
-  pointer-events:none;
-}
-.hero-ctas{
-  background:linear-gradient(to bottom,rgba(5,11,24,.85),var(--bg2));
-  padding:36px 48px 52px;display:flex;flex-direction:column;align-items:center;gap:20px;
-}
-.hero-cta-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-.btn-primary{
-  display:inline-flex;align-items:center;gap:10px;
-  background:var(--blue);color:#fff;font-weight:700;font-size:1rem;
-  padding:16px 32px;border-radius:12px;font-family:'Poppins',sans-serif;
-  box-shadow:0 8px 32px var(--blue-glow);transition:transform .15s,box-shadow .2s,background .2s;
-}
-.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 12px 40px var(--blue-glow)}
-.btn-outline{
-  display:inline-flex;align-items:center;gap:10px;
-  background:transparent;border:1.5px solid rgba(255,255,255,.25);
-  color:#fff;font-weight:600;font-size:1rem;
-  padding:15px 30px;border-radius:12px;font-family:'Poppins',sans-serif;
-  transition:background .2s,border-color .2s;
-}
-.btn-outline:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.4)}
-.hero-trust{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center}
-.trust-item{display:flex;align-items:center;gap:7px;font-size:.82rem;color:var(--text2)}
-.trust-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0}
-
-/* ── SECTION BASE ── */
-.sec{padding:100px 48px}
-.container{max-width:1200px;margin:0 auto}
-.sec-label{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--blue);margin-bottom:14px;
-}
-.sec-label::before{content:'';display:block;width:24px;height:2px;background:var(--blue)}
-.sec-title{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;color:#fff;line-height:1.15;letter-spacing:-.3px}
-.sec-title span{color:var(--blue)}
-.sec-sub{font-size:1rem;color:var(--text2);line-height:1.8;margin-top:16px;max-width:580px}
-.sec-hdr{margin-bottom:60px}
-.sec-hdr.c{text-align:center}
-.sec-hdr.c .sec-sub{margin:16px auto 0}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
-.reveal.in{opacity:1;transform:none}
-.reveal-l{opacity:0;transform:translateX(-28px);transition:opacity .65s ease,transform .65s ease}
-.reveal-l.in{opacity:1;transform:none}
-.reveal-r{opacity:0;transform:translateX(28px);transition:opacity .65s ease,transform .65s ease}
-.reveal-r.in{opacity:1;transform:none}
-
-/* ── QUEM SOMOS ── */
-#quem-somos{background:var(--bg2)}
-.qs-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.qs-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
-.qs-card{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
-  padding:18px 16px;display:flex;align-items:center;gap:12px;
-  transition:border-color .25s,box-shadow .25s;
-}
-.qs-card:hover{border-color:var(--border2);box-shadow:0 0 24px rgba(0,102,255,.1)}
-.qs-check{
-  width:30px;height:30px;border-radius:8px;flex-shrink:0;
-  background:rgba(0,102,255,.15);border:1px solid var(--border2);
-  display:flex;align-items:center;justify-content:center;
-}
-.qs-card h4{font-size:.85rem;font-weight:700;color:#fff}
-.qs-side{background:rgba(15,23,42,.7);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
-.qs-img-wrap{position:relative;aspect-ratio:16/9;overflow:hidden}
-.qs-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.qs-gem-mask{position:absolute;bottom:8%;right:5%;width:12%;height:18%;background:radial-gradient(ellipse at center,#050B18 55%,rgba(5,11,24,.5) 80%,transparent 100%);pointer-events:none}
-.qs-content{padding:28px 32px}
-.qs-tagline{font-size:1rem;font-weight:600;color:#fff;line-height:1.6}
-.qs-tagline span{color:var(--blue)}
-
-/* ── SERVIÇOS ── */
-#servicos{background:var(--bg)}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.svc-card{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
-  padding:32px;position:relative;overflow:hidden;
-  transition:transform .25s,border-color .25s,box-shadow .25s;
-}
-.svc-card::before{
-  content:'';position:absolute;inset:0;opacity:0;
-  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(0,102,255,.14),transparent 70%);
-  transition:opacity .3s;pointer-events:none;
-}
-.svc-card:hover{transform:translateY(-6px);border-color:var(--border2);box-shadow:0 16px 48px rgba(0,102,255,.14)}
-.svc-card:hover::before{opacity:1}
-.svc-icon{
-  width:52px;height:52px;border-radius:14px;margin-bottom:20px;
-  background:rgba(0,102,255,.12);border:1px solid var(--border2);
-  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
-}
-.svc-card h3{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:10px}
-.svc-card p{font-size:.875rem;color:var(--text2);line-height:1.7}
-.svc-pill{
-  display:inline-block;margin-top:16px;font-size:.68rem;font-weight:700;
-  letter-spacing:.5px;text-transform:uppercase;color:var(--blue);
-  background:rgba(0,102,255,.1);padding:4px 12px;border-radius:100px;border:1px solid var(--border2);
-}
-
-/* ── DIFERENCIAIS ── */
-#diferenciais{background:var(--bg2)}
-.dif-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.dif-list{display:flex;flex-direction:column;gap:12px;margin-top:32px}
-.dif-item{
-  display:flex;align-items:center;gap:14px;
-  padding:15px 20px;background:var(--card);border:1px solid var(--border);
-  border-radius:12px;font-size:.875rem;color:var(--text2);font-weight:500;
-  transition:border-color .2s;
-}
-.dif-item:hover{border-color:var(--border2)}
-.dif-item svg{flex-shrink:0;color:var(--blue)}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.stat-card{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
-  padding:32px 24px;text-align:center;transition:border-color .25s,box-shadow .25s;
-}
-.stat-card:hover{border-color:var(--border2);box-shadow:0 8px 32px rgba(0,102,255,.1)}
-.stat-val{font-size:2.4rem;font-weight:800;color:var(--blue);font-family:'Poppins',sans-serif;letter-spacing:-1px;line-height:1}
-.stat-lbl{font-size:.8rem;color:var(--text2);margin-top:8px;line-height:1.4}
-.garantia{
-  margin-top:20px;padding:22px 24px;
-  background:rgba(0,102,255,.08);border:1px solid var(--border2);border-radius:var(--r);
-  text-align:center;font-size:.875rem;color:var(--text2);line-height:1.7;
-}
-.garantia strong{color:#fff;display:block;margin-bottom:5px}
-
-/* ── CASES ── */
-#cases{background:var(--bg)}
-.cases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.case-card{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
-  padding:36px;transition:border-color .25s,box-shadow .25s;
-}
-.case-card:hover{border-color:var(--border2);box-shadow:0 12px 40px rgba(0,102,255,.1)}
-.case-tag{
-  display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:700;
-  letter-spacing:1px;text-transform:uppercase;color:var(--blue);
-  background:rgba(0,102,255,.1);padding:5px 12px;border-radius:100px;
-  border:1px solid var(--border2);margin-bottom:18px;
-}
-.case-card h3{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:18px}
-.case-row{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
-.case-label{font-size:.68rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);width:76px;flex-shrink:0;padding-top:3px}
-.case-text{font-size:.875rem;color:var(--text2);line-height:1.65}
-.case-result{background:rgba(0,102,255,.08);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;margin-top:16px}
-.case-result-val{font-size:1.3rem;font-weight:800;color:var(--blue);font-family:'Poppins',sans-serif}
-.case-result-lbl{font-size:.78rem;color:var(--text2);margin-top:2px}
-
-/* ── CTA FINAL ── */
-#cta-final{
-  background:linear-gradient(135deg,#031020 0%,#082456 50%,#031020 100%);
-  padding:100px 48px;text-align:center;position:relative;overflow:hidden;
-}
-#cta-final::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(0,102,255,.18),transparent 70%);
-}
-.cta-title{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:800;color:#fff;margin-bottom:16px;letter-spacing:-.3px;position:relative}
-.cta-title span{color:var(--blue)}
-.cta-sub{font-size:1.05rem;color:var(--text2);max-width:520px;margin:0 auto 44px;line-height:1.8;position:relative}
-.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
-.cta-note{margin-top:20px;font-size:.78rem;color:var(--text3);position:relative}
-
-/* ── FOOTER ── */
-footer{background:#020810;padding:72px 48px 32px;border-top:1px solid var(--border)}
-.ft-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
-.ft-brand p{font-size:.85rem;color:var(--text3);line-height:1.75;margin-top:14px;max-width:280px}
-.ft-col h4{font-size:.68rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:16px}
-.ft-col a{display:block;font-size:.875rem;color:rgba(255,255,255,.4);margin-bottom:10px;transition:color .2s}
-.ft-col a:hover{color:#fff}
-.ft-social{display:flex;gap:8px;margin-top:16px}
-.ft-soc{
-  width:38px;height:38px;border-radius:9px;
-  display:flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.04);border:1px solid var(--border);
-  color:var(--text3);transition:color .2s,background .2s,border-color .2s;
-}
-.ft-soc:hover{color:#fff;background:rgba(0,102,255,.15);border-color:var(--border2)}
-.ft-bottom{max-width:1200px;margin:0 auto;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.ft-bottom p{font-size:.75rem;color:rgba(255,255,255,.2)}
-.ft-links{display:flex;gap:20px}
-.ft-links a{font-size:.75rem;color:rgba(255,255,255,.2);transition:color .2s}
-.ft-links a:hover{color:var(--text3)}
-
-/* ── WA FLOAT ── */
-.wa-float{
-  position:fixed;bottom:28px;right:28px;z-index:500;
-  width:60px;height:60px;border-radius:50%;
-  background:#25D366;color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 6px 24px rgba(37,211,102,.5);
-  animation:wa-pulse 2.5s infinite;transition:transform .2s;
-}
-.wa-float:hover{transform:scale(1.1);animation:none}
-@keyframes wa-pulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.5)}50%{box-shadow:0 6px 40px rgba(37,211,102,.75)}}
-
-/* ── RESPONSIVE ── */
-@media(max-width:1024px){
-  .sec{padding:80px 32px}
-  .qs-grid,.dif-grid{grid-template-columns:1fr;gap:48px}
-  .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .cases-grid{grid-template-columns:1fr}
-  .ft-grid{grid-template-columns:1fr 1fr}
-  #hdr{padding:0 32px}
-}
-@media(max-width:768px){
-  /* ── header ── */
-  .sec{padding:52px 18px}
-  nav,#hdr .hdr-cta,#hdr .hdr-login{display:none}
-  .ham{display:flex}
-  #hdr{padding:0 16px;height:60px}
-
-  /* ── HERO ──
-     flex:none impede o img-wrap de crescer (flex:1 no base)
-     min-height:auto sobrescreve 60vh do base
-     height:56.25vw = proporção exata 16:9 da hero.png
-     min-height:100vh removido do .hero para não criar vazio
-  ── */
-  .hero{min-height:auto}
-  .hero-img-wrap{flex:none;height:56.25vw;min-height:auto;max-height:300px}
-  .hero-img-wrap img{object-position:left top}
-  .hero-overlay{background:linear-gradient(to bottom,rgba(5,11,24,.65) 0%,transparent 35%,transparent 60%,rgba(5,11,24,.95) 100%)}
-
-  /* hero-ctas sempre visível — não depende de IntersectionObserver */
-  .hero-ctas,.hero-ctas.reveal,.hero-ctas.reveal.in{
-    opacity:1;transform:none;
-    padding:20px 18px 30px;gap:12px;
-  }
-  .hero-cta-row{flex-direction:column;align-items:stretch;gap:10px}
-  .btn-primary,.btn-outline{width:100%;justify-content:center;font-size:.95rem;padding:14px 20px;border-radius:10px}
-  .hero-trust{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
-  .trust-item{font-size:.78rem}
-
-  /* ── typography ── */
-  .sec-title{font-size:clamp(1.45rem,6vw,1.9rem)}
-  .sec-sub{font-size:.9rem;line-height:1.7}
-  .sec-hdr{margin-bottom:40px}
-
-  /* ── grids ── */
-  .svc-grid{grid-template-columns:1fr}
-  .qs-cards{grid-template-columns:1fr 1fr;gap:9px;margin-top:24px}
-  .stats-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .cases-grid{grid-template-columns:1fr}
-  .dif-grid{gap:36px}
-
-  /* ── cards ── */
-  .qs-card{padding:13px 12px;gap:10px}
-  .qs-card h4{font-size:.82rem}
-  .qs-side{padding:18px}
-  .qs-side img{margin-bottom:12px;max-height:180px;aspect-ratio:auto}
-  .qs-tagline{font-size:.875rem}
-  .qs-mini-stats{gap:12px;padding-top:14px;margin-top:14px}
-  .qs-stat-val{font-size:1.2rem}
-  .svc-card{padding:22px 18px}
-  .svc-icon{width:44px;height:44px;margin-bottom:14px;font-size:1.2rem}
-  .svc-card h3{font-size:.95rem}
-  .svc-card p{font-size:.83rem}
-  .case-card{padding:20px 16px}
-  .case-card h3{font-size:.95rem;margin-bottom:14px}
-  .case-label{width:64px;font-size:.65rem}
-  .case-text{font-size:.83rem}
-  .stat-card{padding:20px 12px}
-  .stat-val{font-size:1.9rem}
-  .stat-lbl{font-size:.75rem}
-  .garantia{padding:16px;font-size:.82rem}
-  .dif-item{padding:12px 16px;font-size:.85rem;gap:10px}
-  .dif-list{gap:9px;margin-top:24px}
-
-  /* ── CTA final ── */
-  .cta-btns{flex-direction:column;align-items:stretch;gap:10px}
-  .cta-btns .btn-primary,.cta-btns .btn-outline{width:100%;justify-content:center;font-size:.95rem !important;padding:14px 20px !important}
-  #cta-final{padding:60px 18px}
-  .cta-title{font-size:clamp(1.5rem,5.5vw,2rem)}
-  .cta-sub{font-size:.9rem;margin-bottom:32px}
-
-  /* ── footer ── */
-  .ft-grid{grid-template-columns:1fr;gap:28px;margin-bottom:36px}
-  .ft-bottom{flex-direction:column;text-align:center;gap:8px}
-  footer{padding:44px 18px 24px}
-  .ft-col h4{margin-bottom:12px}
-
-  /* ── animations ── */
-  .reveal-l{transform:translateY(20px)}
-  .reveal-r{transform:translateY(20px)}
-  .wa-float{width:50px;height:50px;bottom:18px;right:14px}
-}
-@media(max-width:390px){
-  .qs-cards{grid-template-columns:1fr}
-  .hero-img-wrap{height:62vw;max-height:260px}
-}
-</style>
-</head>
-<body>
-
-<!-- ══ HEADER ══════════════════════════════════════════════ -->
-<header id="hdr" class="clear">
-  <a href="#" class="logo">
-    <img src="/logo-S4-00.jpeg" alt="" class="logo-icon"/>
-    <span class="logo-name">S4 Assessoria<small>Gestão e Tecnologia</small></span>
-  </a>
-  <nav>
-    <a href="#quem-somos">Início</a>
-    <a href="#servicos">Soluções</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#cases">Cases</a>
-    <a href="#diferenciais">Sobre</a>
-    <a href="#cta-final">Contato</a>
-  </nav>
-  <div style="display:flex;gap:8px;align-items:center">
-    <a href="/login" class="hdr-login">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      Área do Cliente
-    </a>
-    <a href="https://wa.me/5521999579161?text=Olá!+Quero+falar+com+um+especialista+S4+Assessoria." target="_blank" rel="noopener" class="hdr-cta">
-      Fale com um Especialista
-    </a>
-  </div>
-  <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
-</header>
-
-<nav class="mob-menu" id="mobMenu">
-  <a href="#quem-somos" onclick="closeMob()">Início</a>
-  <a href="#servicos" onclick="closeMob()">Soluções &amp; Serviços</a>
-  <a href="#cases" onclick="closeMob()">Cases</a>
-  <a href="#diferenciais" onclick="closeMob()">Sobre</a>
-  <a href="#cta-final" onclick="closeMob()">Contato</a>
-  <a href="/login" onclick="closeMob()">Área do Cliente</a>
-  <a href="https://wa.me/5521999579161?text=Olá!+Vim+pelo+site." target="_blank" rel="noopener" class="mob-cta" onclick="closeMob()">Fale com um Especialista</a>
-</nav>
-
-<!-- ══ HERO ════════════════════════════════════════════════ -->
-<section class="hero">
-  <div class="hero-img-wrap">
-    <img src="/hero.png" alt="S4 Assessoria – Transformando Gestão em Resultados" fetchpriority="high" loading="eager" width="1920" height="1080"/>
-    <div class="hero-logo-mask"></div>
-    <div class="hero-overlay"></div>
-  </div>
-  <div class="hero-ctas reveal">
-    <div class="hero-cta-row">
-      <a href="https://wa.me/5521999579161?text=Olá!+Quero+agendar+um+Diagnóstico+Gratuito+com+a+S4+Assessoria." target="_blank" rel="noopener" class="btn-primary">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        Agendar Diagnóstico Gratuito
-      </a>
-      <a href="#servicos" class="btn-outline">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-        Conhecer Soluções
-      </a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050b18" />
+    <meta
+      name="description"
+      content="A S4 Assessoria organiza processos e conecta gestão e tecnologia ao dia a dia de pequenas e médias empresas. Agende um diagnóstico gratuito."
+    />
+    <meta property="og:title" content="S4 Assessoria | Gestão e Tecnologia" />
+    <meta
+      property="og:description"
+      content="Sua empresa cresceu. A gestão acompanhou? Conheça a assessoria em gestão e tecnologia para pequenas e médias empresas."
+    />
+    <title>S4 Assessoria | Gestão e Tecnologia</title>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const navigation = performance.getEntriesByType('navigation')[0];
+        if (location.hash || navigation?.type === 'back_forward' ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          const replay = new URLSearchParams(location.search).get('intro') === '1';
+          if (!replay && sessionStorage.getItem('s4-intro-seen')) return;
+          sessionStorage.setItem('s4-intro-seen', '1');
+        } catch { /* A private session still receives a bounded entrance. */ }
+        root.classList.add('s4-intro-active');
+        window.s4IntroSafetyTimer = setTimeout(() => {
+          root.classList.remove('s4-intro-active', 's4-intro-leaving');
+        }, 2400);
+      })();
+    </script>
+    <link rel="icon" type="image/webp" href="/s4-mark.webp" />
+    <link rel="preload" href="/s4-fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/s4-landing.css" />
+    <link rel="stylesheet" href="/s4-chapters.css" />
+    <link rel="stylesheet" href="/s4-method-film.css" />
+    <link rel="stylesheet" href="/s4-method-art.css" />
+    <link rel="stylesheet" href="/s4-circuit.css" />
+    <link rel="stylesheet" href="/s4-intro.css" />
+    <link rel="stylesheet" href="/s4-target-cursor.css" />
+    <script type="module" src="/s4-target-cursor.js"></script>
+    <script src="/s4-intro.js" defer></script>
+    <script src="/s4-landing.js" defer></script>
+    <script type="module" src="/s4-antigravity.js"></script>
+  </head>
+  <body>
+    <div class="s4-intro" aria-hidden="true" hidden>
+      <div class="s4-intro__orbit"></div>
+      <div class="s4-intro__identity">
+        <img class="s4-intro__mark" src="/s4-mark.webp" alt="" width="128" height="113" />
+        <span class="s4-intro__name">S4 Assessoria</span>
+      </div>
     </div>
-    <div class="hero-trust">
-      <div class="trust-item"><span class="trust-dot"></span>Sem compromisso</div>
-      <div class="trust-item"><span class="trust-dot"></span>Resposta em até 2h</div>
-      <div class="trust-item"><span class="trust-dot"></span>+50 empresas atendidas</div>
-      <div class="trust-item"><span class="trust-dot"></span>4 anos de experiência</div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ QUEM SOMOS ════════════════════════════════════════ -->
-<section class="sec" id="quem-somos">
-  <div class="container">
-    <div class="qs-grid">
-      <div class="reveal-l">
-        <span class="sec-label">Quem Somos</span>
-        <h2 class="sec-title">Transformamos Gestão<br/><span>em Resultados</span></h2>
-        <p class="sec-sub">A S4 Assessoria une gestão, tecnologia e inteligência de negócios para ajudar empresas a crescer com eficiência, segurança e previsibilidade.</p>
-        <div class="qs-cards">
-          <div class="qs-card">
-            <div class="qs-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <h4>Gestão Estratégica</h4>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <a class="brand" href="#inicio" aria-label="S4 Assessoria, início">
+          <img src="/s4-mark.webp" width="38" height="34" alt="" />S4 Assessoria
+        </a>
+        <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-controls="site-nav" aria-expanded="false">
+          <span>Menu</span><i aria-hidden="true"></i>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+          <a href="#quem-somos">Sobre a S4</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#diferenciais">Método</a>
+          <a href="#cases">Resultados</a>
+          <a href="#cta-final">Contato</a>
+          <a class="client-link" href="/login">Área do cliente <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo">
+      <div class="slide-stage" id="inicio">
+        <section class="hero-stage" aria-labelledby="hero-heading">
+          <div class="hero-pin">
+            <div class="hero-atmosphere" aria-hidden="true">
+              <canvas class="antigravity__canvas"></canvas>
+            </div>
+            <div class="shell hero-layout">
+              <div class="hero-copy">
+                <span class="hero-specialty">Assessoria para pequenas e médias empresas</span>
+                <h1 id="hero-heading">
+                  <span class="headline-intro">Sua empresa</span>
+                  <strong class="headline-growth">cresceu<span class="headline-stop">.</span></strong>
+                  <em class="headline-question">A gestão acompanhou?</em>
+                </h1>
+                <p>
+                  Oferecemos assessoria em gestão e soluções de tecnologia para organizar processos,
+                  proteger dados e automatizar tarefas da sua equipe.
+                </p>
+                <div class="hero-expertise" role="group" aria-label="Áreas de atuação">
+                  <a href="#gestao-governanca">Gestão estratégica</a>
+                  <a href="#tecnologia-seguranca">Cloud e segurança</a>
+                  <a href="#transformacao-automacao">Automação e IA</a>
+                </div>
+                <div class="hero-actions">
+                  <a
+                    class="button"
+                    href="https://wa.me/5521999579161?text=Ol%C3%A1%21%20Quero%20agendar%20um%20diagn%C3%B3stico%20gratuito%20com%20a%20S4%20Assessoria."
+                    target="_blank"
+                    rel="noopener"
+                    >Agendar diagnóstico gratuito <span aria-hidden="true">↗</span></a
+                  >
+                  <a class="hero-story-link" href="#quem-somos"
+                    >Conheça a S4 <span aria-hidden="true">↓</span></a
+                  >
+                </div>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="sculpture-shadow"></div>
+                <div class="sculpture">
+                  <div class="metal metal-upper">
+                    <img src="/s4-upper.webp" width="1254" height="757" alt="" fetchpriority="high" />
+                  </div>
+                  <div class="metal metal-lower">
+                    <img src="/s4-lower.webp" width="1254" height="497" alt="" fetchpriority="high" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside class="proof-strip" aria-label="Indicadores da S4">
+              <div class="proof-window">
+                <div class="proof-track">
+                  <ul class="proof-list">
+                    <li>
+                      <strong><small>+</small>150</strong><span>projetos entregues</span>
+                    </li>
+                    <li>
+                      <strong><small>+</small>50</strong><span>empresas atendidas</span>
+                    </li>
+                    <li>
+                      <strong><small>+</small>95<small>%</small></strong
+                      ><span>de satisfação dos clientes</span>
+                    </li>
+                    <li>
+                      <strong><small class="metric-prefix">Até</small> 2<small>h</small></strong
+                      ><span>para responder ao contato</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </aside>
           </div>
-          <div class="qs-card">
-            <div class="qs-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <h4>Tecnologia Inteligente</h4>
+        </section>
+      </div>
+      <div class="slide-stage" id="quem-somos">
+        <section class="chapter s4-story" aria-labelledby="story-title">
+          <div class="shell story-layout">
+            <div class="story-text">
+              <p class="chapter-kicker">Quem somos</p>
+              <h2 class="chapter-title" id="story-title">Gestão que começa<br /><em>na sua operação.</em></h2>
+              <p class="chapter-copy">
+                Vemos com sua equipe onde o trabalho trava. A partir daí, redesenhamos processos e escolhemos a tecnologia para destravá-los.
+              </p>
+              <a
+                class="chapter-link"
+                href="https://linkedin.com/in/sergio-murilo-nogueira"
+                target="_blank"
+                rel="noopener"
+                >Conheça quem está à frente <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <figure class="story-image">
+              <div class="photo-window">
+                <picture>
+                  <source media="(min-width: 851px) and (prefers-reduced-motion: no-preference)"
+                    srcset="/s4-visita.webp" width="1672" height="941" />
+                  <img src="/s4-team.webp" alt="Conversa de planejamento com a equipe"
+                    loading="lazy" width="960" height="1200" />
+                </picture>
+              </div>
+              <figcaption>Imagem ilustrativa</figcaption>
+            </figure>
           </div>
-          <div class="qs-card">
-            <div class="qs-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <h4>Segurança da Informação</h4>
+        </section>
+      </div>
+      <div class="slide-stage" id="servicos">
+        <section class="chapter s4-services" aria-labelledby="services-title">
+          <div class="shell">
+            <p class="chapter-kicker">O que fazemos</p>
+            <div class="services-heading">
+              <h2 class="chapter-title" id="services-title">
+                Serviços para cada<br /><em>parte do negócio.</em>
+              </h2>
+              <p class="chapter-copy">
+                Da estratégia à execução, conectamos as soluções que a sua empresa precisa para avançar.
+              </p>
+            </div>
+            <nav class="service-circuit" aria-label="Explore nossas áreas de atuação">
+              <svg class="service-circuit__lines" viewBox="0 0 1000 280" preserveAspectRatio="none" aria-hidden="true">
+                <g class="service-circuit__tracks" fill="none">
+                  <path d="M500 76 V92 L474 118 H204 L150 172 V201" />
+                  <path d="M500 76 V201" />
+                  <path d="M500 76 V92 L526 118 H796 L850 172 V201" />
+                </g>
+                <g class="service-circuit__draw" fill="none">
+                  <path pathLength="1" d="M500 76 V92 L474 118 H204 L150 172 V201" />
+                  <path pathLength="1" d="M500 76 V201" />
+                  <path pathLength="1" d="M500 76 V92 L526 118 H796 L850 172 V201" />
+                </g>
+                <g class="service-circuit__pulses" fill="none">
+                  <path pathLength="1" d="M500 76 V92 L474 118 H204 L150 172 V201" />
+                  <path pathLength="1" d="M500 76 V201" />
+                  <path pathLength="1" d="M500 76 V92 L526 118 H796 L850 172 V201" />
+                </g>
+              </svg>
+              <span class="service-circuit__hub" aria-hidden="true"><img src="/s4-mark.webp" width="52" height="47" alt="" /></span>
+              <a class="service-circuit__node service-circuit__node--management" href="#gestao-governanca"><span class="service-circuit__port" aria-hidden="true"></span>Gestão<span class="service-circuit__arrow" aria-hidden="true">↗</span></a>
+              <a class="service-circuit__node service-circuit__node--automation" href="#transformacao-automacao"><span class="service-circuit__port" aria-hidden="true"></span>Automação<span class="service-circuit__arrow" aria-hidden="true">↗</span></a>
+              <a class="service-circuit__node service-circuit__node--technology" href="#tecnologia-seguranca"><span class="service-circuit__port" aria-hidden="true"></span>Tecnologia<span class="service-circuit__arrow" aria-hidden="true">↗</span></a>
+            </nav>
+            <div class="service-groups">
+              <details class="service-group" open>
+                <summary id="gestao-governanca">
+                  <span class="service-name">Gestão e governança</span
+                  ><span class="service-toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="service-content service-content--visual">
+                  <figure class="service-visual">
+                    <img src="/s4-gestao-720.webp"
+                      srcset="/s4-gestao-720.webp 720w, /s4-gestao-1672.webp 1672w"
+                      sizes="(max-width: 800px) 90vw, (max-width: 1600px) 60vw, 930px"
+                      width="1672" height="941" alt="" loading="lazy" decoding="async" />
+                    <figcaption class="service-key">
+                      <span><strong>Estratégia</strong><small>Definir prioridades</small></span>
+                      <span><strong>Execução</strong><small>Organizar processos</small></span>
+                      <span><strong>Indicadores</strong><small>Rever decisões</small></span>
+                    </figcaption>
+                  </figure>
+                  <div class="service-deliverables"><div>
+                    <h4>Consultoria Empresarial</h4>
+                    <p>
+                      Da estratégia à rotina da equipe.
+                    </p>
+                  </div>
+                  <div>
+                    <h4>Governança de TI</h4>
+                    <p>
+                      Riscos e conformidade com ITIL e COBIT.
+                    </p>
+                  </div></div>
+                </div>
+              </details>
+              <details class="service-group">
+                <summary id="transformacao-automacao">
+                  <span class="service-name">Transformação digital e automação</span
+                  ><span class="service-toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="service-content service-content--visual">
+                  <figure class="service-visual">
+                    <img src="/s4-automacao-720.webp"
+                      srcset="/s4-automacao-720.webp 720w, /s4-automacao-1672.webp 1672w"
+                      sizes="(max-width: 800px) 90vw, (max-width: 1600px) 60vw, 930px"
+                      width="1672" height="941" alt="" loading="lazy" decoding="async" />
+                    <figcaption class="service-key">
+                      <span><strong>Entrada</strong><small>Tarefas e dados</small></span>
+                      <span><strong>Integração</strong><small>Sistemas, RPA e IA</small></span>
+                      <span><strong>Saída</strong><small>Execução automática</small></span>
+                    </figcaption>
+                  </figure>
+                  <div class="service-deliverables"><div>
+                    <h4>Transformação Digital</h4>
+                    <p>
+                      Processos digitais, conectados e acompanhados em tempo real.
+                    </p>
+                  </div>
+                  <div>
+                    <h4>Automação e IA</h4>
+                    <p>
+                      Menos repetição nas tarefas do negócio.
+                    </p>
+                  </div></div>
+                </div>
+              </details>
+              <details class="service-group">
+                <summary id="tecnologia-seguranca">
+                  <span class="service-name">Tecnologia e segurança</span
+                  ><span class="service-toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="service-content service-content--visual">
+                  <figure class="service-visual">
+                    <img src="/s4-tecnologia-720.webp"
+                      srcset="/s4-tecnologia-720.webp 720w, /s4-tecnologia-1672.webp 1672w"
+                      sizes="(max-width: 800px) 90vw, (max-width: 1600px) 60vw, 930px"
+                      width="1672" height="941" alt="" loading="lazy" decoding="async" />
+                    <figcaption class="service-key">
+                      <span><strong>Nuvem</strong><small>Infraestrutura</small></span>
+                      <span><strong>Aplicações</strong><small>Sistemas e acessos</small></span>
+                      <span><strong>Dados</strong><small>Proteção e LGPD</small></span>
+                    </figcaption>
+                  </figure>
+                  <div class="service-deliverables"><div>
+                    <h4>Cloud Computing</h4>
+                    <p>
+                      Migração e gestão com foco em escala e custos.
+                    </p>
+                  </div>
+                  <div>
+                    <h4>Segurança da Informação</h4>
+                    <p>
+                      Controles para proteger os ativos da empresa.
+                    </p>
+                  </div></div>
+                </div>
+              </details>
+            </div>
           </div>
-          <div class="qs-card">
-            <div class="qs-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <h4>Infraestrutura e Cloud</h4>
+        </section>
+      </div>
+      <div class="slide-stage" id="diferenciais">
+        <section class="chapter s4-method" aria-labelledby="method-title">
+          <div class="method-reel">
+            <div class="shell method-layout">
+              <div class="method-intro">
+                <p class="chapter-kicker">Nosso método</p>
+                <h2 class="chapter-title" id="method-title">
+                  <span class="method-verb">Entender.</span>
+                  <span class="method-verb">Construir.</span>
+                  <em class="method-verb">Evoluir.</em>
+                </h2>
+                <p class="chapter-copy">Acompanhe um pedido, da fila de aprovação à revisão do processo.</p>
+              </div>
+              <div class="method-track">
+                <article class="method-step">
+                  <span class="step-number">Fase 01 · Diagnóstico</span>
+                  <h3>Onde o pedido para?</h3>
+                  <div class="workflow-figure s4-assembly s4-assembly-queue">
+                    <svg class="workflow-art s4-assembly-art" viewBox="0 0 520 230" role="img" aria-label="As camadas de pedidos se encaixam. A etapa de aprovação se forma e revela onde a espera se concentra.">
+                      <defs>
+                        <mask id="method-relogio-rim" maskUnits="userSpaceOnUse" x="325" y="32" width="132" height="139">
+                          <rect x="325" y="32" width="132" height="139" fill="white"/>
+                          <circle cx="391" cy="96" r="48"/>
+                        </mask>
+                        <clipPath id="method-relogio-face"><circle cx="391" cy="96" r="48.4"/></clipPath>
+                      </defs>
+                      <g class="assembly-ground" aria-hidden="true">
+                        <path d="M26 178 260 219 495 170M74 158l229 40M131 141l230 40M187 124l230 40M101 191l232-62M190 207l232-62"/>
+                        <ellipse cx="263" cy="171" rx="215" ry="25"/>
+                      </g>
+                      <g class="assembly-piece assembly-first queue-bottom">
+                        <image href="/s4-metodo/bandeja.webp" x="31" y="47" width="211" height="153"/>
+                      </g>
+                      <g class="assembly-piece assembly-middle queue-middle">
+                        <image href="/s4-metodo/pilha.webp" x="47" y="38" width="181" height="135"/>
+                      </g>
+                      <g class="assembly-piece assembly-late queue-top">
+                        <image href="/s4-metodo/pedido.webp" x="52" y="10" width="179" height="128"/>
+                      </g>
+                      <g class="assembly-piece assembly-middle queue-clock-body">
+                        <image href="/s4-metodo/relogio.webp" x="325" y="32" width="132" height="139" mask="url(#method-relogio-rim)"/>
+                      </g>
+                      <g class="assembly-piece assembly-late queue-clock-face">
+                        <image href="/s4-metodo/relogio.webp" x="325" y="32" width="132" height="139" clip-path="url(#method-relogio-face)"/>
+                      </g>
+                      <g class="assembly-piece assembly-final queue-route">
+                        <path d="m255 133 49-14" fill="none" stroke="#91b9dc" stroke-width="1.5"/>
+                        <path d="m296 116 9 3-5 8" fill="none" stroke="#c1dcf1" stroke-width="1.5"/>
+                        <circle cx="271" cy="128" r="3" fill="#c8e4f9"/>
+                      </g>
+                      <g class="assembly-label assembly-label-first">
+                        <text x="139" y="213" text-anchor="middle">Pedidos em fila</text>
+                      </g>
+                      <g class="assembly-label assembly-label-last">
+                        <text x="387" y="199" text-anchor="middle" class="assembly-note">GARGALO IDENTIFICADO</text>
+                        <text x="387" y="216" text-anchor="middle">Aguardando aprovação</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="workflow-caption assembly-caption"><span class="assembly-label assembly-label-first">Pedidos em fila</span><span class="assembly-label assembly-label-last">Aguardando aprovação</span></div>
+                  <p>Mapeamos a fila e identificamos o que atrasa a decisão.</p>
+                </article>
+                <article class="method-step">
+                  <span class="step-number">Fase 02 · Implementação</span>
+                  <h3>Quem precisa aprovar?</h3>
+                  <div class="workflow-figure s4-assembly s4-assembly-rule">
+                    <svg class="workflow-art s4-assembly-art" viewBox="0 0 520 230" role="img" aria-label="Três camadas formam a regra do pedido. Dois caminhos se conectam: aprovação automática e revisão das exceções.">
+                      <g class="assembly-ground" aria-hidden="true">
+                        <path d="M26 178 260 219 495 170M74 158l229 40M131 141l230 40M187 124l230 40M101 191l232-62M190 207l232-62"/>
+                        <ellipse cx="263" cy="171" rx="215" ry="25"/>
+                      </g>
+                      <g class="assembly-piece assembly-first rule-foundation">
+                        <image href="/s4-metodo/chassi.webp" x="43" y="55" width="194" height="148"/>
+                      </g>
+                      <g class="assembly-piece assembly-middle rule-layer">
+                        <image href="/s4-metodo/placa.webp" x="55" y="38" width="179" height="132"/>
+                      </g>
+                      <g class="assembly-piece assembly-late rule-crown">
+                        <image href="/s4-metodo/tampa.webp" x="61" y="4" width="171" height="135"/>
+                      </g>
+                      <g class="assembly-piece assembly-final rule-routes" fill="none">
+                        <path d="m249 112 34-11V67h49m-49 34v57h49" stroke="#9dbfd9" stroke-width="1.5"/>
+                        <path d="m324 63 8 4-8 4m0 83 8 4-8 4" stroke="#c6e1f5"/>
+                      </g>
+                      <g class="assembly-piece assembly-late rule-auto">
+                        <image href="/s4-metodo/botao.webp" x="339" y="33" width="57" height="58"/>
+                        <path d="m357 62 7 7 14-16" fill="none" stroke="#daefff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      </g>
+                      <g class="assembly-piece assembly-final rule-review-node">
+                        <image href="/s4-metodo/botao.webp" x="339" y="129" width="57" height="58"/>
+                        <circle cx="368" cy="152" r="5" fill="none" stroke="#daefff" stroke-width="2"/>
+                        <path d="M357 169c1-12 21-12 22 0" fill="none" stroke="#daefff" stroke-width="2" stroke-linecap="round"/>
+                      </g>
+                      <g class="assembly-label assembly-label-first">
+                        <text x="155" y="214" text-anchor="middle">Regra do pedido</text>
+                      </g>
+                      <g class="assembly-label assembly-label-middle">
+                        <text x="409" y="57" class="assembly-note">DENTRO DA REGRA</text>
+                        <text x="409" y="76">Automático</text>
+                      </g>
+                      <g class="assembly-label assembly-label-last">
+                        <text x="409" y="153" class="assembly-note">EXCEÇÃO</text>
+                        <text x="409" y="172">Revisão</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="workflow-caption workflow-caption-fork assembly-caption"><span class="assembly-label assembly-label-first">Regra do pedido</span><span class="assembly-label assembly-label-middle"><b>Dentro da regra</b>Automático</span><span class="assembly-label assembly-label-last"><b>Exceção</b>Revisão pela equipe</span></div>
+                  <p>Com a equipe, definimos as regras e automatizamos o caminho de cada pedido.</p>
+                </article>
+                <article class="method-step">
+                  <span class="step-number">Fase 03 · Acompanhamento</span>
+                  <h3>A espera diminuiu?</h3>
+                  <div class="workflow-figure s4-assembly s4-assembly-cycle">
+                    <svg class="workflow-art s4-assembly-art" viewBox="0 0 520 230" role="img" aria-label="O instrumento de medição se monta, o ponteiro encontra sua posição e a regulagem fecha o ciclo de acompanhamento.">
+                      <defs>
+                        <mask id="method-medidor-rim" maskUnits="userSpaceOnUse" x="91" y="20" width="128" height="132">
+                          <rect x="91" y="20" width="128" height="132" fill="white"/>
+                          <circle cx="155" cy="86" r="48"/>
+                        </mask>
+                        <clipPath id="method-medidor-face"><circle cx="155" cy="86" r="48.4"/></clipPath>
+                      </defs>
+                      <g class="assembly-ground" aria-hidden="true">
+                        <path d="M26 178 260 219 495 170M74 158l229 40M131 141l230 40M187 124l230 40M101 191l232-62M190 207l232-62"/>
+                        <ellipse cx="263" cy="171" rx="215" ry="25"/>
+                      </g>
+                      <g class="assembly-piece assembly-first cycle-base">
+                        <image href="/s4-metodo/suporte.webp" x="63" y="101" width="172" height="97"/>
+                      </g>
+                      <g class="assembly-piece assembly-middle cycle-housing">
+                        <image href="/s4-metodo/medidor.webp" x="91" y="20" width="128" height="132" mask="url(#method-medidor-rim)"/>
+                      </g>
+                      <g class="assembly-piece assembly-late cycle-needle">
+                        <image href="/s4-metodo/medidor.webp" x="91" y="20" width="128" height="132" clip-path="url(#method-medidor-face)"/>
+                      </g>
+                      <g class="assembly-piece assembly-middle cycle-control">
+                        <image href="/s4-metodo/controle.webp" x="322" y="62" width="150" height="93"/>
+                      </g>
+                      <g class="assembly-piece assembly-final cycle-knob">
+                        <image href="/s4-metodo/seletor.webp" x="368" y="91" width="56" height="58"/>
+                      </g>
+                      <g class="assembly-piece assembly-final cycle-routes" fill="none" stroke="#b1d1e8" stroke-width="1.5">
+                        <path d="M231 80h66l17 10m-3 47-19 12h-56"/>
+                        <path d="m306 80 8 10-12-1m-57 54-9 6 9 5"/>
+                      </g>
+                      <g class="assembly-label assembly-label-middle">
+                        <text x="152" y="225" text-anchor="middle">Medir a espera</text>
+                      </g>
+                      <g class="assembly-label assembly-label-last">
+                        <text x="393" y="213" text-anchor="middle">Ajustar a regra</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="workflow-caption assembly-caption"><span class="assembly-label assembly-label-middle">Medir a espera</span><span class="assembly-label assembly-label-last">Ajustar a regra</span></div>
+                  <p>Comparamos o tempo de aprovação e ajustamos o fluxo a cada revisão.</p>
+                </article>
+              </div>
+            </div>
           </div>
-          <div class="qs-card">
-            <div class="qs-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <h4>Automação de Processos</h4>
+          <div class="shell method-closing">
+            <figure class="method-scene"><img src="/s4-metodo-720.webp" srcset="/s4-metodo-720.webp 720w, /s4-metodo-1672.webp 1672w" sizes="(max-width: 700px) 90vw, 32vw" width="1672" height="941" loading="lazy" alt="" /></figure>
+            <div>
+              <p class="method-note">Garantia de resultado: se não atingirmos as metas definidas nos primeiros 90 dias, devolvemos o investimento.</p>
+              <a class="chapter-link" href="#cases">Veja o método em prática <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
-          <div class="qs-card">
-            <div class="qs-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <h4>Inteligência Artificial</h4>
+        </section>
+      </div>
+      <div class="slide-stage" id="cases">
+        <section class="chapter s4-cases" aria-labelledby="cases-title">
+          <div class="results-reel">
+            <div class="shell results-frame">
+              <p class="chapter-kicker">Casos em foco</p>
+              <div class="cases-heading">
+                <h2 class="chapter-title" id="cases-title">Resultados <em>na prática.</em></h2>
+              </div>
+              <article class="case-feature" aria-labelledby="case-one-title">
+                <div class="case-impact">
+                  <span class="case-eyebrow">Empresa de serviços</span>
+                  <strong aria-hidden="true"><small>−</small><span class="cost-number">38</span><small>%</small></strong>
+                  <h3 id="case-one-title">Custos operacionais<br /><em>em 90 dias.</em></h3>
+                  <span class="cost-accessible">Redução de 38% nos custos operacionais.</span>
+                </div>
+                <figure class="cost-comparison">
+                  <figcaption><span>Custo operacional</span><small>Base de comparação · custo inicial = 100%</small></figcaption>
+                  <span class="cost-accessible">Antes, 100% do custo inicial. Após 90 dias, 62%.</span>
+                  <div class="cost-chart" aria-hidden="true">
+                    <div class="cost-row">
+                      <div class="cost-row-label"><span>Antes</span><b><span class="cost-number">100</span><small>%</small></b></div>
+                      <div class="cost-rail"><i></i></div>
+                    </div>
+                    <div class="cost-row after">
+                      <div class="cost-row-label"><span>Após 90 dias</span><b><span class="cost-number">62</span><small>%</small></b></div>
+                      <div class="cost-rail"><i></i><span class="cost-saved">−<span class="cost-number">38</span>%</span></div>
+                    </div>
+                    <div class="cost-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
+                  </div>
+                  <p>Tarefas manuais ocupavam 60% do tempo da equipe. A S4 mapeou os processos, automatizou tarefas repetitivas e reorganizou a operação.</p>
+                </figure>
+              </article>
+            </div>
+          </div>
+          <div class="shell">
+            <div class="case-others">
+              <article class="case-compact">
+                <span class="case-eyebrow">Tecnologia · Automação</span>
+                <div class="case-outcome"><strong>+98<small>%</small></strong><h3>Eficiência operacional</h3></div>
+                <details class="case-detail"><summary>Como foi feito</summary><p>Fluxos manuais geravam retrabalho. Uma plataforma de automação passou a registrar cada etapa, com painéis e alertas em tempo real.</p></details>
+              </article>
+              <article class="case-compact">
+                <span class="case-eyebrow">Saúde · Nuvem</span>
+                <div class="case-outcome"><strong>99,9<small>%</small></strong><h3>Disponibilidade</h3></div>
+                <details class="case-detail"><summary>Como foi feito</summary><p>A infraestrutura sofria quedas frequentes. A migração para nuvem incluiu recuperação de desastres e reduziu os custos de infraestrutura em 45%.</p></details>
+              </article>
+              <article class="case-compact">
+                <span class="case-eyebrow">Varejo · Automação</span>
+                <div class="case-outcome"><strong>+65<small>%</small></strong><h3>Produtividade em 60 dias</h3></div>
+                <details class="case-detail"><summary>Como foi feito</summary><p>Rotinas operacionais sobrecarregavam a equipe. A S4 automatizou tarefas com IA e reorganizou a gestão de pessoas e prioridades.</p></details>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="s4-contact chapter" id="cta-final" aria-labelledby="contact-title">
+        <div class="shell contact-layout">
+          <div>
+            <p class="chapter-kicker">Diagnóstico gratuito</p>
+            <h2 id="contact-title">Por onde sua empresa<br /><em>precisa começar?</em></h2>
+          </div>
+          <img class="contact-steps" src="/s4-case.webp" width="800" height="341" loading="lazy" alt="" />
+          <div class="contact-actions">
+            <a
+              class="contact-primary"
+              href="https://wa.me/5521999579161?text=Olá!+Quero+falar+com+um+especialista+da+S4+Assessoria."
+              target="_blank"
+              rel="noopener"
+              >Conversar pelo WhatsApp <span aria-hidden="true">↗</span></a
+            ><a
+              class="chapter-link"
+              href="https://calendly.com/sergiomurilonogueira/30min"
+              target="_blank"
+              rel="noopener"
+              >Agendar pelo Calendly <span aria-hidden="true">↗</span></a
+            ><small>Sem compromisso · Resposta em até 2h</small>
           </div>
         </div>
-      </div>
-      <div class="reveal-r">
-        <div class="qs-side">
-          <div class="qs-img-wrap">
-            <img src="/quem-somos.png?v=3" alt="S4 Assessoria – Reunião de estratégia"/>
-            <div class="qs-gem-mask"></div>
+      </section>
+    </main>
+    <footer class="s4-footer">
+      <div class="shell">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a href="#inicio" aria-label="S4 Assessoria, voltar ao início"
+              ><img src="/s4-mark.webp" width="48" height="48" alt="" /><strong
+                >S4 Assessoria<span>Gestão e Tecnologia</span></strong
+              ></a
+            >
+            <p>
+              Gestão e tecnologia para empresas que querem crescer com eficiência, segurança e
+              previsibilidade.
+            </p>
+            <div class="footer-socials">
+              <a href="https://instagram.com/s4assessoria1" target="_blank" rel="noopener">Instagram ↗</a
+              ><a href="https://linkedin.com/in/sergio-murilo-nogueira" target="_blank" rel="noopener"
+                >LinkedIn ↗</a
+              >
+            </div>
           </div>
-          <div class="qs-content">
-            <p class="qs-tagline">Levamos a inteligência de gestão das <span>grandes empresas</span> para PMEs que precisam crescer com processo, não com improviso.</p>
+          <div class="footer-col">
+            <h3>Empresa</h3>
+            <a href="#quem-somos">Quem somos</a><a href="#diferenciais">Por que a S4</a
+            ><a href="#cases">Cases</a
+            ><a href="https://linkedin.com/in/sergio-murilo-nogueira" target="_blank" rel="noopener"
+              >Equipe</a
+            >
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ SERVIÇOS ══════════════════════════════════════════ -->
-<section class="sec" id="servicos">
-  <div class="container">
-    <div class="sec-hdr c reveal">
-      <span class="sec-label">Soluções</span>
-      <h2 class="sec-title">Nossos <span>Serviços</span></h2>
-      <p class="sec-sub">Soluções integradas que combinam estratégia, tecnologia e execução para transformar sua empresa.</p>
-    </div>
-    <div class="svc-grid">
-      <div class="svc-card reveal" style="transition-delay:.05s">
-        <div class="svc-icon">🎯</div>
-        <h3>Consultoria Empresarial</h3>
-        <p>Planejamento estratégico, OKRs e dashboards de gestão. Transformamos a operação em algo gerenciável e previsível, com resultado mensurável em 90 dias.</p>
-        <span class="svc-pill">Core</span>
-      </div>
-      <div class="svc-card reveal" style="transition-delay:.1s">
-        <div class="svc-icon">⚡</div>
-        <h3>Transformação Digital</h3>
-        <p>Mapeamos, automatizamos e digitalizamos seus processos. Integração de sistemas, workflows inteligentes e dashboards em tempo real.</p>
-        <span class="svc-pill">Inovação</span>
-      </div>
-      <div class="svc-card reveal" style="transition-delay:.15s">
-        <div class="svc-icon">🏛️</div>
-        <h3>Governança de TI</h3>
-        <p>Estruturação de políticas e controles baseados em ITIL e COBIT. Gestão de riscos e conformidade para operações seguras e eficientes.</p>
-        <span class="svc-pill">Governança</span>
-      </div>
-      <div class="svc-card reveal" style="transition-delay:.2s">
-        <div class="svc-icon">🔒</div>
-        <h3>Segurança da Informação</h3>
-        <p>Proteção de dados, gestão de vulnerabilidades e conformidade LGPD. Controles que protegem seus ativos críticos e a confiança dos clientes.</p>
-        <span class="svc-pill">Proteção</span>
-      </div>
-      <div class="svc-card reveal" style="transition-delay:.25s">
-        <div class="svc-icon">☁️</div>
-        <h3>Cloud Computing</h3>
-        <p>Migração, arquitetura e gestão de infraestrutura em nuvem. Redução de custos, escalabilidade e alta disponibilidade com as melhores plataformas.</p>
-        <span class="svc-pill">Infraestrutura</span>
-      </div>
-      <div class="svc-card reveal" style="transition-delay:.3s">
-        <div class="svc-icon">🤖</div>
-        <h3>Automação e IA</h3>
-        <p>RPA e agentes de IA aplicados ao negócio. Automatizamos tarefas repetitivas e usamos dados para decisões mais inteligentes e rápidas.</p>
-        <span class="svc-pill">IA &amp; Automação</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ DIFERENCIAIS ══════════════════════════════════════ -->
-<section class="sec" id="diferenciais">
-  <div class="container">
-    <div class="dif-grid">
-      <div class="reveal-l">
-        <span class="sec-label">Diferenciais</span>
-        <h2 class="sec-title">Por que escolher<br/><span>a S4?</span></h2>
-        <p class="sec-sub">Não entregamos relatório. Entramos na operação, construímos junto com você e ficamos até o resultado aparecer.</p>
-        <div class="dif-list">
-          <div class="dif-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Atendimento consultivo e personalizado</div>
-          <div class="dif-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Soluções desenhadas para o seu contexto</div>
-          <div class="dif-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Metodologia baseada em resultados mensuráveis</div>
-          <div class="dif-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Equipe especializada em gestão e tecnologia</div>
-          <div class="dif-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Tecnologia de ponta aplicada ao negócio</div>
-          <div class="dif-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Foco em crescimento sustentável e previsível</div>
-        </div>
-      </div>
-      <div class="reveal-r">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-val" data-target="150" data-prefix="+">0</div>
-            <div class="stat-lbl">Projetos Entregues</div>
+          <div class="footer-col">
+            <h3>Serviços</h3>
+            <a href="#gestao-governanca">Consultoria Empresarial</a
+            ><a href="#transformacao-automacao">Transformação Digital</a
+            ><a href="#gestao-governanca">Governança de TI</a
+            ><a href="#tecnologia-seguranca">Segurança da Informação</a
+            ><a href="#tecnologia-seguranca">Cloud Computing</a
+            ><a href="#transformacao-automacao">Automação e IA</a>
           </div>
-          <div class="stat-card">
-            <div class="stat-val" data-target="50" data-prefix="+">0</div>
-            <div class="stat-lbl">Empresas Atendidas</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val" data-target="95" data-prefix="+" data-suffix="%">0</div>
-            <div class="stat-lbl">Satisfação dos Clientes</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val" data-target="4">0</div>
-            <div class="stat-lbl">Anos de Experiência</div>
+          <div class="footer-col">
+            <h3>Contato</h3>
+            <a href="tel:+5521999579161">(21) 99957-9161</a
+            ><a href="https://wa.me/5521999579161" target="_blank" rel="noopener">WhatsApp ↗</a
+            ><a href="mailto:contato@s4assessoria.com.br">contato@s4assessoria.com.br</a
+            ><a href="https://calendly.com/sergiomurilonogueira/30min" target="_blank" rel="noopener"
+              >Agendar reunião ↗</a
+            ><a href="/login">Área do cliente ↗</a>
           </div>
         </div>
-        <div class="garantia">
-          <strong>Garantia de Resultado</strong>
-          Se não atingirmos as metas definidas nos primeiros 90 dias, devolvemos o investimento.
+        <div class="footer-base">
+          <p>© 2026 S4 Assessoria — Gestão e Tecnologia.<br />Todos os direitos reservados.</p>
+          <div><a href="/privacidade">Política de Privacidade</a><a href="/privacidade">LGPD</a></div>
         </div>
       </div>
+    </footer>
+    <div class="target-cursor" aria-hidden="true" hidden>
+      <i class="target-cursor__corner"></i><i class="target-cursor__corner"></i>
+      <i class="target-cursor__corner"></i><i class="target-cursor__corner"></i>
+      <i class="target-cursor__dot"></i>
     </div>
-  </div>
-</section>
-
-<!-- ══ CASES ════════════════════════════════════════════ -->
-<section class="sec" id="cases">
-  <div class="container">
-    <div class="sec-hdr c reveal">
-      <span class="sec-label">Cases</span>
-      <h2 class="sec-title">Resultados <span>Reais</span></h2>
-      <p class="sec-sub">Empresas que transformaram gestão e tecnologia com a S4 Assessoria.</p>
-    </div>
-    <div class="cases-grid">
-      <div class="case-card reveal" style="transition-delay:.05s">
-        <div class="case-tag">✓ Redução de Custos</div>
-        <h3>Otimização Operacional em Empresa de Serviços</h3>
-        <div class="case-row"><div class="case-label">Problema</div><div class="case-text">Custos operacionais elevados e processos manuais consumindo 60% do tempo da equipe.</div></div>
-        <div class="case-row"><div class="case-label">Solução</div><div class="case-text">Mapeamento de processos, automação de tarefas repetitivas e reestruturação da operação.</div></div>
-        <div class="case-result"><div class="case-result-val">-38%</div><div class="case-result-lbl">Redução nos custos operacionais em 90 dias</div></div>
-      </div>
-      <div class="case-card reveal" style="transition-delay:.1s">
-        <div class="case-tag">✓ Automação de Processos</div>
-        <h3>Digitalização de Fluxos em PME de Tecnologia</h3>
-        <div class="case-row"><div class="case-label">Problema</div><div class="case-text">Processos manuais críticos sem rastreabilidade, gerando retrabalho e falhas recorrentes.</div></div>
-        <div class="case-row"><div class="case-label">Solução</div><div class="case-text">Plataforma de automação com dashboards e alertas em tempo real integrados ao time.</div></div>
-        <div class="case-result"><div class="case-result-val">+98%</div><div class="case-result-lbl">Eficiência operacional após implementação</div></div>
-      </div>
-      <div class="case-card reveal" style="transition-delay:.15s">
-        <div class="case-tag">✓ Modernização Tecnológica</div>
-        <h3>Migração para Cloud em Empresa de Saúde</h3>
-        <div class="case-row"><div class="case-label">Problema</div><div class="case-text">Infraestrutura legada com indisponibilidade frequente e alto custo de manutenção.</div></div>
-        <div class="case-row"><div class="case-label">Solução</div><div class="case-text">Migração para cloud com arquitetura de alta disponibilidade e disaster recovery.</div></div>
-        <div class="case-result"><div class="case-result-val">99.9%</div><div class="case-result-lbl">Uptime com redução de 45% nos custos de infra</div></div>
-      </div>
-      <div class="case-card reveal" style="transition-delay:.2s">
-        <div class="case-tag">✓ Aumento de Produtividade</div>
-        <h3>Transformação Digital em Empresa de Varejo</h3>
-        <div class="case-row"><div class="case-label">Problema</div><div class="case-text">Equipe sobrecarregada com tarefas operacionais, sem tempo para atividades estratégicas.</div></div>
-        <div class="case-row"><div class="case-label">Solução</div><div class="case-text">Automação de rotinas com IA e reestruturação da gestão de equipes e prioridades.</div></div>
-        <div class="case-result"><div class="case-result-val">+65%</div><div class="case-result-lbl">Aumento de produtividade em 60 dias</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ CTA FINAL ═════════════════════════════════════════ -->
-<section id="cta-final">
-  <div class="container" style="position:relative;z-index:1">
-    <div class="reveal">
-      <h2 class="cta-title">Pronto para transformar<br/><span>sua empresa?</span></h2>
-      <p class="cta-sub">Tecnologia, processos e estratégia para gerar resultados reais. Agende um diagnóstico gratuito e descubra o potencial do seu negócio.</p>
-      <div class="cta-btns">
-        <a href="https://wa.me/5521999579161?text=Olá!+Quero+falar+com+um+especialista+da+S4+Assessoria." target="_blank" rel="noopener" class="btn-primary" style="font-size:1.05rem;padding:18px 36px">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-          Falar com Especialista
-        </a>
-        <a href="https://calendly.com/sergiomurilonogueira/30min" target="_blank" rel="noopener" class="btn-outline" style="padding:17px 30px">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Agendar pelo Calendly
-        </a>
-      </div>
-      <p class="cta-note">✓ Diagnóstico gratuito · ✓ Sem compromisso · ✓ Resposta em até 2h</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FOOTER ════════════════════════════════════════════ -->
-<footer>
-  <div class="ft-grid">
-    <div class="ft-brand">
-      <div class="logo" style="margin-bottom:0">
-        <img src="/logo-S4-00.jpeg" alt="" class="logo-icon"/>
-        <span class="logo-name">S4 Assessoria<small>Gestão e Tecnologia</small></span>
-      </div>
-      <p>Gestão e tecnologia para empresas que querem crescer com eficiência, segurança e previsibilidade.</p>
-      <div class="ft-social">
-        <a href="https://instagram.com/s4assessoria1" target="_blank" rel="noopener" class="ft-soc" aria-label="Instagram">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="https://linkedin.com/in/sergio-murilo-nogueira" target="_blank" rel="noopener" class="ft-soc" aria-label="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        </a>
-        <a href="https://wa.me/5521999579161" target="_blank" rel="noopener" class="ft-soc" aria-label="WhatsApp">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-        </a>
-      </div>
-    </div>
-    <div class="ft-col">
-      <h4>Empresa</h4>
-      <a href="#quem-somos">Quem Somos</a>
-      <a href="#diferenciais">Por que a S4</a>
-      <a href="#cases">Cases</a>
-      <a href="https://linkedin.com/in/sergio-murilo-nogueira" target="_blank" rel="noopener">Equipe</a>
-    </div>
-    <div class="ft-col">
-      <h4>Serviços</h4>
-      <a href="#servicos">Consultoria Empresarial</a>
-      <a href="#servicos">Transformação Digital</a>
-      <a href="#servicos">Governança de TI</a>
-      <a href="#servicos">Cloud Computing</a>
-      <a href="#servicos">Automação e IA</a>
-    </div>
-    <div class="ft-col">
-      <h4>Contato</h4>
-      <a href="tel:+5521999579161">📞 (21) 99957-9161</a>
-      <a href="https://wa.me/5521999579161" target="_blank" rel="noopener">💬 WhatsApp</a>
-      <a href="mailto:contato@s4assessoria.com.br">✉️ contato@s4assessoria.com.br</a>
-      <a href="https://calendly.com/sergiomurilonogueira/30min" target="_blank" rel="noopener">📅 Agendar Reunião</a>
-      <a href="/login">🔐 Área do Cliente</a>
-    </div>
-  </div>
-  <div class="ft-bottom">
-    <p>© 2026 S4 Assessoria – Gestão e Tecnologia. Todos os direitos reservados.</p>
-    <div class="ft-links">
-      <a href="/privacidade">Política de Privacidade</a>
-      <a href="/privacidade">LGPD</a>
-    </div>
-  </div>
-</footer>
-
-<!-- WhatsApp Float -->
-<a href="https://wa.me/5521999579161?text=Olá!+Vim+pelo+site+da+S4+Assessoria." target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-</a>
-
-<script>
-const hdr=document.getElementById('hdr');
-function onScroll(){hdr.className=window.scrollY>40?'solid':'clear'}
-window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-const ham=document.getElementById('ham');const mob=document.getElementById('mobMenu');
-ham.addEventListener('click',()=>mob.classList.toggle('open'));
-function closeMob(){mob.classList.remove('open')}
-
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
-},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>io.observe(el));
-
-function animCount(el){
-  const target=+el.dataset.target,prefix=el.dataset.prefix||'',suffix=el.dataset.suffix||'';
-  const steps=1800/16;let cur=0;
-  const t=setInterval(()=>{
-    cur=Math.min(cur+target/steps,target);
-    el.textContent=prefix+Math.round(cur)+suffix;
-    if(cur>=target)clearInterval(t);
-  },16);
-}
-const cio=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(animCount);cio.unobserve(e.target)}
-  })
-},{threshold:.3});
-document.querySelectorAll('.stats-grid').forEach(el=>cio.observe(el));
-</script>
-<script>
-(function(){
-  var KEY='s4_vid';
-  var m=document.cookie.split(';').map(function(c){return c.trim()}).find(function(c){return c.startsWith(KEY+'=')});
-  var vid=m?m.split('=')[1]:(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));
-  if(!m)document.cookie=KEY+'='+vid+';max-age='+365*86400+';path=/;SameSite=Lax';
-  navigator.sendBeacon('/api/health?action=track&vid='+encodeURIComponent(vid));
-})();
-</script>
-</body>
+  </body>
 </html>
