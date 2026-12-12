@@ -1,44 +1,153 @@
-/* Physical assembly scenes. --beat scrubs a single paused, reversible timeline. */
 .s4-method .s4-assembly {
-  overflow: visible;
+  position: relative;
   isolation: isolate;
-  margin: 22px -20px 12px;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  opacity: 1;
-  translate: none;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #354f66;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 48% 5%, #365570 0%, #192f46 55%, #102135 100%);
+  box-shadow: inset 0 1px 0 #c1dbf028, 0 20px 34px -24px #020916;
 }
 .s4-method .s4-assembly::before { display: none; }
-.s4-method .s4-assembly-art { overflow: visible; }
-.assembly-ground path { fill: none; stroke: #8eb6d1; stroke-width: .5; opacity: .11; }
-.assembly-ground ellipse { fill: #020b18; opacity: .18; }
-.s4-method .s4-assembly-art text { fill: #e5eef6; font: 500 12px var(--sans); letter-spacing: -.15px; }
-.s4-method .s4-assembly-art .assembly-note { fill: #9ebcd2; font-size: 8px; letter-spacing: 1px; }
-.s4-method .s4-assembly-art .assembly-dial-word { fill: #9fb9cd; font-size: 6px; letter-spacing: .8px; }
-.assembly-piece { transform-box: view-box; transform-origin: 260px 115px; }
-.queue-bottom { --part-x: -280px; --part-y: 130px; --part-r: -22deg; }
+.s4-method .s4-assembly-art {
+  overflow: hidden;
+  width: min(100%, 820px);
+  margin-inline: auto;
+}
+
+.assembly-ground path { fill: none; stroke: #7fbbfc; stroke-width: .65; opacity: .35; }
+.assembly-ground ellipse { fill: #000b20; opacity: .52; filter: blur(7px); }
+.assembly-piece {
+  transform-box: view-box;
+  transform-origin: 260px 115px;
+}
+.assembly-piece image { filter: drop-shadow(1px 4px 3px #00061180); }
+.s4-method .s4-assembly + .assembly-caption {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #405773;
+  color: #e5effb;
+  font: 500 clamp(13px, 1.15vw, 16px)/1.35 var(--sans);
+  text-align: left;
+}
+.s4-method .s4-assembly + .workflow-caption-fork { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.s4-method .assembly-caption b {
+  display: block;
+  margin-bottom: 2px;
+  color: #b4cce2;
+  font-weight: 400;
+}
+
+/* Keep moving parts inside the scene while labels remain readable below it. */
+.method-film-on .s4-assembly {
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse 50% 35% at 49% 65%, #2e83db36, transparent);
+  box-shadow: none;
+  padding: 0;
+}
+.method-film-on .s4-assembly-art { width: min(100%, 88svh); }
+.instrument-scale {
+  fill: none;
+  stroke: #8bcbff;
+  stroke-width: 3;
+  opacity: .7;
+}
+.instrument-scale circle:nth-child(2) { stroke-width: 7; }
+.instrument-scale .instrument-arc {
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke: #58aaff;
+  stroke-dasharray: 66 100;
+  filter: drop-shadow(0 0 3px #3598ff);
+}
+.signal-line,
+.signal-tip {
+  stroke: #81c3ff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.signal-pulse {
+  stroke: #e5faff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: .06 1;
+  stroke-dashoffset: -.88;
+  filter: drop-shadow(0 0 4px #249bff);
+}
+.method-film-on .s4-assembly-art {
+  transform: scale(calc(.97 + var(--phase) * .045));
+}
+.method-film-on .instrument-arc {
+  stroke-dashoffset: calc(58 - var(--phase) * 66);
+}
+.method-film-on .signal-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: clamp(0, calc((.65 - var(--phase)) * 3.7), 1);
+}
+.method-film-on .signal-pulse {
+  stroke-dashoffset: calc(.075 - clamp(0, (var(--phase) - .39) * 1.85, 1) * 1.04);
+}
+.method-film-on .clock-second {
+  transform-origin: 391px 96px;
+  transform: rotate(calc(-82deg + var(--phase) * 265deg));
+}
+.method-film-on .cycle-knob image {
+  transform-origin: 396px 120px;
+  transform: rotate(calc(55deg * var(--phase)));
+}
+.method-film-on .s4-assembly + .assembly-caption {
+  position: relative;
+  padding: 14px 0 16px;
+  border-color: #96bded44;
+  color: #f3f9ff;
+}
+.method-film-on .assembly-label { padding-left: 14px; position: relative; }
+.method-film-on .assembly-label::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: #7bcaff;
+  position: absolute;
+  top: .5em;
+  left: 0;
+  box-shadow: 0 0 9px #358cff;
+  transform: rotate(45deg);
+}
+.method-film-on .assembly-caption b { color: #abc8ea; }
+@media (max-width: 450px) {
+  .method-film-on .assembly-label { padding-left: 0; }
+  .method-film-on .assembly-label::before { display: none; }
+  .method-film-on .s4-assembly + .assembly-caption { gap: 9px; }
+}
+@media (max-height: 700px) {
+  .method-film-on .s4-assembly + .assembly-caption { padding: 6px 0; }
+}
+.queue-bottom { --part-x: -112px; --part-y: 65px; --part-r: -12deg; }
 .queue-middle { --part-x: -190px; --part-y: -150px; --part-r: 18deg; }
-.queue-top { --part-x: 80px; --part-y: -210px; --part-r: -26deg; }
-.queue-clock-body { --part-x: 280px; --part-y: 90px; --part-r: 36deg; }
-.queue-clock-face { --part-x: 170px; --part-y: -150px; --part-r: 95deg; transform-origin: 391px 96px; }
-.queue-route { --part-x: 0px; --part-y: 45px; --part-r: 0deg; }
+.queue-top { --part-x: 58px; --part-y: -88px; --part-r: -18deg; }
+.queue-clock-body { --part-x: 115px; --part-y: 42px; --part-r: 21deg; }
+.queue-clock-face { --part-x: 0px; --part-y: 0px; --part-r: 0deg; transform-origin: 391px 96px; }
+.queue-route { --part-x: 0px; --part-y: 0px; --part-r: 0deg; }
 .rule-foundation { --part-x: -240px; --part-y: 120px; --part-r: -28deg; }
 .rule-layer { --part-x: 0px; --part-y: -180px; --part-r: 25deg; }
 .rule-crown { --part-x: -180px; --part-y: -140px; --part-r: -35deg; }
 .rule-auto { --part-x: 240px; --part-y: -100px; --part-r: 28deg; }
 .rule-review-node { --part-x: 240px; --part-y: 110px; --part-r: -28deg; }
-.rule-routes { --part-x: 100px; --part-y: 0px; --part-r: 0deg; }
+.rule-routes { --part-x: 0px; --part-y: 0px; --part-r: 0deg; }
 .cycle-base { --part-x: -210px; --part-y: 140px; --part-r: -15deg; }
 .cycle-housing { --part-x: -160px; --part-y: -140px; --part-r: -45deg; }
 .cycle-needle { --part-x: 0px; --part-y: 0px; --part-r: -145deg; transform-origin: 155px 86px; }
 .cycle-control { --part-x: 250px; --part-y: -80px; --part-r: 30deg; }
-.cycle-knob { --part-x: 190px; --part-y: 90px; --part-r: 120deg; transform-origin: 396px 120px; }
+.cycle-knob { --part-x: 78px; --part-y: 40px; --part-r: 105deg; transform-origin: 396px 120px; }
 .cycle-routes { --part-x: 0px; --part-y: 45px; --part-r: 0deg; }
 @media (prefers-reduced-motion: no-preference) {
   .method-film-on .s4-assembly .assembly-piece,
-  .method-film-on .s4-assembly .assembly-label,
   .method-film-on .assembly-caption .assembly-label {
     animation-duration: 1s;
     animation-delay: calc(clamp(0, var(--beat, 1), 1) * -1s);
@@ -51,9 +160,14 @@
   .method-film-on .assembly-middle { animation-name: assembly-middle; }
   .method-film-on .assembly-late { animation-name: assembly-late; }
   .method-film-on .assembly-final { animation-name: assembly-final; }
+  .method-film-on :is(.rule-routes, .cycle-routes, .queue-route) { animation-name: signal-appear; }
   .method-film-on .assembly-label-first { animation-name: assembly-label-first; }
   .method-film-on .assembly-label-middle { animation-name: assembly-label-middle; }
   .method-film-on .assembly-label-last { animation-name: assembly-label-last; }
+}
+@keyframes signal-appear {
+  0%, 40% { opacity: 0; }
+  60%, 100% { opacity: 1; }
 }
 @keyframes assembly-first {
   0% { opacity: 0; transform: translate(var(--part-x),var(--part-y)) rotate(var(--part-r)) scale(.65); }
@@ -79,25 +193,6 @@
   68% { opacity: 1; transform: translate(0,-3px) rotate(-1deg) scale(1.02); }
   78%,100% { opacity: 1; transform: translate(0,0) rotate(0) scale(1); }
 }
-@keyframes assembly-label-first { 0%,28% { opacity: 0; transform: translateY(12px); } 43%,100% { opacity: 1; transform: translateY(0); } }
+@keyframes assembly-label-first { 0%,15% { opacity: 0; transform: translateY(12px); } 28%,100% { opacity: 1; transform: translateY(0); } }
 @keyframes assembly-label-middle { 0%,47% { opacity: 0; transform: translateY(12px); } 63%,100% { opacity: 1; transform: translateY(0); } }
 @keyframes assembly-label-last { 0%,61% { opacity: 0; transform: translateY(12px); } 78%,100% { opacity: 1; transform: translateY(0); } }
-@media (max-width: 1100px) {
-  .s4-method .s4-assembly-art text { display: block; }
-  .s4-method .s4-assembly + .workflow-caption { display: none; }
-}
-@media (max-width: 600px) {
-  .s4-method .s4-assembly { margin-inline: -12px; }
-  .s4-method .s4-assembly-art text { display: none; }
-  .s4-method .s4-assembly + .assembly-caption {
-    display: grid;
-    font-size: 12px;
-    line-height: 1.5;
-    margin: 0 0 18px;
-    padding: 8px 0 14px;
-  }
-  .s4-method .s4-assembly + .workflow-caption-fork { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .s4-method .assembly-piece, .s4-method .assembly-label { animation: none; opacity: 1; transform: none; }
-}
