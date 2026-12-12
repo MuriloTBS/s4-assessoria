@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#050b18" />
     <meta
       name="description"
-      content="A S4 Assessoria organiza processos e conecta gestão e tecnologia ao dia a dia de pequenas e médias empresas. Agende um diagnóstico gratuito."
+      content="A S4 Assessoria organiza processos e conecta gestão e tecnologia ao dia a dia de pequenas e médias empresas. Peça um diagnóstico gratuito."
     />
     <meta property="og:title" content="S4 Assessoria | Gestão e Tecnologia" />
     <meta
@@ -17,42 +17,50 @@
     <script>
       (() => {
         const root = document.documentElement;
-        const navigation = performance.getEntriesByType('navigation')[0];
-        if (location.hash || navigation?.type === 'back_forward' ||
-            matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // Reserve the compact header before the first paint, even on a slow connection.
+        root.classList.add('has-nav');
+        const skip = () => root.classList.add('skip-intro');
+        if (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') skip();
         try {
-          const replay = new URLSearchParams(location.search).get('intro') === '1';
-          if (!replay && sessionStorage.getItem('s4-intro-seen')) return;
+          if (sessionStorage.getItem('s4-intro-seen') && new URLSearchParams(location.search).get('intro') !== '1') skip();
           sessionStorage.setItem('s4-intro-seen', '1');
-        } catch { /* A private session still receives a bounded entrance. */ }
-        root.classList.add('s4-intro-active');
-        window.s4IntroSafetyTimer = setTimeout(() => {
-          root.classList.remove('s4-intro-active', 's4-intro-leaving');
-        }, 2400);
+        } catch { /* A abertura também funciona com armazenamento desativado. */ }
+        if (!root.classList.contains('skip-intro')) {
+          const events = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'hashchange'];
+          function cancel() {
+            skip();
+            events.forEach(type => window.removeEventListener(type, cancel));
+          }
+          events.forEach(type => window.addEventListener(type, cancel, { passive: true }));
+          window.addEventListener('load', () => setTimeout(cancel, 1200), { once: true });
+        }
       })();
     </script>
     <link rel="icon" type="image/webp" href="/s4-mark.webp" />
     <link rel="preload" href="/s4-fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/s4-fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/s4-landing.css" />
     <link rel="stylesheet" href="/s4-chapters.css" />
     <link rel="stylesheet" href="/s4-method-film.css" />
     <link rel="stylesheet" href="/s4-method-art.css" />
     <link rel="stylesheet" href="/s4-circuit.css" />
-    <link rel="stylesheet" href="/s4-intro.css" />
     <link rel="stylesheet" href="/s4-target-cursor.css" />
     <script type="module" src="/s4-target-cursor.js"></script>
-    <script src="/s4-intro.js" defer></script>
-    <script src="/s4-landing.js" defer></script>
-    <script type="module" src="/s4-antigravity.js"></script>
+    <script src="/s4-landing.js" defer onerror="document.documentElement.classList.remove('has-nav')"></script>
+    <script src="/s4-method.js" defer></script>
+    <script type="module">
+      const desktop = matchMedia('(min-width: 851px) and (prefers-reduced-motion: no-preference)');
+      function loadParticles() {
+        if (!desktop.matches) return;
+        desktop.removeEventListener('change', loadParticles);
+        import('/s4-antigravity.js');
+      }
+      desktop.addEventListener('change', loadParticles);
+      loadParticles();
+    </script>
+    <noscript><style>.s4-method .s4-assembly { display: none; }</style></noscript>
   </head>
   <body>
-    <div class="s4-intro" aria-hidden="true" hidden>
-      <div class="s4-intro__orbit"></div>
-      <div class="s4-intro__identity">
-        <img class="s4-intro__mark" src="/s4-mark.webp" alt="" width="128" height="113" />
-        <span class="s4-intro__name">S4 Assessoria</span>
-      </div>
-    </div>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="masthead">
       <div class="shell masthead-inner">
@@ -88,8 +96,7 @@
                   <em class="headline-question">A gestão acompanhou?</em>
                 </h1>
                 <p>
-                  Oferecemos assessoria em gestão e soluções de tecnologia para organizar processos,
-                  proteger dados e automatizar tarefas da sua equipe.
+                  A S4 organiza processos, automatiza tarefas e protege os dados da sua empresa.
                 </p>
                 <div class="hero-expertise" role="group" aria-label="Áreas de atuação">
                   <a href="#gestao-governanca">Gestão estratégica</a>
@@ -99,24 +106,28 @@
                 <div class="hero-actions">
                   <a
                     class="button"
-                    href="https://wa.me/5521999579161?text=Ol%C3%A1%21%20Quero%20agendar%20um%20diagn%C3%B3stico%20gratuito%20com%20a%20S4%20Assessoria."
+                    href="https://wa.me/5521999579161?text=Ol%C3%A1%21%20Quero%20pedir%20um%20diagn%C3%B3stico%20gratuito%20com%20a%20S4%20Assessoria."
                     target="_blank"
                     rel="noopener"
-                    >Agendar diagnóstico gratuito <span aria-hidden="true">↗</span></a
+                    >Pedir diagnóstico gratuito <span aria-hidden="true">↗</span></a
                   >
-                  <a class="hero-story-link" href="#quem-somos"
-                    >Conheça a S4 <span aria-hidden="true">↓</span></a
-                  >
+                  <span class="hero-story-link">Conversa pelo WhatsApp</span>
                 </div>
               </div>
               <div class="hero-art" aria-hidden="true">
                 <div class="sculpture-shadow"></div>
                 <div class="sculpture">
                   <div class="metal metal-upper">
-                    <img src="/s4-upper.webp" width="1254" height="757" alt="" fetchpriority="high" />
+                    <img src="/s4-upper.webp"
+                      srcset="/s4-upper-480.webp 480w, /s4-upper-768.webp 768w, /s4-upper.webp 1254w"
+                      sizes="(max-width: 850px) min(58vw, 29svh), min(44vw, 66svh)"
+                      width="1254" height="757" alt="" fetchpriority="high" />
                   </div>
                   <div class="metal metal-lower">
-                    <img src="/s4-lower.webp" width="1254" height="497" alt="" fetchpriority="high" />
+                    <img src="/s4-lower.webp"
+                      srcset="/s4-lower-480.webp 480w, /s4-lower-768.webp 768w, /s4-lower.webp 1254w"
+                      sizes="(max-width: 850px) min(58vw, 29svh), min(44vw, 66svh)"
+                      width="1254" height="497" alt="" fetchpriority="high" />
                   </div>
                 </div>
               </div>
@@ -166,7 +177,7 @@
             <figure class="story-image">
               <div class="photo-window">
                 <picture>
-                  <source media="(min-width: 851px) and (prefers-reduced-motion: no-preference)"
+                  <source media="(min-width: 851px)"
                     srcset="/s4-visita.webp" width="1672" height="941" />
                   <img src="/s4-team.webp" alt="Conversa de planejamento com a equipe"
                     loading="lazy" width="960" height="1200" />
@@ -186,7 +197,7 @@
                 Serviços para cada<br /><em>parte do negócio.</em>
               </h2>
               <p class="chapter-copy">
-                Da estratégia à execução, conectamos as soluções que a sua empresa precisa para avançar.
+                Onde sua equipe perde mais tempo? Escolha uma área e veja como podemos ajudar.
               </p>
             </div>
             <nav class="service-circuit" aria-label="Explore nossas áreas de atuação">
@@ -231,15 +242,15 @@
                     </figcaption>
                   </figure>
                   <div class="service-deliverables"><div>
-                    <h4>Consultoria Empresarial</h4>
+                    <h3>Consultoria Empresarial</h3>
                     <p>
-                      Da estratégia à rotina da equipe.
+                      Organizar processos, definir prioridades e acompanhar decisões com a equipe.
                     </p>
                   </div>
                   <div>
-                    <h4>Governança de TI</h4>
+                    <h3>Governança de TI</h3>
                     <p>
-                      Riscos e conformidade com ITIL e COBIT.
+                      Identificar riscos e orientar a gestão de TI com as práticas de ITIL e COBIT.
                     </p>
                   </div></div>
                 </div>
@@ -262,15 +273,15 @@
                     </figcaption>
                   </figure>
                   <div class="service-deliverables"><div>
-                    <h4>Transformação Digital</h4>
+                    <h3>Transformação Digital</h3>
                     <p>
-                      Processos digitais, conectados e acompanhados em tempo real.
+                      Conectar os sistemas e acompanhar cada etapa do trabalho em tempo real.
                     </p>
                   </div>
                   <div>
-                    <h4>Automação e IA</h4>
+                    <h3>Automação e IA</h3>
                     <p>
-                      Menos repetição nas tarefas do negócio.
+                      Reduzir tarefas repetitivas e encaminhar exceções para a equipe.
                     </p>
                   </div></div>
                 </div>
@@ -293,15 +304,15 @@
                     </figcaption>
                   </figure>
                   <div class="service-deliverables"><div>
-                    <h4>Cloud Computing</h4>
+                    <h3>Cloud Computing</h3>
                     <p>
-                      Migração e gestão com foco em escala e custos.
+                      Modernizar sistemas, migrar para a nuvem e acompanhar os custos.
                     </p>
                   </div>
                   <div>
-                    <h4>Segurança da Informação</h4>
+                    <h3>Segurança da Informação</h3>
                     <p>
-                      Controles para proteger os ativos da empresa.
+                      Proteger os dados da empresa e controlar quem pode acessá-los.
                     </p>
                   </div></div>
                 </div>
@@ -321,98 +332,95 @@
                   <span class="method-verb">Construir.</span>
                   <em class="method-verb">Evoluir.</em>
                 </h2>
-                <p class="chapter-copy">Acompanhe um pedido, da fila de aprovação à revisão do processo.</p>
+                <p class="chapter-copy">Acompanhe um pedido da fila de espera até a aprovação.</p>
               </div>
               <div class="method-track">
                 <article class="method-step">
                   <span class="step-number">Fase 01 · Diagnóstico</span>
-                  <h3>Onde o pedido para?</h3>
+                  <h3>Onde o pedido <em>para?</em></h3>
                   <div class="workflow-figure s4-assembly s4-assembly-queue">
-                    <svg class="workflow-art s4-assembly-art" viewBox="0 0 520 230" role="img" aria-label="As camadas de pedidos se encaixam. A etapa de aprovação se forma e revela onde a espera se concentra.">
+                    <svg class="workflow-art s4-assembly-art" focusable="false" viewBox="0 0 520 230" role="img" aria-label="As camadas de pedidos se encaixam. A etapa de aprovação se forma e revela onde a espera se concentra.">
                       <defs>
-                        <mask id="method-relogio-rim" maskUnits="userSpaceOnUse" x="325" y="32" width="132" height="139">
-                          <rect x="325" y="32" width="132" height="139" fill="white"/>
-                          <circle cx="391" cy="96" r="48"/>
-                        </mask>
                         <clipPath id="method-relogio-face"><circle cx="391" cy="96" r="48.4"/></clipPath>
                       </defs>
                       <g class="assembly-ground" aria-hidden="true">
-                        <path d="M26 178 260 219 495 170M74 158l229 40M131 141l230 40M187 124l230 40M101 191l232-62M190 207l232-62"/>
-                        <ellipse cx="263" cy="171" rx="215" ry="25"/>
+                        <ellipse cx="144" cy="177" rx="111" ry="22"/>
+                        <ellipse cx="392" cy="166" rx="85" ry="15"/>
+                        <path d="M18 166 258 209 503 165M71 151l222 41M129 141l214 38M102 182l194-47M186 198l218-43"/>
+                        <g class="instrument-scale" transform="translate(391 96)">
+                          <circle r="77" pathLength="100" stroke-dasharray=".16 1.84"/>
+                          <circle r="83" pathLength="100" stroke-dasharray=".15 9.85"/>
+                          <circle r="88" pathLength="100" class="instrument-arc" transform="rotate(-210)"/>
+                        </g>
                       </g>
                       <g class="assembly-piece assembly-first queue-bottom">
-                        <image href="/s4-metodo/bandeja.webp" x="31" y="47" width="211" height="153"/>
+                        <image data-src="/s4-metodo/bandeja.webp" x="31" y="47" width="211" height="153"/>
                       </g>
                       <g class="assembly-piece assembly-middle queue-middle">
-                        <image href="/s4-metodo/pilha.webp" x="47" y="38" width="181" height="135"/>
+                        <image data-src="/s4-metodo/pilha.webp" x="47" y="38" width="181" height="135"/>
                       </g>
                       <g class="assembly-piece assembly-late queue-top">
-                        <image href="/s4-metodo/pedido.webp" x="52" y="10" width="179" height="128"/>
+                        <image data-src="/s4-metodo/pedido.webp" x="52" y="10" width="179" height="128"/>
                       </g>
                       <g class="assembly-piece assembly-middle queue-clock-body">
-                        <image href="/s4-metodo/relogio.webp" x="325" y="32" width="132" height="139" mask="url(#method-relogio-rim)"/>
+                        <image data-src="/s4-metodo/relogio.webp" x="325" y="32" width="132" height="139"/>
                       </g>
                       <g class="assembly-piece assembly-late queue-clock-face">
-                        <image href="/s4-metodo/relogio.webp" x="325" y="32" width="132" height="139" clip-path="url(#method-relogio-face)"/>
+                        <image data-src="/s4-metodo/relogio.webp" x="325" y="32" width="132" height="139" clip-path="url(#method-relogio-face)"/>
+                        <g class="clock-second"><path d="M391 106V55" stroke="#78dfff" stroke-width="1.25"/><circle cx="391" cy="96" r="2" fill="#dbfcff"/></g>
                       </g>
-                      <g class="assembly-piece assembly-final queue-route">
-                        <path d="m255 133 49-14" fill="none" stroke="#91b9dc" stroke-width="1.5"/>
-                        <path d="m296 116 9 3-5 8" fill="none" stroke="#c1dcf1" stroke-width="1.5"/>
-                        <circle cx="271" cy="128" r="3" fill="#c8e4f9"/>
-                      </g>
-                      <g class="assembly-label assembly-label-first">
-                        <text x="139" y="213" text-anchor="middle">Pedidos em fila</text>
-                      </g>
-                      <g class="assembly-label assembly-label-last">
-                        <text x="387" y="199" text-anchor="middle" class="assembly-note">GARGALO IDENTIFICADO</text>
-                        <text x="387" y="216" text-anchor="middle">Aguardando aprovação</text>
+                      <g class="assembly-piece assembly-final queue-route" fill="none">
+                        <path class="signal-line" pathLength="1" d="M236 116h29l18-18h29"/>
+                        <path class="signal-pulse" pathLength="1" d="M236 116h29l18-18h29"/>
+                        <path class="signal-tip" d="m306 92 6 6-6 6"/>
                       </g>
                     </svg>
                   </div>
-                  <div class="workflow-caption assembly-caption"><span class="assembly-label assembly-label-first">Pedidos em fila</span><span class="assembly-label assembly-label-last">Aguardando aprovação</span></div>
+                  <div class="workflow-caption assembly-caption"><span class="assembly-label assembly-label-first">Pedidos em fila</span><span class="assembly-label assembly-label-last"><b>Gargalo identificado</b>Aguardando aprovação</span></div>
                   <p>Mapeamos a fila e identificamos o que atrasa a decisão.</p>
+                  <span class="method-hint" aria-hidden="true">Role ou escolha uma etapa <span>↓</span></span>
                 </article>
                 <article class="method-step">
                   <span class="step-number">Fase 02 · Implementação</span>
-                  <h3>Quem precisa aprovar?</h3>
+                  <h3>Quem precisa <em>aprovar?</em></h3>
                   <div class="workflow-figure s4-assembly s4-assembly-rule">
-                    <svg class="workflow-art s4-assembly-art" viewBox="0 0 520 230" role="img" aria-label="Três camadas formam a regra do pedido. Dois caminhos se conectam: aprovação automática e revisão das exceções.">
+                    <svg class="workflow-art s4-assembly-art" focusable="false" viewBox="0 0 520 230" role="img" aria-label="Três camadas formam a regra do pedido. Dois caminhos se conectam: aprovação automática e revisão das exceções.">
                       <g class="assembly-ground" aria-hidden="true">
-                        <path d="M26 178 260 219 495 170M74 158l229 40M131 141l230 40M187 124l230 40M101 191l232-62M190 207l232-62"/>
-                        <ellipse cx="263" cy="171" rx="215" ry="25"/>
+                        <ellipse cx="144" cy="177" rx="111" ry="22"/>
+                        <ellipse cx="392" cy="166" rx="85" ry="15"/>
+                        <path d="M18 166 258 209 503 165M71 151l222 41M129 141l214 38M102 182l194-47M186 198l218-43"/>
+                        <g class="instrument-scale" transform="translate(392 110)">
+                          <circle r="96" pathLength="100" stroke-dasharray=".16 1.84"/>
+                          <circle r="102" pathLength="100" stroke-dasharray=".15 9.85"/>
+                          <circle r="107" pathLength="100" class="instrument-arc" transform="rotate(-210)"/>
+                        </g>
                       </g>
                       <g class="assembly-piece assembly-first rule-foundation">
-                        <image href="/s4-metodo/chassi.webp" x="43" y="55" width="194" height="148"/>
+                        <image data-src="/s4-metodo/chassi.webp" x="43" y="55" width="194" height="148"/>
                       </g>
                       <g class="assembly-piece assembly-middle rule-layer">
-                        <image href="/s4-metodo/placa.webp" x="55" y="38" width="179" height="132"/>
+                        <image data-src="/s4-metodo/placa.webp" x="55" y="38" width="179" height="132"/>
                       </g>
                       <g class="assembly-piece assembly-late rule-crown">
-                        <image href="/s4-metodo/tampa.webp" x="61" y="4" width="171" height="135"/>
+                        <image data-src="/s4-metodo/tampa.webp" x="61" y="4" width="171" height="135"/>
                       </g>
                       <g class="assembly-piece assembly-final rule-routes" fill="none">
-                        <path d="m249 112 34-11V67h49m-49 34v57h49" stroke="#9dbfd9" stroke-width="1.5"/>
-                        <path d="m324 63 8 4-8 4m0 83 8 4-8 4" stroke="#c6e1f5"/>
+                        <path class="signal-line" pathLength="1" d="M245 107h40l18-18V77l15-15h38"/>
+                        <path class="signal-line" pathLength="1" d="M245 107h40l18 18v18l15 15h38"/>
+                        <path class="signal-pulse" pathLength="1" d="M245 107h40l18-18V77l15-15h38"/>
+                        <path class="signal-pulse" pathLength="1" d="M245 107h40l18 18v18l15 15h38"/>
+                        <circle cx="285" cy="107" r="3.2" fill="#b2e8ff"/>
                       </g>
-                      <g class="assembly-piece assembly-late rule-auto">
-                        <image href="/s4-metodo/botao.webp" x="339" y="33" width="57" height="58"/>
-                        <path d="m357 62 7 7 14-16" fill="none" stroke="#daefff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                      </g>
-                      <g class="assembly-piece assembly-final rule-review-node">
-                        <image href="/s4-metodo/botao.webp" x="339" y="129" width="57" height="58"/>
-                        <circle cx="368" cy="152" r="5" fill="none" stroke="#daefff" stroke-width="2"/>
-                        <path d="M357 169c1-12 21-12 22 0" fill="none" stroke="#daefff" stroke-width="2" stroke-linecap="round"/>
-                      </g>
-                      <g class="assembly-label assembly-label-first">
-                        <text x="155" y="214" text-anchor="middle">Regra do pedido</text>
-                      </g>
-                      <g class="assembly-label assembly-label-middle">
-                        <text x="409" y="57" class="assembly-note">DENTRO DA REGRA</text>
-                        <text x="409" y="76">Automático</text>
-                      </g>
-                      <g class="assembly-label assembly-label-last">
-                        <text x="409" y="153" class="assembly-note">EXCEÇÃO</text>
-                        <text x="409" y="172">Revisão</text>
+                      <g transform="translate(24 0)">
+                        <g class="assembly-piece assembly-late rule-auto">
+                          <image data-src="/s4-metodo/botao.webp" x="339" y="33" width="57" height="58"/>
+                          <path d="m357 62 7 7 14-16" fill="none" stroke="#daefff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <g class="assembly-piece assembly-final rule-review-node">
+                          <image data-src="/s4-metodo/botao.webp" x="339" y="129" width="57" height="58"/>
+                          <circle cx="368" cy="152" r="5" fill="none" stroke="#daefff" stroke-width="2"/>
+                          <path d="M357 169c1-12 21-12 22 0" fill="none" stroke="#daefff" stroke-width="2" stroke-linecap="round"/>
+                        </g>
                       </g>
                     </svg>
                   </div>
@@ -421,9 +429,9 @@
                 </article>
                 <article class="method-step">
                   <span class="step-number">Fase 03 · Acompanhamento</span>
-                  <h3>A espera diminuiu?</h3>
+                  <h3>A espera <em>diminuiu?</em></h3>
                   <div class="workflow-figure s4-assembly s4-assembly-cycle">
-                    <svg class="workflow-art s4-assembly-art" viewBox="0 0 520 230" role="img" aria-label="O instrumento de medição se monta, o ponteiro encontra sua posição e a regulagem fecha o ciclo de acompanhamento.">
+                    <svg class="workflow-art s4-assembly-art" focusable="false" viewBox="0 0 520 230" role="img" aria-label="O instrumento de medição se monta, o ponteiro encontra sua posição e a regulagem fecha o ciclo de acompanhamento.">
                       <defs>
                         <mask id="method-medidor-rim" maskUnits="userSpaceOnUse" x="91" y="20" width="128" height="132">
                           <rect x="91" y="20" width="128" height="132" fill="white"/>
@@ -432,33 +440,34 @@
                         <clipPath id="method-medidor-face"><circle cx="155" cy="86" r="48.4"/></clipPath>
                       </defs>
                       <g class="assembly-ground" aria-hidden="true">
-                        <path d="M26 178 260 219 495 170M74 158l229 40M131 141l230 40M187 124l230 40M101 191l232-62M190 207l232-62"/>
-                        <ellipse cx="263" cy="171" rx="215" ry="25"/>
+                        <ellipse cx="144" cy="177" rx="111" ry="22"/>
+                        <ellipse cx="392" cy="166" rx="85" ry="15"/>
+                        <path d="M18 166 258 209 503 165M71 151l222 41M129 141l214 38M102 182l194-47M186 198l218-43"/>
+                        <g class="instrument-scale" transform="translate(155 86)">
+                          <circle r="72" pathLength="100" stroke-dasharray=".16 1.84"/>
+                          <circle r="77" pathLength="100" stroke-dasharray=".15 9.85"/>
+                          <circle r="81" pathLength="100" class="instrument-arc" transform="rotate(-210)"/>
+                        </g>
                       </g>
                       <g class="assembly-piece assembly-first cycle-base">
-                        <image href="/s4-metodo/suporte.webp" x="63" y="101" width="172" height="97"/>
+                        <image data-src="/s4-metodo/suporte.webp" x="63" y="101" width="172" height="97"/>
                       </g>
                       <g class="assembly-piece assembly-middle cycle-housing">
-                        <image href="/s4-metodo/medidor.webp" x="91" y="20" width="128" height="132" mask="url(#method-medidor-rim)"/>
+                        <image data-src="/s4-metodo/medidor.webp" x="91" y="20" width="128" height="132" mask="url(#method-medidor-rim)"/>
                       </g>
                       <g class="assembly-piece assembly-late cycle-needle">
-                        <image href="/s4-metodo/medidor.webp" x="91" y="20" width="128" height="132" clip-path="url(#method-medidor-face)"/>
+                        <image data-src="/s4-metodo/medidor.webp" x="91" y="20" width="128" height="132" clip-path="url(#method-medidor-face)"/>
                       </g>
                       <g class="assembly-piece assembly-middle cycle-control">
-                        <image href="/s4-metodo/controle.webp" x="322" y="62" width="150" height="93"/>
+                        <image data-src="/s4-metodo/controle.webp" x="322" y="62" width="150" height="93"/>
                       </g>
                       <g class="assembly-piece assembly-final cycle-knob">
-                        <image href="/s4-metodo/seletor.webp" x="368" y="91" width="56" height="58"/>
+                        <image data-src="/s4-metodo/seletor.webp" x="368" y="91" width="56" height="58"/>
                       </g>
                       <g class="assembly-piece assembly-final cycle-routes" fill="none" stroke="#b1d1e8" stroke-width="1.5">
-                        <path d="M231 80h66l17 10m-3 47-19 12h-56"/>
-                        <path d="m306 80 8 10-12-1m-57 54-9 6 9 5"/>
-                      </g>
-                      <g class="assembly-label assembly-label-middle">
-                        <text x="152" y="225" text-anchor="middle">Medir a espera</text>
-                      </g>
-                      <g class="assembly-label assembly-label-last">
-                        <text x="393" y="213" text-anchor="middle">Ajustar a regra</text>
+                        <path class="signal-line" pathLength="1" d="M231 80h66l17 10M311 137l-19 12h-56"/>
+                        <path class="signal-pulse" pathLength="1" d="M231 80h66l17 10M311 137l-19 12h-56"/>
+                        <path class="signal-tip" d="m306 80 8 10-12-1m-57 54-9 6 9 5"/>
                       </g>
                     </svg>
                   </div>
@@ -493,7 +502,7 @@
                   <span class="cost-accessible">Redução de 38% nos custos operacionais.</span>
                 </div>
                 <figure class="cost-comparison">
-                  <figcaption><span>Custo operacional</span><small>Base de comparação · custo inicial = 100%</small></figcaption>
+                  <figcaption><span>Custo operacional</span><small>Base de comparação · custo inicial de 100%</small></figcaption>
                   <span class="cost-accessible">Antes, 100% do custo inicial. Após 90 dias, 62%.</span>
                   <div class="cost-chart" aria-hidden="true">
                     <div class="cost-row">
@@ -506,7 +515,7 @@
                     </div>
                     <div class="cost-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
                   </div>
-                  <p>Tarefas manuais ocupavam 60% do tempo da equipe. A S4 mapeou os processos, automatizou tarefas repetitivas e reorganizou a operação.</p>
+                  <p>As tarefas manuais ocupavam 60% do tempo da equipe. A S4 mapeou os processos, automatizou tarefas repetitivas e reorganizou a operação.</p>
                 </figure>
               </article>
             </div>
@@ -541,18 +550,18 @@
           <img class="contact-steps" src="/s4-case.webp" width="800" height="341" loading="lazy" alt="" />
           <div class="contact-actions">
             <a
-              class="contact-primary"
-              href="https://wa.me/5521999579161?text=Olá!+Quero+falar+com+um+especialista+da+S4+Assessoria."
+              class="contact-primary" aria-describedby="contact-note"
+              href="https://wa.me/5521999579161?text=Ol%C3%A1%21%20Quero%20pedir%20um%20diagn%C3%B3stico%20gratuito%20com%20a%20S4%20Assessoria."
               target="_blank"
               rel="noopener"
-              >Conversar pelo WhatsApp <span aria-hidden="true">↗</span></a
+              >Pedir diagnóstico gratuito <span aria-hidden="true">↗</span></a
             ><a
               class="chapter-link"
               href="https://calendly.com/sergiomurilonogueira/30min"
               target="_blank"
               rel="noopener"
-              >Agendar pelo Calendly <span aria-hidden="true">↗</span></a
-            ><small>Sem compromisso · Resposta em até 2h</small>
+              >Escolher um horário <span aria-hidden="true">↗</span></a
+            ><small id="contact-note">Pelo WhatsApp · Resposta em até 2h · Sem compromisso</small>
           </div>
         </div>
       </section>
@@ -561,7 +570,7 @@
       <div class="shell">
         <div class="footer-main">
           <div class="footer-brand">
-            <a href="#inicio" aria-label="S4 Assessoria, voltar ao início"
+            <a href="#inicio" aria-label="S4 Assessoria — Gestão e Tecnologia, voltar ao início"
               ><img src="/s4-mark.webp" width="48" height="48" alt="" /><strong
                 >S4 Assessoria<span>Gestão e Tecnologia</span></strong
               ></a
@@ -579,8 +588,8 @@
           </div>
           <div class="footer-col">
             <h3>Empresa</h3>
-            <a href="#quem-somos">Quem somos</a><a href="#diferenciais">Por que a S4</a
-            ><a href="#cases">Cases</a
+            <a href="#quem-somos">Quem somos</a><a href="#diferenciais">Método</a
+            ><a href="#cases">Resultados</a
             ><a href="https://linkedin.com/in/sergio-murilo-nogueira" target="_blank" rel="noopener"
               >Equipe</a
             >
@@ -600,7 +609,7 @@
             ><a href="https://wa.me/5521999579161" target="_blank" rel="noopener">WhatsApp ↗</a
             ><a href="mailto:contato@s4assessoria.com.br">contato@s4assessoria.com.br</a
             ><a href="https://calendly.com/sergiomurilonogueira/30min" target="_blank" rel="noopener"
-              >Agendar reunião ↗</a
+              >Escolher um horário ↗</a
             ><a href="/login">Área do cliente ↗</a>
           </div>
         </div>

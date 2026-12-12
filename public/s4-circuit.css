@@ -1,5 +1,4 @@
 .service-circuit {
-  --circuit-progress: 1;
   position: relative;
   isolation: isolate;
   height: clamp(240px, 24vw, 310px);
@@ -7,15 +6,29 @@
   overflow: hidden;
   border: 1px solid #314c72;
   border-radius: 3px;
-  background: #101e36;
-  box-shadow: inset 0 1px 0 #ffffff08;
+  background: radial-gradient(ellipse at 50% 5%, #183d69, #09182e 67%);
+  box-shadow: inset 0 1px 0 #ffffff17, 0 18px 45px -28px #102c51aa;
 }
 .service-circuit::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(125deg, transparent 29%, #477eb808 42%, #71b2f10b 48%, transparent 61%), radial-gradient(ellipse at 50% 25%, #2c5fa02b, transparent 58%);
+  background: radial-gradient(circle, #a3caff4d .8px, transparent 1px) center / 22px 22px;
+  mask-image: radial-gradient(ellipse, black, transparent 86%);
+}
+.service-circuit::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 27.14%;
+  width: 152px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(#8ac8ff99 0deg .8deg, transparent .8deg 6deg);
+  mask-image: radial-gradient(closest-side, transparent 88%, black 89% 97%, transparent 98%);
 }
 .service-circuit__lines {
   position: absolute;
@@ -34,25 +47,43 @@
   stroke-width: 1;
 }
 .service-circuit__draw {
-  stroke: #74b1ff;
+  stroke: #6aaffc;
   stroke-width: 1;
   stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--circuit-progress));
+}
+.service-circuit:has(.service-circuit__node--management:is(:hover,:focus-visible)) .service-circuit__draw path:first-child,
+.service-circuit:has(.service-circuit__node--automation:is(:hover,:focus-visible)) .service-circuit__draw path:nth-child(2),
+.service-circuit:has(.service-circuit__node--technology:is(:hover,:focus-visible)) .service-circuit__draw path:last-child {
+  stroke: #d6f1ff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px #63acff);
 }
 .service-circuit__pulses {
   stroke: #deefff;
   stroke-width: 2;
   stroke-dasharray: .035 .965;
-  opacity: var(--circuit-progress);
+  opacity: 0;
   filter: drop-shadow(0 0 4px #6fb6ff);
 }
-.service-circuit__pulses path {
-  animation: s4-circuit-flow 4.8s linear infinite;
-  animation-play-state: paused;
+@media (prefers-reduced-motion: no-preference) {
+  .has-nav .service-circuit:not(.in-view) .service-circuit__draw { stroke-dashoffset: 1; }
+  .service-circuit.in-view .service-circuit__draw { transition: stroke-dashoffset .8s cubic-bezier(.22,1,.36,1); }
+  .service-circuit.in-view .service-circuit__pulses { opacity: 1; }
+  .service-circuit.in-view .service-circuit__pulses path { animation: s4-circuit-flow 1.2s ease-out both; }
+  .service-circuit.in-view .service-circuit__pulses path:nth-child(2) { animation-delay: .1s; }
+  .service-circuit.in-view .service-circuit__pulses path:nth-child(3) { animation-delay: .2s; }
+  .service-circuit.in-view::after { animation: hub-settle 1.4s cubic-bezier(.2,.7,.25,1) both; }
+  .service-circuit__node .service-circuit__arrow { transition: transform .22s ease-out; }
+  .service-circuit__node:is(:hover,:focus-visible) .service-circuit__arrow { transform: translate(2px,-2px); }
+  .service-group[open] .service-visual img { animation: service-reveal .75s cubic-bezier(.22,1,.36,1) both; }
+  .service-circuit__node:active { translate: 0 2px; }
 }
-.service-circuit.in-view .service-circuit__pulses path { animation-play-state: running; }
-.service-circuit__pulses path:nth-child(2) { animation-delay: -1.6s; }
-.service-circuit__pulses path:nth-child(3) { animation-delay: -3.2s; }
+@keyframes hub-settle {
+  from { transform: rotate(-45deg) scale(.72); opacity: 0; }
+}
+@keyframes service-reveal {
+  from { transform: translateY(6px) scale(1.035); opacity: .7; }
+}
 .service-circuit__hub {
   position: absolute;
   left: 50%;
@@ -90,7 +121,7 @@
   padding: 8px 20px;
   transform: translate(-50%, -50%);
   border: 1px solid #4d6c93;
-  background: #172a46;
+  background: linear-gradient(135deg, #203c60, #0c203a);
   color: #e7f0ff;
   font: 500 14px/1.3 var(--sans, sans-serif);
   text-decoration: none;
@@ -110,8 +141,8 @@
   box-shadow: 0 0 9px #68afff;
 }
 .service-circuit__arrow { color: #8fbaf1; font-size: 15px; }
-.service-circuit__node:hover {
-  background: #203b5e;
+.service-circuit__node:is(:hover,:focus-visible) {
+  background: #134a95;
   border-color: #a1ceff;
   box-shadow: 0 0 22px #5197ed26;
 }
@@ -119,7 +150,11 @@
   outline: 2px solid #e5f2ff;
   outline-offset: 5px;
 }
-@keyframes s4-circuit-flow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes s4-circuit-flow {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  12%, 82% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 0; }
+}
 
 /* Product stills share one light direction and a separate, readable legend. */
 .service-groups .service-content--visual {
@@ -158,7 +193,7 @@
 .service-key small { font: 400 clamp(12px, 1vw, 15px)/1.4 var(--sans); color: #b4c8df; }
 .service-deliverables { display: grid; gap: 24px; }
 .service-deliverables > div { padding-top: 16px; border-top: 1px solid #9cacc0; }
-.service-deliverables h4 {
+.service-deliverables h3 {
   margin: 0 0 7px;
   font: 400 clamp(24px, 2.2vw, 32px)/1.16 var(--serif);
 }
@@ -172,11 +207,18 @@
   .service-deliverables { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 600px) {
+  .service-circuit::after { width: 122px; }
   .service-circuit { height: 240px; margin-block: 32px 36px; }
   .service-circuit__hub { width: 72px; height: 66px; }
   .service-circuit__hub img { width: 41px; }
-  .service-circuit__node { min-height: 44px; padding: 8px 7px; gap: 5px; font-size: 11px; }
+  .service-circuit__node { min-height: 44px; padding: 8px 7px; gap: 5px; font-size: 13px; }
   .service-circuit__arrow { font-size: 12px; }
+}
+@media (max-width: 390px) {
+  .service-circuit__arrow { display: none; }
+  .service-circuit__node { font-size: 12px; }
+  .service-key span { padding-inline: 5px; }
+  .service-key strong { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .service-circuit__draw { stroke-dashoffset: 0; }
