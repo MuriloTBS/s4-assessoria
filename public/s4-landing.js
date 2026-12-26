@@ -87,24 +87,13 @@ const methodReel = document.querySelector('.method-reel');
 const methodStage = methodReel.querySelector('.method-layout');
 const methodSteps = [...methodStage.querySelectorAll('.method-step')];
 const methodVerbs = [...methodStage.querySelectorAll('.method-verb')];
-const resultsReel = document.querySelector('.results-reel');
-const resultsFrame = resultsReel.querySelector('.results-frame');
-const costBefore = resultsFrame.querySelector('.cost-row .cost-number');
-const costAfter = resultsFrame.querySelector('.after .cost-number');
-const savingLabel = resultsFrame.querySelector('.cost-saved .cost-number');
-const savingImpact = resultsFrame.querySelector('.case-impact .cost-number');
-const initialCost = Number(costBefore.textContent);
-const finalCost = Number(costAfter.textContent);
 const filmViewport = window.matchMedia('screen and (min-width: 320px) and (min-height: 550px) and (prefers-reduced-motion: no-preference)');
 let lastFilmPosition;
-let lastResultsProgress;
 const sceneHeadings = [...document.querySelectorAll('.services-heading, .cases-heading, .contact-layout')];
 
 function syncFilmMode() {
   lastFilmPosition = undefined;
-  lastResultsProgress = undefined;
   document.documentElement.classList.toggle('method-film-on', filmViewport.matches);
-  document.documentElement.classList.toggle('results-film-on', filmViewport.matches);
   if (!filmViewport.matches) {
     methodSteps.forEach(step => step.removeAttribute('aria-hidden'));
     methodVerbs.forEach(verb => verb.classList.remove('is-current'));
@@ -149,24 +138,6 @@ function drawMethod() {
   });
 }
 
-function drawResults() {
-  const progress = filmViewport.matches ? reelProgress(resultsReel, resultsFrame) : 1;
-  if (progress === lastResultsProgress) return;
-  lastResultsProgress = progress;
-
-  // First establish the baseline, then reveal the remaining cost and its difference.
-  const baseline = easeWindow(progress / .35);
-  const after = easeWindow((progress - .35) / .32);
-  const saving = easeWindow((progress - .67) / .20);
-  const reduction = Math.round((initialCost - finalCost) * saving);
-  resultsFrame.style.setProperty('--baseline', baseline.toFixed(4));
-  resultsFrame.style.setProperty('--after', after.toFixed(4));
-  resultsFrame.style.setProperty('--saving', saving.toFixed(4));
-  costBefore.textContent = String(Math.round(initialCost * baseline));
-  costAfter.textContent = String(Math.round(finalCost * after));
-  savingLabel.textContent = savingImpact.textContent = String(reduction);
-}
-
 const clamp = (value) => Math.max(0, Math.min(1, value));
 let scheduled = false;
 let activeLink;
@@ -199,7 +170,6 @@ function draw() {
     }
   }
   drawMethod();
-  drawResults();
 }
 function scheduleDraw() {
   if (scheduled) return;
