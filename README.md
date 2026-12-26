@@ -78,6 +78,7 @@ Vercel Edge
   ├── /api/notifications/deadline → Vercel Function (cron diário 9h) — alertas de prazo
   ├── /api/{projects,clients,users,parameters,steps}/* → Vercel Functions — proxy ORDS
   ├── / e /landing              → landing.html (página pública)
+  ├── /analise                  → analise.html (pedido de análise de perfil)
   └── /*                        → index.html (SPA fallback — app autenticado)
           │
           │  HTTPS (server-side — sem CORS)

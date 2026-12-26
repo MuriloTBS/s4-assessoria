@@ -34,6 +34,10 @@
       "dest": "/landing.html"
     },
     {
+      "src": "/analise/?",
+      "dest": "/analise.html"
+    },
+    {
       "handle": "filesystem"
     },
 
