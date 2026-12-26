@@ -19,4 +19,11 @@ export default tseslint.config(
       globals: { process: 'readonly', console: 'readonly', URL: 'readonly' },
     },
   },
+  {
+    // Scripts estáticos da landing rodam no navegador
+    files: ['public/**/*.js'],
+    languageOptions: {
+      globals: { cancelAnimationFrame: 'readonly', document: 'readonly', getComputedStyle: 'readonly', matchMedia: 'readonly', performance: 'readonly', requestAnimationFrame: 'readonly', window: 'readonly' },
+    },
+  },
 )
