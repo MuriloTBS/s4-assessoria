@@ -1113,3 +1113,27 @@
     box-shadow: 0 -1px 0 rgb(156 186 226 / 20%), 0 -12px 36px rgb(3 11 23 / 12%);
   }
 }
+
+/* Clientes acompanhados desde a criação */
+.clients { margin-top: 64px; padding-top: 40px; border-top: 1px solid #38506a; }
+.clients-title { margin: 0 0 28px; font: 600 clamp(26px, 3vw, 40px)/1.15 var(--sans); letter-spacing: -.03em; }
+.clients-title em { font-family: var(--serif); font-weight: 400; color: #a9cdff; }
+.clients-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
+.clients h4 { margin: 0 0 10px; font: 500 22px/1.25 var(--sans); }
+.clients p { margin: 0; max-width: 46ch; font: 400 15px/1.7 var(--sans); color: var(--muted); }
+@media (max-width: 700px) {
+  .clients { margin-top: 40px; padding-top: 32px; }
+  .clients-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Botão fixo do WhatsApp */
+.wa-float {
+  position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40;
+  display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 18px 0 14px;
+  border-radius: 999px; background: #0b6b45; color: #fff; font: 500 15px/1 var(--sans); text-decoration: none;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+}
+.wa-float:hover { background: #0d7d51; }
+.wa-float:focus-visible { outline: 3px solid #a9cdff; outline-offset: 3px; }
+@media (max-width: 700px) { .wa-float { padding: 0 12px; } .wa-float span { display: none; } }
+@media print { .wa-float { display: none; } }
