@@ -1,3 +1,4 @@
+/* global cancelAnimationFrame, document, getComputedStyle, matchMedia, performance, requestAnimationFrame, window */
 // TargetCursor, adapted from React Bits for the standalone landing page.
 // License: ./react-bits-license.txt
 const cursor = document.querySelector('.target-cursor');
