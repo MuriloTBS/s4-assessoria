@@ -13,15 +13,14 @@
   position: absolute;
   top: 0;
   left: 0;
-  will-change: transform;
 }
 
 .target-cursor__corner {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   box-sizing: border-box;
   border: solid currentColor;
-  border-width: 3px 0 0 3px;
+  border-width: 2px 0 0 2px;
   border-top-left-radius: var(--target-radius, 2px);
   transform-origin: 0 0;
 }

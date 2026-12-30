@@ -18,7 +18,7 @@ const settings = {
   shape: 0, // Capsule
   tightness: 10,
   ambient: 0.36,
-  opacity: 0.82,
+  opacity: 0.41,
   maxRatio: 1.5
 };
 
@@ -45,7 +45,6 @@ uniform float uShape;
 uniform float uColorMode;
 uniform float uStops;
 uniform float uHue;
-uniform float uReveal;
 uniform float uStreak;
 uniform float uCharge;
 out vec2 vLocal;
@@ -95,7 +94,7 @@ void main() {
     vU = floor(aSeed.z * uStops) / max(uStops - 1.0, 1.0);
   }
   float fog = 1.0 - max(-z, 0.0) * 0.35 * uDepth;
-  vAlpha = mix(uAmbient, 1.0, ring) * fog * uReveal;
+  vAlpha = mix(uAmbient, 1.0, ring) * fog;
 }`;
 
 const FRAGMENT = `#version 300 es
@@ -274,7 +273,7 @@ const finish = (gl, { program, vertex, fragment }) => {
   return { program, uniforms };
 };
 
-function mountAntigravity(container, canvas, onRestored, playIntro) {
+function mountAntigravity(canvas, onRestored) {
   const gl = canvas.getContext('webgl2', {
     alpha: true,
     premultipliedAlpha: true,
@@ -321,7 +320,6 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
   let time = 0;
   let hue = 0;
   let charge = 0;
-  let introClock = playIntro ? 0 : Infinity;
   let raf = 0;
   let last = 0;
   let visible = true;
@@ -355,7 +353,6 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
       band: new Float32Array(total),
       phase: new Float32Array(total),
       agility: new Float32Array(total),
-      delay: new Float32Array(total),
       orbit: new Float32Array(total),
       x: new Float32Array(total),
       y: new Float32Array(total),
@@ -373,7 +370,6 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
       next.band[index] = rand() * 2 - 1;
       next.phase[index] = rand() * Math.PI * 2;
       next.agility[index] = 0.75 + rand() * 0.5;
-      next.delay[index] = rand();
       if (previous && index < previous.total) {
         next.x[index] = (previous.x[index] / previous.width) * width;
         next.y[index] = (previous.y[index] / previous.height) * height;
@@ -382,7 +378,7 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
         next.orbit[index] = previous.orbit[index];
       } else {
         next.x[index] = hx;
-        next.y[index] = introClock === 0 ? hy + height * (0.45 + next.delay[index] * 0.4) : hy;
+        next.y[index] = hy;
       }
       next.seeds[index * 4] = depths[index];
       next.seeds[index * 4 + 1] = next.phase[index];
@@ -399,7 +395,7 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
   let resizePending = false;
   const applyResize = () => {
     const s = settings;
-    const rect = container.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     const cssWidth = Math.max(1, rect.width);
     const cssHeight = Math.max(1, rect.height);
     const ratio = Math.min(
@@ -417,8 +413,8 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
     size.height = cssHeight;
     size.ratio = width / cssWidth;
     if (!cursor.ready) {
-      cursor.x = cursor.tx = cssWidth / 2;
-      cursor.y = cursor.ty = cssHeight / 2;
+      cursor.x = cursor.tx = cssWidth * 0.6;
+      cursor.y = cursor.ty = cssHeight * 0.54;
       cursor.ready = true;
     }
     const count = Math.round(clamp(cssWidth * cssHeight / 800, 360, 1500));
@@ -449,7 +445,7 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
     const centerX = size.width / 2;
     const centerY = size.height / 2;
     const edge = magnetPx * 0.18;
-    const { homeX, homeY, band, phase, agility, delay, orbit, x, y, vx, vy, particles, seeds, total } = field;
+    const { homeX, homeY, band, phase, agility, orbit, x, y, vx, vy, particles, seeds, total } = field;
     for (let index = 0; index < total; index++) {
       const parallax = 1 - seeds[index * 4] * 0.12 * s.depth;
       const cx = centerX + (cursor.x - centerX) * parallax;
@@ -476,7 +472,7 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
         tx = cx + Math.cos(angle) * radius;
         ty = cy + Math.sin(angle) * radius;
       }
-      const omega = introClock < delay[index] * 0.9 ? 0 : omegaBase * agility[index];
+      const omega = omegaBase * agility[index];
       const damping = 1.64 * omega;
       const stiffness = omega * omega;
       const steps = Math.min(4, Math.max(1, Math.ceil(omega * dt * 2)));
@@ -534,17 +530,15 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
     last = Math.max(last, now);
     time += dt;
     hue += dt * s.colorSpeed;
-    if (introClock < 3) introClock += dt;
     charge = pointer.down ? Math.min(1, charge + dt / 0.9) : Math.max(0, charge - dt * 4);
 
     const idle = performance.now() - pointer.moved > 2000 || !pointer.inside;
     if (idle) {
-      const compact = size.width <= 850;
-      cursor.tx = size.width * ((compact ? 0.5 : 0.74) + Math.sin(time * 0.42) * 0.09);
-      cursor.ty = size.height * ((compact ? 0.73 : 0.49) + Math.cos(time * 0.51) * 0.08);
+      cursor.tx = size.width * (0.6 + Math.sin(time * 0.42) * 0.05);
+      cursor.ty = size.height * (0.54 + Math.cos(time * 0.51) * 0.05);
     } else {
-      cursor.tx = pointer.x;
-      cursor.ty = pointer.y;
+      cursor.tx = clamp(pointer.x, size.width * 0.24, size.width * 0.91);
+      cursor.ty = clamp(pointer.y, size.height * 0.16, size.height * 0.85);
     }
     cursor.vx += ((cursor.tx - cursor.x) * 49 - cursor.vx * 14) * dt;
     cursor.vy += ((cursor.ty - cursor.y) * 49 - cursor.vy * 14) * dt;
@@ -582,7 +576,6 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
     gl.uniform1f(u.uColorMode, s.colorMode);
     gl.uniform1f(u.uStops, s.palette.length);
     gl.uniform1f(u.uHue, hue);
-    gl.uniform1f(u.uReveal, introClock < 3 ? clamp(introClock / 0.6, 0, 1) : 1);
     gl.uniform1f(u.uStreak, unit * 30);
     gl.uniform1f(u.uCharge, charge);
     gl.uniform1f(u.uOpacity, s.opacity);
@@ -597,7 +590,7 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
     raf = requestAnimationFrame(frame);
   };
   const locate = event => {
-    const rect = container.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     return {
       x: event.clientX - rect.left,
       y: event.clientY - rect.top,
@@ -654,13 +647,13 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
     resize();
     wake();
   });
-  resizeObserver.observe(container);
+  resizeObserver.observe(canvas);
 
   const intersection = new IntersectionObserver(entries => {
     visible = entries.some(entry => entry.isIntersecting);
     wake();
   });
-  intersection.observe(container);
+  intersection.observe(canvas);
 
   const onVisibility = () => {
     pageVisible = document.visibilityState !== 'hidden';
@@ -701,15 +694,13 @@ function mountAntigravity(container, canvas, onRestored, playIntro) {
 
 const canvas = document.querySelector('.antigravity__canvas');
 if (canvas) {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const disabled = window.matchMedia('(max-width: 850px), (prefers-reduced-motion: reduce)');
   let dispose;
-  function syncMotion(event) {
+  function syncMotion() {
     dispose?.();
     dispose = undefined;
-    if (!reducedMotion.matches) {
-      dispose = mountAntigravity(canvas.parentElement, canvas, syncMotion, event?.type !== 'webglcontextrestored');
-    }
+    if (!disabled.matches) dispose = mountAntigravity(canvas, syncMotion);
   }
-  reducedMotion.addEventListener('change', syncMotion);
+  disabled.addEventListener('change', syncMotion);
   syncMotion();
 }
